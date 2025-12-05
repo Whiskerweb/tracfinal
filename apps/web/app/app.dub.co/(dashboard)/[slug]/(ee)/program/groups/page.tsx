@@ -8,9 +8,10 @@ export default function ProgramPartnersGroups() {
     <PageContent
       title="Groups"
       titleInfo={{
+        // Traaaction: rebranded copy and docs link for startup dashboard
         title:
-          "Learn how you can create partner groups to segment partners by rewards, discounts, performance, location, and more.",
-        href: "https://dub.co/help/article/partner-groups",
+          "Learn how you can create student groups to segment students by rewards, discounts, performance, location, and more.",
+        href: "https://docs.traaaction.com/student-programs/groups",
       }}
       controls={<CreateGroupButton />}
     >

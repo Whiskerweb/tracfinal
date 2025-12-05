@@ -59,19 +59,19 @@ export function AffiliateProgramPopup({
         <div className="animate-slide-up-fade relative flex w-[244px] flex-col rounded-lg border border-neutral-200 bg-white p-3 text-left">
           <div className="relative aspect-video w-full overflow-hidden rounded-md border border-neutral-200 bg-neutral-100">
             <BlurImage
-              src="https://assets.dub.co/misc/affiliate-program-thumbnail.jpg"
-              alt="thumbnail"
+              src="/branding/logo_secondaire.png"
+              alt="Traaaction student referrals"
               fill
               className="object-cover"
             />
           </div>
           <h2 className="mt-4 text-sm font-semibold text-neutral-700">
-            New Dub Referrals
+            Traaaction Referrals
           </h2>
           <p className="mt-1.5 text-xs text-neutral-500">
-            Share your love for Dub and{" "}
+            Share Traaaction with startups and{" "}
             <strong className="font-medium">
-              earn 30% for each referral for up to 12 months
+              gagnez jusqu'à 30% sur chaque abonnement pendant 12 mois
             </strong>
             .
           </p>
@@ -87,7 +87,7 @@ export function AffiliateProgramPopup({
               type="button"
               variant="primary"
               className="h-7 px-2.5 text-xs"
-              text="View referrals"
+              text="Voir les offres"
               onClick={onCTA}
             />
           </div>

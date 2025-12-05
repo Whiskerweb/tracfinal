@@ -53,7 +53,7 @@ function BanPartnerModal({
 
   const { executeAsync, isPending } = useAction(banPartnerAction, {
     onSuccess: async () => {
-      toast.success("Partner banned successfully!");
+      toast.success("Student banned successfully!");
       await Promise.all([
         mutatePrefix("/api/partners"),
         mutatePrefix("/api/fraud/events"),
@@ -82,7 +82,7 @@ function BanPartnerModal({
   );
 
   const isDisabled = useMemo(() => {
-    return !workspaceId || !partner.id || confirm !== "confirm ban partner";
+    return !workspaceId || !partner.id || confirm !== "confirm ban student";
   }, [workspaceId, partner.id, confirm]);
 
   return (
@@ -91,7 +91,7 @@ function BanPartnerModal({
       setShowModal={setShowBanPartnerModal}
     >
       <div className="border-b border-neutral-200 p-4 sm:p-6">
-        <h3 className="text-lg font-medium leading-none">Ban partner</h3>
+        <h3 className="text-lg font-medium leading-none">Ban student</h3>
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)}>
@@ -115,7 +115,7 @@ function BanPartnerModal({
           </div>
 
           <p className="text-sm text-neutral-600">
-            This will permanently ban the partner, disable all their active
+            This will permanently ban the student, disable all their active
             links, and cancel all pending payouts. This action is not
             reversible.
           </p>
@@ -148,7 +148,7 @@ function BanPartnerModal({
 
           <div>
             <label className="block text-sm font-medium text-neutral-900">
-              To verify, type <strong>confirm ban partner</strong> below
+              To verify, type <strong>confirm ban student</strong> below
             </label>
             <div className="relative mt-1.5 rounded-md shadow-sm">
               <input
@@ -156,7 +156,7 @@ function BanPartnerModal({
                   "block w-full rounded-md border-neutral-300 text-neutral-900 placeholder-neutral-400 focus:border-neutral-500 focus:outline-none focus:ring-neutral-500 sm:text-sm",
                   errors.confirm && "border-red-600",
                 )}
-                placeholder="confirm ban partner"
+                placeholder="confirm ban student"
                 type="text"
                 autoComplete="off"
                 {...register("confirm", {
@@ -177,7 +177,7 @@ function BanPartnerModal({
           <Button
             type="submit"
             variant="danger"
-            text="Ban partner"
+            text="Ban student"
             disabled={isDisabled}
             loading={isPending || isSubmitting || isSubmitSuccessful}
             className="h-8 w-fit px-3"

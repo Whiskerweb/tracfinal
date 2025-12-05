@@ -68,9 +68,9 @@ export default function ProgramPayoutThankYou({
           <Container className="mx-auto my-0 max-w-[600px] py-0">
             <Section className="mb-8 mt-0 text-center">
               <Img
-                src="https://assets.dub.co/misc/payout-thank-you-header.jpg"
-                width="600"
-                alt="Thank you"
+                src={DUB_WORDMARK}
+                width="200"
+                alt="Traaaction"
                 style={{
                   maxWidth: "100%",
                   height: "auto",
@@ -102,7 +102,7 @@ export default function ProgramPayoutThankYou({
 
             <Section className="mb-8 mt-6 text-center">
               <Link
-                href={`https://app.dub.co/${workspace.slug}/settings/billing/invoices?type=partnerPayout`}
+                href={`https://app.traaaction.com/${workspace.slug}/settings/billing/invoices?type=partnerPayout`}
                 className="box-border inline-block rounded-lg bg-black px-6 py-4 text-center text-sm leading-none text-white no-underline"
               >
                 View your invoices

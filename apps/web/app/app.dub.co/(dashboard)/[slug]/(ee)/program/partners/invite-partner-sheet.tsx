@@ -53,12 +53,13 @@ function InvitePartnerSheetContent({ setIsOpen }: InvitePartnerSheetProps) {
   const { id: workspaceId } = useWorkspace();
 
   // Default email content
+  // Traaaction: default email content rebranded for student programs
   const defaultEmailContent = useMemo<EmailContent>(() => {
-    const programName = program?.name || "Dub";
+    const programName = program?.name || "Traaaction";
     return {
-      subject: `${programName} invited you to join Dub Partners`,
+      subject: `${programName} invited you to join their student program on Traaaction`,
       title: "You've been invited",
-      body: `${programName} invited you to join their program on Dub Partners.\n\n${programName} uses [Dub Partners](https://dub.co/partners) to power their partner program and wants to work with great people like you!`,
+      body: `${programName} invited you to join their student program on Traaaction.\n\n${programName} uses [Traaaction](https://traaaction.com) to connect with ambitious students and track the impact of their collaborations.`,
     };
   }, [program?.name]);
 
@@ -99,7 +100,8 @@ function InvitePartnerSheetContent({ setIsOpen }: InvitePartnerSheetProps) {
 
   const { executeAsync, isPending } = useAction(invitePartnerAction, {
     onSuccess: () => {
-      toast.success("Invitation sent to partner!");
+      // Traaaction: rebranded success message for student programs
+      toast.success("Invitation sent to student!");
       setIsOpen(false);
     },
     onError({ error }) {
@@ -190,10 +192,11 @@ function InvitePartnerSheetContent({ setIsOpen }: InvitePartnerSheetProps) {
       <div className="sticky top-0 z-10 border-b border-neutral-200 bg-white">
         <div className="flex h-16 items-center justify-between px-6 py-4">
           <Sheet.Title className="flex items-center gap-1 text-lg font-semibold">
-            Invite partner{" "}
+            {/* Traaaction: rebranded for student programs */}
+            Invite student{" "}
             <InfoTooltip
               content={
-                "Invite influencers, affiliates, and users to your program, or enroll them automatically. [Learn more.](https://dub.co/help/article/inviting-partners)"
+                "Invite students to join your program and collaborate with your startup. [Learn more.](https://docs.traaaction.com/student-programs/inviting-students)"
               }
             />
           </Sheet.Title>
@@ -511,6 +514,7 @@ function EmailPreview({
             <div className="grid gap-1 border-b border-neutral-200 bg-white px-4 py-3">
               <p className="text-xs text-neutral-500">
                 <strong className="font-medium text-neutral-900">From: </strong>
+                {/* Traaaction: keeping original sender for now (technical constraint) */}
                 notifications@mail.dub.co
               </p>
               <p className="text-xs text-neutral-500">
@@ -522,8 +526,8 @@ function EmailPreview({
             </div>
             <div className="grid grid-cols-1 gap-3 p-4 pb-8">
               <BlurImage
-                src={program?.logo || "https://assets.dub.co/logo.png"}
-                alt={program?.name || "Dub"}
+              src={program?.logo || "/branding/logo_principal.png"}
+                alt={program?.name || "Traaaction"}
                 className="my-1 size-8 rounded-full"
                 width={48}
                 height={48}

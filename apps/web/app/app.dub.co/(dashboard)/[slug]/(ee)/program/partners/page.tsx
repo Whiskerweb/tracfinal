@@ -1,3 +1,7 @@
+import {
+  PARTNER_PLURAL,
+  PROGRAM_SINGULAR,
+} from "@/lib/constants/traaaction-branding";
 import { PageContent } from "@/ui/layout/page-content";
 import { PageWidthWrapper } from "@/ui/layout/page-width-wrapper";
 import { ImportExportButtons } from "./import-export-buttons";
@@ -7,11 +11,11 @@ import { PartnersTable } from "./partners-table";
 export default function ProgramPartners() {
   return (
     <PageContent
-      title="Partners"
+      title={PARTNER_PLURAL}
       titleInfo={{
-        title:
-          "Understand how all your partners are performing and contributing to the success of your partner program.",
-        href: "https://dub.co/help/article/managing-program-partners",
+        // Traaaction: rebranded copy and docs link for startup dashboard
+        title: `Understand how all your ${PARTNER_PLURAL.toLowerCase()} are performing and contributing to the success of your ${PROGRAM_SINGULAR.toLowerCase()}.`,
+        href: "https://docs.traaaction.com/student-programs/manage-students",
       }}
       controls={
         <>

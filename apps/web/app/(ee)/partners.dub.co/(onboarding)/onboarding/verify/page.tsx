@@ -28,11 +28,11 @@ function PayoutProvider({ provider }: { provider: "stripe" | "paypal" }) {
   const providers = {
     stripe: {
       label: "Stripe",
-      logo: "https://assets.dub.co/misc/stripe-wordmark.svg",
+      logo: "/branding/logo_secondaire.png/misc/stripe-wordmark.svg",
     },
     paypal: {
       label: "Paypal",
-      logo: "https://assets.dub.co/misc/paypal-wordmark.svg",
+      logo: "/branding/logo_secondaire.png/misc/paypal-wordmark.svg",
     },
   }[provider];
 

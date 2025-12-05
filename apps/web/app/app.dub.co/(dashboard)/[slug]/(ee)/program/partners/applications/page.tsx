@@ -8,9 +8,10 @@ export default function ProgramPartnersApplications() {
     <PageContent
       title="Applications"
       titleInfo={{
+        // Traaaction: rebranded copy and docs link for startup dashboard
         title:
-          "Learn how to manage your pending applications, and to bring the best partners to your program.",
-        href: "https://dub.co/help/article/program-applications",
+          "Learn how to manage your pending applications, and to bring the best students to your program.",
+        href: "https://docs.traaaction.com/student-programs/applications",
       }}
       controls={<ApplicationsMenu />}
     >

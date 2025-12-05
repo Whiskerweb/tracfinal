@@ -38,7 +38,7 @@ export function PartnersBlock() {
 
   return (
     <ProgramOverviewBlock
-      title={`Top partners by ${program?.primaryRewardEvent === "lead" ? "leads" : "revenue"}`}
+      title={`Top students by ${program?.primaryRewardEvent === "lead" ? "leads" : "revenue"}`} // Traaaction: Changed "partners" to "students"
       viewAllHref={`/${workspaceSlug}/program/partners`}
     >
       <div className="divide-border-subtle @2xl:h-60 flex h-auto flex-col divide-y">
@@ -52,7 +52,7 @@ export function PartnersBlock() {
           </div>
         ) : data?.length === 0 ? (
           <div className="text-content-subtle flex size-full items-center justify-center py-4 text-xs">
-            No partners found
+            No students found {/* Traaaction: Changed "partners" to "students" */}
           </div>
         ) : (
           data?.slice(0, 6).map((partner) => (

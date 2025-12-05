@@ -1,3 +1,4 @@
+// Traaaction: rebranded email footer from Dub to Traaaction
 import { Hr, Link, Tailwind, Text } from "@react-email/components";
 
 export function Footer({
@@ -18,17 +19,18 @@ export function Footer({
           Don't want to get these emails?{" "}
           <Link
             className="text-neutral-700 underline"
-            href="https://app.dub.co/account/settings"
+            href="https://app.traaaction.com/account/settings"
           >
             Unsubscribe here.
           </Link>
         </Text>
         <Text className="text-[12px] text-neutral-500">
-          Dub Technologies, Inc.
+          Traaaction
           <br />
-          2261 Market Street STE 5906
+          {/* Traaaction: TODO – update mailing address once legal entity details are finalized */}
+          10 Rue de la Startup
           <br />
-          San Francisco, CA 941114
+          75000 Paris, France
         </Text>
       </Tailwind>
     );
@@ -46,7 +48,7 @@ export function Footer({
 
       {notificationSettingsUrl && (
         <Text className="text-[12px] leading-6 text-neutral-500">
-          Don’t want to get these emails?{" "}
+          Don't want to get these emails?{" "}
           <Link
             className="text-neutral-700 underline"
             href={notificationSettingsUrl}
@@ -56,11 +58,12 @@ export function Footer({
         </Text>
       )}
       <Text className="text-[12px] text-neutral-500">
-        Dub Technologies, Inc.
+        Traaaction
         <br />
-        2261 Market Street STE 5906
+        {/* Traaaction: TODO – update mailing address once legal entity details are finalized */}
+        10 Rue de la Startup
         <br />
-        San Francisco, CA 941114
+        75000 Paris, France
       </Text>
     </Tailwind>
   );

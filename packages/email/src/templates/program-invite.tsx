@@ -100,6 +100,7 @@ const markdownCustomStyles: Record<string, CSSProperties> = {
   },
 };
 
+// Traaaction: rebranded program invite email for student programs
 export default function ProgramInvite({
   email = "panic@thedis.co",
   name = "John Doe",
@@ -110,21 +111,21 @@ export default function ProgramInvite({
   },
   rewards = [
     {
-      icon: "https://assets.dub.co/email-assets/icons/invoice-dollar.png",
+      icon: "https://app.traaaction.com/branding/tracfavicon.png",
       label: "Earn up to 65% per sale for 1 year",
     },
     {
-      icon: "https://assets.dub.co/email-assets/icons/gift.png",
-      label: "New users get 20% off for 3 months",
+      icon: "https://app.traaaction.com/branding/logo_secondaire.png",
+      label: "New signups get 20% off for 3 months",
     },
   ],
   bounties = [
     {
-      icon: "https://assets.dub.co/email-assets/icons/heart.png",
+      icon: "https://app.traaaction.com/branding/logo_secondaire.png",
       label: "Create a YouTube video about Acme",
     },
     {
-      icon: "https://assets.dub.co/email-assets/icons/trophy.png",
+      icon: "https://app.traaaction.com/branding/tracfavicon.png",
       label: "Earn $100 after generating $1,000 in revenue",
     },
   ],
@@ -147,7 +148,7 @@ export default function ProgramInvite({
 }) {
   const emailTitle = title || "You've been invited";
   const emailSubject =
-    subject || `${program.name} invited you to join Dub Partners`;
+    subject || `${program.name} invited you to join their student program on Traaaction`;
 
   return (
     <Html>
@@ -158,7 +159,7 @@ export default function ProgramInvite({
           <Container className="mx-auto my-8 max-w-[600px] px-8 py-8">
             <Section className="mb-8 mt-6">
               <Img
-                src={program.logo || "https://assets.dub.co/logo.png"}
+                src={program.logo || DUB_WORDMARK}
                 height="32"
                 alt={program.name}
               />
@@ -176,21 +177,19 @@ export default function ProgramInvite({
               <>
                 <Text className="text-sm leading-6 text-neutral-600">
                   {name && !name.includes("@") && <>Hi {name}, </>}
-                  {program.name} invited you to join their program on Dub
-                  Partners.
+                  {program.name} invited you to join their student program on Traaaction.
                 </Text>
 
                 <Text className="text-sm leading-6 text-neutral-600">
                   {program.name} uses{" "}
                   <Link
-                    href="https://dub.co/partners"
+                    href="https://traaaction.com"
                     target="_blank"
                     className="font-semibold text-neutral-800 underline underline-offset-2"
                   >
-                    Dub Partners
+                    Traaaction
                   </Link>{" "}
-                  to power their partner program and wants to work with great
-                  people like you!
+                  to connect with ambitious students and track the impact of their collaborations!
                 </Text>
               </>
             )}
@@ -198,7 +197,7 @@ export default function ProgramInvite({
             <Section className="my-8">
               <Link
                 className="rounded-lg bg-neutral-900 px-4 py-3 text-xs font-semibold text-white no-underline"
-                href={`https://partners.dub.co/${program.slug}/register?email=${encodeURIComponent(email)}&next=/programs/${program.slug}`}
+                href={`https://partners.traaaction.com/${program.slug}/register?email=${encodeURIComponent(email)}&next=/programs/${program.slug}`}
               >
                 Accept Invite
               </Link>

@@ -191,7 +191,7 @@ function GroupLinkSettingsForm({ group }: { group: GroupProps }) {
         description="How your partner links are displayed"
         titleInfo={{
           title: "Configure the format of your partner referral links.",
-          href: "https://dub.co/help/article/partner-link-settings#link-structure",
+          href: "https://docs.traaaction.com/student-programs/links#link-structure",
         }}
       >
         <div className="grid grid-cols-1 gap-3">
@@ -247,7 +247,7 @@ function GroupLinkSettingsForm({ group }: { group: GroupProps }) {
         titleInfo={{
           title:
             "Configure UTM tracking parameters for all links in this group.",
-          href: "https://dub.co/help/article/partner-link-settings#utm-parameters",
+          href: "https://docs.traaaction.com/student-programs/links#utm-parameters",
         }}
       >
         <UTMBuilder

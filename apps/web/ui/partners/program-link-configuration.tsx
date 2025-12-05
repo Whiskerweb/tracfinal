@@ -145,7 +145,7 @@ function DomainOnboarding({ domain, onDomainChange }: DomainProps) {
   const idleOptions = useMemo(
     () => [
       {
-        icon: "https://assets.dub.co/icons/crown.webp",
+        icon: "/branding/logo_secondaire.png/icons/crown.webp",
         title: "Claim a free .link domain",
         badge: "No setup",
         badgeClassName: "bg-green-100 text-green-800",
@@ -153,7 +153,7 @@ function DomainOnboarding({ domain, onDomainChange }: DomainProps) {
         onSelect: () => setShowRegisterDomainModal(true),
       },
       {
-        icon: "https://assets.dub.co/icons/link.webp",
+        icon: "/branding/logo_secondaire.png/icons/link.webp",
         title: "Connect a domain you own",
         badge: "DNS setup required",
         badgeClassName: "bg-bg-inverted/10 text-neutral-800",

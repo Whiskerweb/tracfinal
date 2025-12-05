@@ -17,7 +17,7 @@ test("GET /links/metatags", async (ctx) => {
     title: "Dub - The Modern Link Attribution Platform",
     description:
       "Dub is the modern link attribution platform for short links, conversion tracking, and affiliate programs.",
-    image: "https://assets.dub.co/thumbnail.jpg",
+    image: "/branding/logo_secondaire.png/thumbnail.jpg",
     poweredBy: "Dub - The Modern Link Attribution Platform",
   });
 });

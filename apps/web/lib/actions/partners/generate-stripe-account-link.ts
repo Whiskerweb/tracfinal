@@ -30,14 +30,14 @@ export const generateStripeAccountLink = authPartnerActionClient.action(
 
       if (!partner.country) {
         throw new Error(
-          "You haven't set your country yet. Please go to partners.dub.co/settings to set your country.",
+          "You haven't set your country yet. Please go to partners.traaaction.com/settings to set your country.",
         );
       }
 
       // guard against unsupported countries
       if (!CONNECT_SUPPORTED_COUNTRIES.includes(partner.country)) {
         throw new Error(
-          `Your current country (${COUNTRIES[partner.country]}) is not supported for Stripe payouts. Please go to partners.dub.co/settings to update your country, or contact support.`,
+          `Your current country (${COUNTRIES[partner.country]}) is not supported for Stripe payouts. Please go to partners.traaaction.com/settings to update your country, or contact support.`,
         );
       }
       // create a new account

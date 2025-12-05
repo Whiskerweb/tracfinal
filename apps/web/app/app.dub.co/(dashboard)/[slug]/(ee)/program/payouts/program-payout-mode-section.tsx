@@ -9,18 +9,19 @@ import Link from "next/link";
 export function ProgramPayoutModeSection() {
   const { program } = useProgram();
 
+  // Traaaction: rebranded payout mode descriptions
   const payoutModeOptions = [
     {
       value: ProgramPayoutMode.hybrid,
-      label: "Dub and external (Hybrid)",
+      label: "Traaaction and external (Hybrid)",
       description:
-        "Partners with connected bank accounts are paid directly by Dub. Those linked by tenant ID receive payouts externally through the webhook.",
+        "Students with connected bank accounts are paid directly by Traaaction. Those linked by tenant ID receive payouts externally through the webhook.",
     },
     {
       value: ProgramPayoutMode.external,
       label: "External only",
       description:
-        "Every payout is processed externally through your platform's webhook integration. Dub does not handle any direct transfers.",
+        "Every payout is processed externally through your platform's webhook integration. Traaaction does not handle any direct transfers.",
     },
   ];
 

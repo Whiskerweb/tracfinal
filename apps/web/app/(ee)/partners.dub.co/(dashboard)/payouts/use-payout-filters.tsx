@@ -21,7 +21,7 @@ export function usePayoutFilters() {
       {
         key: "programId",
         icon: GridIcon,
-        label: "Program",
+        label: "Startup", // Traaaction: Changed "Program" to "Startup"
         options:
           programEnrollments?.map(({ program }) => {
             return {

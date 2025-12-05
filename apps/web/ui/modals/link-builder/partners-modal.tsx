@@ -111,7 +111,7 @@ function PartnerModalInner({
                 setShowPartnerModal(false);
               }}
             >
-              Remove partner
+              Remove student
             </button>
           )}
         </div>

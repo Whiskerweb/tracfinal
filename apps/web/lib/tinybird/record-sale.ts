@@ -1,6 +1,6 @@
 import z from "../zod";
 import { saleEventSchemaTB } from "../zod/schemas/sales";
-import { tb } from "./client";
+import { logTinybirdError, tb } from "./client";
 
 export const recordSale = tb.buildIngestEndpoint({
   datasource: "dub_sale_events",
@@ -13,3 +13,25 @@ export const recordSaleWithTimestamp = tb.buildIngestEndpoint({
     timestamp: z.string(),
   }),
 });
+
+// Wrapper function with error logging for recordSale
+export async function recordSaleSafe(data: z.infer<typeof saleEventSchemaTB>) {
+  try {
+    return await recordSale(data);
+  } catch (error) {
+    await logTinybirdError("recordSale", error, { saleData: data });
+    throw error;
+  }
+}
+
+// Wrapper function with error logging for recordSaleWithTimestamp
+export async function recordSaleWithTimestampSafe(
+  data: z.infer<typeof saleEventSchemaTB> & { timestamp: string }
+) {
+  try {
+    return await recordSaleWithTimestamp(data);
+  } catch (error) {
+    await logTinybirdError("recordSaleWithTimestamp", error, { saleData: data });
+    throw error;
+  }
+}

@@ -81,7 +81,7 @@ export default function UnresolvedFraudEventsSummary({
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-8 max-w-[600px] px-8 py-8">
             <Section className="mt-8">
-              <Img src={DUB_WORDMARK} height="32" alt="Dub" />
+              <Img src={DUB_WORDMARK} height="32" alt="Traaaction" />
             </Section>
 
             <Heading className="mx-0 my-8 p-0 text-lg font-medium text-black">
@@ -163,7 +163,7 @@ export default function UnresolvedFraudEventsSummary({
                       >
                         <Link
                           className="rounded-lg border border-solid border-neutral-300 bg-white px-2.5 py-1.5 text-sm font-medium text-neutral-700 no-underline"
-                          href={`https://app.dub.co/${workspace.slug}/program/fraud?groupKey=${event.groupKey}`}
+                          href={`https://app.traaaction.com/${workspace.slug}/program/fraud?groupKey=${event.groupKey}`}
                         >
                           View
                         </Link>
@@ -191,7 +191,7 @@ export default function UnresolvedFraudEventsSummary({
 
             <Section className="mt-6 text-center">
               <Link
-                href={`https://app.dub.co/${workspace.slug}/program/fraud`}
+                href={`https://app.traaaction.com/${workspace.slug}/program/fraud`}
                 className="box-border block w-full rounded-md bg-black px-4 py-3 text-center text-sm font-medium leading-none text-white no-underline"
               >
                 Review events

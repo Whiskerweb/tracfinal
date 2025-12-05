@@ -17,14 +17,14 @@ export function DefaultDomainSelector() {
       <div className="animate-fade-in mx-auto grid w-full max-w-[312px] gap-4 sm:max-w-[600px] sm:grid-cols-2">
         <DomainOption
           step="domain/custom"
-          icon="https://assets.dub.co/icons/link.webp"
+          icon="/branding/logo_secondaire.png/icons/link.webp"
           title="Connect a custom domain"
           description="Already have a domain? Connect it to Dub in just a few clicks"
           cta="Connect domain"
         />
         <DomainOption
           step="domain/register"
-          icon="https://assets.dub.co/icons/crown.webp"
+          icon="/branding/logo_secondaire.png/icons/crown.webp"
           title={
             <>
               Claim a free{" "}

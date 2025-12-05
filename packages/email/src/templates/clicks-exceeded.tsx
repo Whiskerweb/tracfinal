@@ -45,7 +45,7 @@ export default function ClicksExceeded({
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
             <Section className="mt-8">
-              <Img src={DUB_WORDMARK} height="32" alt="Dub" />
+              <Img src={DUB_WORDMARK} height="32" alt="Traaaction" />
             </Section>
             <Heading className="mx-0 my-7 p-0 text-lg font-medium text-black">
               Clicks Limit Exceeded
@@ -53,7 +53,7 @@ export default function ClicksExceeded({
             <Text className="text-sm leading-6 text-black">
               Your Dub workspace,{" "}
               <Link
-                href={`https://app.dub.co/${slug}`}
+                href={`https://app.traaaction.com/${slug}`}
                 className="text-black underline"
               >
                 <strong>{name}</strong>

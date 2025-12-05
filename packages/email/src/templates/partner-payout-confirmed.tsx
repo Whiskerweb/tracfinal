@@ -1,3 +1,4 @@
+// Traaaction: rebranded student payout email
 import {
   currencyFormatter,
   DUB_WORDMARK,
@@ -82,7 +83,7 @@ export default function PartnerPayoutConfirmed({
       <Preview>
         {program.name} has initiated a payout of {payoutAmountInDollars}
         {startDate && endDate
-          ? ` for affiliate commissions made from ${startDate} to ${endDate}`
+          ? ` for student commissions made from ${startDate} to ${endDate}`
           : ""}
         .
       </Preview>
@@ -91,7 +92,7 @@ export default function PartnerPayoutConfirmed({
           <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
             <Section className="mt-8">
               <Img
-                src={program.logo || "https://assets.dub.co/logo.png"}
+                src={program.logo || DUB_WORDMARK}
                 height="32"
                 alt={program.name}
               />
@@ -108,7 +109,7 @@ export default function PartnerPayoutConfirmed({
               {startDate && endDate ? (
                 <>
                   {" "}
-                  for affiliate commissions made from{" "}
+                  for student commissions made from{" "}
                   <strong className="text-black">{startDate}</strong> to{" "}
                   <strong className="text-black">{endDate}</strong>
                 </>
@@ -146,7 +147,7 @@ export default function PartnerPayoutConfirmed({
             <Section className="mb-12 mt-8">
               <Link
                 className="rounded-lg bg-neutral-900 px-4 py-3 text-[12px] font-semibold text-white no-underline"
-                href={`https://partners.dub.co/payouts?payoutId=${payout.id}`}
+                href={`https://partners.traaaction.com/payouts?payoutId=${payout.id}`}
               >
                 View payout
               </Link>

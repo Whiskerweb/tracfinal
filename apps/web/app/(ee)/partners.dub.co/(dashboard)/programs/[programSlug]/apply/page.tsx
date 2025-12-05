@@ -28,7 +28,7 @@ export default async function ProgramDetailsPage(props: {
   return (
     <PageContent>
       <PageWidthWrapper className="mb-10 mt-4">
-        <BackLink href="/programs">Programs</BackLink>
+        <BackLink href="/programs">Startups</BackLink> {/* Traaaction: Changed "Programs" to "Startups" */}
         <div className="mt-8 grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-[300px_minmax(0,600px)]">
           <ProgramSidebar
             program={program}
@@ -48,7 +48,7 @@ export default async function ProgramDetailsPage(props: {
               {/* Hero section */}
               <div className="grid grid-cols-1 gap-5">
                 <h1 className="text-4xl font-semibold">
-                  Join the {program.name} affiliate program
+                  Join the {program.name} student program {/* Traaaction: Changed "affiliate program" to "student program" */}
                 </h1>
                 <p className="text-base text-neutral-700">
                   Share {program.name} with your audience and for each

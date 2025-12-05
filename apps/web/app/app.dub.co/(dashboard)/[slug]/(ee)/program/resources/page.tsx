@@ -8,9 +8,10 @@ export default function ProgramResourcesPage() {
     <PageContent
       title="Resources"
       titleInfo={{
+        // Traaaction: rebranded copy and docs link for startup dashboard
         title:
-          "Learn how to configure brand and support resources for your partners.",
-        href: "https://dub.co/help/article/program-resources",
+          "Learn how to configure brand and support resources for your students.",
+        href: "https://docs.traaaction.com/student-programs/resources",
       }}
     >
       <PageWidthWrapper className="mb-8 grid gap-8">

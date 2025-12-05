@@ -22,7 +22,7 @@ export function LanderHero({
             "animate-slide-up-fade [--offset:5px] [animation-duration:1s] [animation-fill-mode:both]",
           )}
         >
-          {landerData.label || "Affiliate Program"}
+          {landerData.label || "Student Program"} {/* Traaaction: Changed "Affiliate Program" to "Student Program" */}
         </span>
       </div>
       <Heading
@@ -32,7 +32,7 @@ export function LanderHero({
         )}
         dir="auto"
       >
-        {landerData.title || `Join the ${program.name} affiliate program`}
+        {landerData.title || `Join the ${program.name} student program`} {/* Traaaction: Changed "affiliate program" to "student program" */}
       </Heading>
       <p
         className={cn(

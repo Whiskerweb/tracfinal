@@ -28,15 +28,15 @@ const resendEmailForOptions = (
     subject: subject!,
     bcc,
     // if replyTo is set to "noreply@dub.co", don't set replyTo
-    // else set it to the value of replyTo or fallback to support@dub.co
-    ...(replyTo === "noreply" ? {} : { replyTo: replyTo || "support@dub.co" }),
+    // else set it to the value of replyTo or fallback to RESEND_REPLY_TO_EMAIL or support@dub.co
+    ...(replyTo === "noreply" ? {} : { replyTo: replyTo || process.env.RESEND_REPLY_TO_EMAIL || "support@dub.co" }),
     scheduledAt,
     tags,
     ...(variant === "marketing"
       ? {
           headers: {
             ...(headers || {}),
-            "List-Unsubscribe": "https://app.dub.co/account/settings",
+            "List-Unsubscribe": "https://app.traaaction.com/account/settings",
           },
         }
       : headers && { headers }),

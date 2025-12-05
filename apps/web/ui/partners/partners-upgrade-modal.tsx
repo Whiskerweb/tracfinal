@@ -49,10 +49,11 @@ export function PartnersUpgradeModal({
             ? `$${nFormatter(plan.limits.payouts / 100)} partner payouts/mo`
             : "Unlimited partner payouts",
         tooltip: {
+          // Traaaction: rebranded docs link
           title:
-            "Send payouts to your partners with 1-click (or automate it completely) – all across the world.",
+            "Send payouts to your students with 1-click (or automate it completely) – all across the world.",
           cta: "Learn more.",
-          href: "https://dub.co/help/article/partner-payouts",
+          href: "https://docs.traaaction.com/student-programs/payouts",
         },
       },
       ...({
@@ -61,30 +62,33 @@ export function PartnersUpgradeModal({
             id: "flexiblerewards",
             text: "Advanced reward structures",
             tooltip: {
+              // Traaaction: rebranded docs link
               title:
                 "Create dynamic click, lead, or sale-based rewards with country and product-specific modifiers.",
               cta: "Learn more.",
-              href: "https://dub.co/help/article/partner-rewards",
+              href: "https://docs.traaaction.com/student-programs/rewards",
             },
           },
           {
             id: "embeddedreferrals",
             text: "Embedded referral dashboard",
             tooltip: {
+              // Traaaction: rebranded docs link
               title:
                 "Create an embedded referral dashboard directly in your app in just a few lines of code.",
               cta: "Learn more.",
-              href: "https://dub.co/docs/partners/embedded-referrals",
+              href: "https://docs.traaaction.com/student-programs/embedded-referrals",
             },
           },
           {
             id: "messages",
             text: "Messaging center",
             tooltip: {
+              // Traaaction: rebranded docs link
               title:
-                "Easily communicate with your partners using our messaging center.",
+                "Easily communicate with your students using our messaging center.",
               cta: "Learn more.",
-              href: "https://dub.co/help/article/messaging-partners",
+              href: "https://docs.traaaction.com/student-programs/messaging",
             },
           },
           {
@@ -160,8 +164,9 @@ export function PartnersUpgradeModal({
           <div className="flex h-5 w-fit items-center justify-center rounded-md bg-violet-100 px-2 text-xs font-semibold text-violet-600">
             Upgrade to unlock
           </div>
+          {/* Traaaction: rebranded to student program */}
           <h2 className="text-content-emphasis text-lg font-semibold">
-            Get even more from your partner program
+            Get even more from your student program
           </h2>
           <p className="text-content-subtle text-sm">
             {description ?? defaultDescriptions[plan.name]}

@@ -8,9 +8,10 @@ export default function Page() {
     <PageContent
       title="Bounties"
       titleInfo={{
+        // Traaaction: rebranded copy and docs link for startup dashboard
         title:
-          "Drive partner engagement by creating performance and submission bounties for your partner program.",
-        href: "https://dub.co/help/article/program-bounties",
+          "Drive student engagement by creating performance and submission bounties for your student program.",
+        href: "https://docs.traaaction.com/student-programs/bounties",
       }}
       controls={<CreateBountyButton />}
     >

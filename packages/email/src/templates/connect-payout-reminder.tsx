@@ -22,13 +22,13 @@ export default function ConnectPayoutReminder({
     {
       id: "1",
       name: "Acme",
-      logo: "https://dubassets.com/programs/prog_CYCu7IMAapjkRpTnr8F1azjN/logo_ObfFYsM",
+      logo: "https://app.traaaction.com/branding/logo_secondaire.png",
       amount: 120_00,
     },
     {
       id: "2",
-      name: "Dub",
-      logo: "https://dubassets.com/programs/prog_d8pl69xXCv4AoHNT281pHQdo/logo_TMLMTHs",
+      name: "Traaaction",
+      logo: "https://app.traaaction.com/branding/logo_principal.png",
       amount: 40_24,
     },
   ],
@@ -52,7 +52,7 @@ export default function ConnectPayoutReminder({
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
             <Section className="mb-8 mt-6">
-              <Img src={DUB_WORDMARK} width="65" height="32" alt="dub" />
+              <Img src={DUB_WORDMARK} width="65" height="32" alt="Traaaction" />
             </Section>
 
             <Heading className="mx-0 p-0 text-lg font-medium text-neutral-800">
@@ -60,9 +60,9 @@ export default function ConnectPayoutReminder({
             </Heading>
 
             <Text className="text-sm leading-6 text-neutral-600">
-              You have pending rewards on Dub Partners, but you need to{" "}
+              You have pending rewards on Traaaction, but you need to{" "}
               <Link
-                href="https://dub.co/help/article/receiving-payouts"
+                href="https://docs.traaaction.com/student-programs/payouts"
                 className="font-semibold text-black underline"
               >
                 connect your payout details (bank account)
@@ -103,14 +103,14 @@ export default function ConnectPayoutReminder({
             </Section>
 
             <Text className="text-sm leading-6 text-neutral-600">
-              If you haven't already, please create a partner account on Dub
-              with your <strong className="underline">{email}</strong> email and
-              set up your payout details.
+              If you haven't already, please create your student account on
+              Traaaction with your <strong className="underline">{email}</strong>{" "}
+              email and set up your payout details.
             </Text>
 
             <Section className="mt-8 text-center">
               <Link
-                href={`https://partners.dub.co/register?email=${email}&next=/payouts`}
+                href={`https://partners.traaaction.com/register?email=${email}&next=/payouts`}
                 className="box-border block w-full rounded-md bg-black px-0 py-4 text-center text-sm font-medium leading-none text-white no-underline"
               >
                 Connect payout details

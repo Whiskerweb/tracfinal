@@ -186,7 +186,7 @@ export function CampaignsTable() {
           title="Email campaigns"
           description={
             !isFiltered
-              ? "Create one-off or automated emails to send to your partners."
+              ? "Create one-off or automated emails to send to your students."
               : "No campaigns found for the selected filters."
           }
           cardContent={() => (
@@ -198,7 +198,7 @@ export function CampaignsTable() {
           addButton={!isFiltered ? <CreateCampaignButton /> : undefined}
           learnMoreHref={
             !isFiltered
-              ? "https://dub.co/help/article/email-campaigns"
+              ? "https://docs.traaaction.com/student-programs/email-campaigns"
               : undefined
           }
         />

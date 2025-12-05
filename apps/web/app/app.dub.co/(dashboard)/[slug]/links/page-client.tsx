@@ -310,7 +310,7 @@ const MoreLinkOptions = () => {
                   text="Import from Bitly"
                   icon={
                     <img
-                      src="https://assets.dub.co/misc/icons/bitly.svg"
+                      src="/branding/logo_secondaire.png/misc/icons/bitly.svg"
                       alt="Bitly logo"
                       className="h-4 w-4"
                     />
@@ -331,7 +331,7 @@ const MoreLinkOptions = () => {
                   text="Import from Rebrandly"
                   icon={
                     <img
-                      src="https://assets.dub.co/misc/icons/rebrandly.svg"
+                      src="/branding/logo_secondaire.png/misc/icons/rebrandly.svg"
                       alt="Rebrandly logo"
                       className="h-4 w-4"
                     />
@@ -352,7 +352,7 @@ const MoreLinkOptions = () => {
                   text="Import from Short.io"
                   icon={
                     <img
-                      src="https://assets.dub.co/misc/icons/short.svg"
+                      src="/branding/logo_secondaire.png/misc/icons/short.svg"
                       alt="Short.io logo"
                       className="h-4 w-4"
                     />

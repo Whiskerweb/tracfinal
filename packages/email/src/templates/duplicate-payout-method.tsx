@@ -43,7 +43,7 @@ export default function DuplicatePayoutMethod({
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
             <Section className="mb-8 mt-6">
-              <Img src={DUB_WORDMARK} width="65" height="32" alt="dub" />
+              <Img src={DUB_WORDMARK} width="65" height="32" alt="Traaaction" />
             </Section>
 
             <Heading className="mx-0 p-0 text-lg font-medium text-neutral-800">
@@ -52,7 +52,7 @@ export default function DuplicatePayoutMethod({
 
             <Text className="mb-6 text-sm leading-6 text-neutral-600">
               We've detected that the payout method you're trying to connect is
-              already associated with another Dub Partners account.
+              already associated with another Traaaction student account.
             </Text>
 
             {/* Payout Method Details Card */}
@@ -111,7 +111,7 @@ export default function DuplicatePayoutMethod({
               </Text>
               <Text className="text-sm leading-6 text-blue-700">
                 For security reasons, each payout method can only be connected
-                to one Dub partner account at a time. This helps us prevent
+                to one Traaaction student account at a time. This helps us prevent
                 fraud and ensure payments reach the correct recipient.
               </Text>
             </Section>
@@ -123,7 +123,7 @@ export default function DuplicatePayoutMethod({
               </Text>
               <Text className="mb-3 text-sm leading-6 text-neutral-600">
                 <strong>1. Check your other accounts:</strong> This payout
-                method might already be connected to another Dub partner account
+                method might already be connected to another Traaaction student account
                 using a different email address.
               </Text>
               <Text className="mb-3 text-sm leading-6 text-neutral-600">
@@ -131,7 +131,7 @@ export default function DuplicatePayoutMethod({
                 multiple partner accounts and need to consolidate them, you can
                 easily{" "}
                 <Link
-                  href="https://dub.co/help/article/merging-partner-accounts"
+                  href="https://docs.traaaction.com/student-programs/merging-accounts"
                   className="font-semibold text-black underline"
                 >
                   merge them in your Profile Settings
@@ -143,7 +143,7 @@ export default function DuplicatePayoutMethod({
             {/* Action Buttons */}
             <Section className="mb-6">
               <Link
-                href="https://partners.dub.co/payouts"
+                href="https://partners.traaaction.com/payouts"
                 className="box-border block w-full rounded-md bg-black px-0 py-3 text-center text-sm font-medium leading-none text-white no-underline"
               >
                 Update payout method

@@ -49,7 +49,7 @@ function SignUp({ program }: { program?: PartialProgram }) {
       <AuthLayout showTerms="partners">
         <div className="w-full max-w-sm">
           <h1 className="text-center text-xl font-semibold">
-            Create your Dub Partner account
+            Create your Traaaction Student account {/* Traaaction: Changed "Dub Partner" to "Traaaction Student" */}
           </h1>
           <div className="mt-8">
             <SignUpForm methods={["email", "google"]} />

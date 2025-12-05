@@ -34,7 +34,7 @@ export default function AcceptPartnerInvitePage() {
       await refreshSession();
       await mutatePrefix("/api/partner-profile");
       router.replace("/programs");
-      toast.success("You are now a member of this partner profile!");
+      toast.success("You are now a member of this student profile!"); // Traaaction: Changed "partner profile" to "student profile"
     } catch (error) {
       setAccepting(false);
       toast.error(error.message || "Failed to accept invite.");
@@ -64,10 +64,10 @@ export default function AcceptPartnerInvitePage() {
     <AuthLayout showTerms="partners">
       <div className="w-full max-w-sm">
         <h1 className="text-center text-xl font-semibold">
-          Partner Profile Invitation
+          Student Profile Invitation {/* Traaaction: Changed "Partner Profile" to "Student Profile" */}
         </h1>
         <p className="mt-2 text-center text-sm text-gray-500">
-          You've been invited to join a partner profile on Dub Partners.
+          You've been invited to join a student profile on Traaaction. {/* Traaaction: Changed "partner profile" and "Dub Partners" */}
         </p>
 
         <div className="mt-8">
@@ -81,7 +81,7 @@ export default function AcceptPartnerInvitePage() {
 
         <p className="mt-6 text-center text-xs text-gray-500">
           By accepting this invitation, you'll be able to collaborate with other
-          members on this partner profile.
+          members on this student profile. {/* Traaaction: Changed "partner profile" to "student profile" */}
         </p>
       </div>
     </AuthLayout>

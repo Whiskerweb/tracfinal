@@ -25,15 +25,15 @@ export default function WelcomeEmailPartner({
   return (
     <Html>
       <Head />
-      <Preview>Welcome to Dub Partners</Preview>
+      <Preview>Welcome to Traaaction</Preview>
       <Tailwind>
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
             <Section className="mt-8">
-              <Img src={DUB_WORDMARK} height="32" alt="Dub" />
+              <Img src={DUB_WORDMARK} height="32" alt="Traaaction" />
             </Section>
             <Heading className="mx-0 my-7 p-0 text-xl font-semibold text-black">
-              Welcome {name || "to Dub Partners"}!
+              Welcome {name || "to Traaaction"}!
             </Heading>
             <Text className="mb-8 text-sm leading-6 text-gray-600">
               We're excited to have you onboard. Time to start earning rewards
@@ -52,7 +52,7 @@ export default function WelcomeEmailPartner({
               </strong>
               : Start by{" "}
               <Link
-                href="https://ship.dub.co/partner-profile"
+                href="https://docs.traaaction.com/students/partner-profile"
                 className="font-semibold text-black underline underline-offset-4"
               >
                 completing your partner profile
@@ -67,7 +67,7 @@ export default function WelcomeEmailPartner({
               </strong>
               :{" "}
               <Link
-                href="https://ship.dub.co/connect-payouts"
+                href="https://docs.traaaction.com/students/connect-payouts"
                 className="font-semibold text-black underline underline-offset-4"
               >
                 Connect a payout method
@@ -77,7 +77,7 @@ export default function WelcomeEmailPartner({
               based in the UK, you will need to connect a GBP bank account to
               receive payouts.{" "}
               <Link
-                href="https://ship.dub.co/payouts-guide"
+                href="https://docs.traaaction.com/students/payouts"
                 className="font-semibold text-black underline underline-offset-4"
               >
                 Learn more ↗
@@ -110,7 +110,7 @@ export default function WelcomeEmailPartner({
             <Section className="mb-8">
               <Link
                 className="rounded-lg bg-black px-6 py-3 text-center text-[12px] font-semibold text-white no-underline"
-                href="https://ship.dub.co/partners-dashboard"
+                href="https://partners.traaaction.com"
               >
                 Go to your dashboard
               </Link>

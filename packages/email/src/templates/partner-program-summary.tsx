@@ -23,15 +23,6 @@ import {
 } from "@react-email/components";
 import { Footer } from "../components/footer";
 
-const ICONS = {
-  clicks: "https://assets.dub.co/misc/icons/nucleo/cursor-rays.png",
-  leads: "https://assets.dub.co/misc/icons/nucleo/user-plus.png",
-  sales: "https://assets.dub.co/misc/icons/nucleo/invoice-dollar.png",
-  earnings: "https://assets.dub.co/misc/icons/nucleo/money-bills.png",
-} as const;
-
-type Icon = keyof typeof ICONS;
-
 const percentStateMap = {
   positive: {
     color: "bg-green-50 text-green-700",
@@ -246,7 +237,7 @@ export default function PartnerProgramSummary({
 
                 <Section className="mt-8 text-center">
                   <Link
-                    href={`https://partners.dub.co/programs/${program.slug}?start=${reportingPeriod.start}&end=${reportingPeriod.end}`}
+                    href={`https://partners.traaaction.com/programs/${program.slug}?start=${reportingPeriod.start}&end=${reportingPeriod.end}`}
                     className="box-border block w-full rounded-lg bg-black px-0 py-4 text-center text-sm font-semibold leading-none text-white no-underline"
                   >
                     View dashboard
@@ -303,13 +294,14 @@ const Stats = ({
   value: number | string;
   percent?: number;
 }) => {
-  const icon = ICONS[title.toLowerCase() as Icon];
   const { color, sign } = getPercentState(percent);
 
   return (
     <div className="flex flex-row items-center bg-white p-0">
-      <div className="flex rounded-md bg-neutral-100 p-3">
-        <Img src={icon} alt={title} className="h-4 w-4" draggable={false} />
+      <div className="flex rounded-md bg-neutral-100 px-3 py-2">
+        <Text className="m-0 text-sm font-semibold text-neutral-700">
+          {title.slice(0, 1)}
+        </Text>
       </div>
       <div className="ml-3">
         <p className="mb-0 mt-0 text-left text-xs font-medium text-neutral-500">

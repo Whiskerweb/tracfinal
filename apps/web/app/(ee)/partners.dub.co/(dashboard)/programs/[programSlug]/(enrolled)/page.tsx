@@ -8,7 +8,7 @@ export default function ProgramPage() {
       title="Overview"
       titleInfo={{
         title:
-          "Learn how to measure your performance, manage your referral links, and view your earnings for a program on Dub.",
+          "Learn how to measure your performance, manage your referral links, and view your earnings for a startup program on Traaaction.", // Traaaction: Adapted for startup context
         href: "https://dub.co/help/article/navigating-partner-program",
       }}
       controls={<HideProgramDetailsButton />}

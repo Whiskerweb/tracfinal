@@ -61,7 +61,7 @@ export default function PartnerApplicationReceived({
     slug: string;
   };
 }) {
-  const applicationUrl = `https://app.dub.co/${workspace.slug}/program/partners/applications?partnerId=${partner.id}`;
+  const applicationUrl = `https://app.traaaction.com/${workspace.slug}/program/partners/applications?partnerId=${partner.id}`;
 
   return (
     <Html>
@@ -74,7 +74,7 @@ export default function PartnerApplicationReceived({
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
             <Section className="mb-8 mt-6">
-              <Img src={DUB_WORDMARK} width="61" height="32" alt="dub" />
+              <Img src={DUB_WORDMARK} width="61" height="32" alt="Traaaction" />
             </Section>
 
             <Heading className="mx-0 p-0 text-lg font-medium text-neutral-800">
@@ -89,7 +89,7 @@ export default function PartnerApplicationReceived({
                 href={applicationUrl}
                 className="text-neutral-600 underline underline-offset-4"
               >
-                review on Dub
+                review on Traaaction
               </Link>
               .
             </Text>
@@ -155,7 +155,7 @@ export default function PartnerApplicationReceived({
                       href={applicationUrl}
                       className="box-border block w-full rounded-lg bg-black px-0 py-4 text-center text-sm font-semibold leading-none text-white no-underline"
                     >
-                      Review application on Dub
+                      Review application on Traaaction
                     </Link>
                   </Section>
                 </Section>
@@ -164,7 +164,7 @@ export default function PartnerApplicationReceived({
 
             <Footer
               email={email}
-              notificationSettingsUrl={`https://app.dub.co/${workspace.slug}/settings/notifications`}
+              notificationSettingsUrl={`https://app.traaaction.com/${workspace.slug}/settings/notifications`}
             />
           </Container>
         </Body>

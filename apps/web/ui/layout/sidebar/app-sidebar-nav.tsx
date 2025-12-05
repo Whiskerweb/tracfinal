@@ -98,10 +98,11 @@ const NAV_GROUPS: SidebarNavGroups<SidebarNavData> = ({
     },
   },
   {
-    name: "Partner Program",
+    // Traaaction: rebranded to Student Program for startup dashboard
+    name: "Student Program",
     description:
-      "Kickstart viral product-led growth with powerful, branded referral and affiliate programs.",
-    learnMoreHref: "https://dub.co/partners",
+      "Launch and manage your student program to collaborate with students and drive growth together.",
+    learnMoreHref: "https://docs.traaaction.com/student-programs/overview",
     icon: ConnectedDots4,
     href: slug ? `/${slug}/program` : "/program",
     active: pathname.startsWith(`/${slug}/program`),
@@ -206,7 +207,8 @@ const NAV_AREAS: SidebarNavAreas<SidebarNavData> = {
     pendingFraudEventsCount,
     partnerNetworkEnabled,
   }) => ({
-    title: "Partner Program",
+    // Traaaction: rebranded to Student Program for startup dashboard
+    title: "Student Program",
     showNews,
     direction: "left",
     content: [
@@ -241,10 +243,11 @@ const NAV_AREAS: SidebarNavAreas<SidebarNavData> = {
         ],
       },
       {
-        name: "Partners",
+        // Traaaction: rebranded to Students for startup dashboard
+        name: "Students",
         items: [
           {
-            name: "All Partners",
+            name: "All Students",
             icon: Users,
             href: `/${slug}/program/partners`,
             isActive: (pathname: string, href: string) =>
@@ -259,7 +262,7 @@ const NAV_AREAS: SidebarNavAreas<SidebarNavData> = {
           ...(partnerNetworkEnabled
             ? [
                 {
-                  name: "Partner Network",
+                  name: "Student Network",
                   icon: UserPlus,
                   href: `/${slug}/program/network` as `/${string}`,
                   badge: "New",

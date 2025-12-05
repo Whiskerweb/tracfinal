@@ -40,16 +40,17 @@ export function PartnersUpgradeCTA({
         ))}
       </div>
       <div className="max-w-sm text-pretty text-center">
+        {/* Traaaction: rebranded to Student Programs */}
         <span className="text-base font-medium text-neutral-900">
-          {title || "Dub Partners"}
+          {title || "Student Programs"}
         </span>
         <p className="mt-2 text-pretty text-sm text-neutral-500">
           {description || (
             <>
-              Kickstart viral product-led growth with powerful, branded referral
-              and affiliate programs.{" "}
+              Launch and manage your student program to collaborate with students
+              and drive growth together.{" "}
               <Link
-                href="https://dub.co/partners"
+                href="https://docs.traaaction.com/student-programs/overview"
                 target="_blank"
                 className="text-content-default hover:text-content-emphasis font-medium transition-colors"
               >
@@ -120,7 +121,7 @@ function ExamplePartnerCell({
               className="aspect-square h-full rounded-lg border border-neutral-300 bg-neutral-300"
               style={{
                 backgroundImage:
-                  "url(https://assets.dub.co/partners/partner-images.jpg)",
+                  "url(/branding/logo_secondaire.png)",
                 backgroundSize: "1400%", // 14 images
                 backgroundPositionX: (14 - (partner.index % 14)) * 100 + "%",
               }}

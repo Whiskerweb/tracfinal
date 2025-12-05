@@ -32,9 +32,9 @@ export function PartnerBanner({
           target="_blank"
           className="font-semibold underline-offset-2 transition-colors hover:underline"
         >
-          Dub Partners
+          Traaaction {/* Traaaction: Changed "Dub Partners" to "Traaaction" */}
         </a>{" "}
-        to power their affiliate program
+        to power their student program {/* Traaaction: Changed "affiliate program" to "student program" */}
       </p>
     </div>
   );

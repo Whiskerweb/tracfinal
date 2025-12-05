@@ -500,7 +500,7 @@ export const createPartnerSchema = z.object({
     .max(190)
     .email()
     .describe(
-      "The partner's email address. Partners will be able to claim their profile by signing up at `partners.dub.co` with this email.",
+      "The partner's email address. Partners will be able to claim their profile by signing up at `partners.traaaction.com` with this email.",
     ),
   username: z
     .string()

@@ -1,6 +1,7 @@
 import { handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { ratelimitOrThrow } from "@/lib/api/utils";
 import { getUrlQuerySchema } from "@/lib/zod/schemas/links";
+import { APP_NAME } from "@dub/utils";
 import { NextRequest, NextResponse } from "next/server";
 import { getMetaTags } from "./utils";
 
@@ -34,7 +35,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json(
       {
         ...metatags,
-        poweredBy: "Dub - The Modern Link Attribution Platform",
+        poweredBy: `${APP_NAME} - Student programs for startups and students`,
       },
       {
         headers: corsHeaders,

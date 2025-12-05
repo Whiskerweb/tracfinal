@@ -1,4 +1,5 @@
-export const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || "Dub";
+// Traaaction: support for Traaaction domains with Dub fallbacks
+export const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || "Traaaction";
 
 export const SHORT_DOMAIN =
   process.env.NEXT_PUBLIC_APP_SHORT_DOMAIN || "dub.sh";
@@ -6,6 +7,12 @@ export const SHORT_DOMAIN =
 export const APP_HOSTNAMES = new Set([
   `app.${process.env.NEXT_PUBLIC_APP_DOMAIN}`,
   `preview.${process.env.NEXT_PUBLIC_APP_DOMAIN}`,
+  // Explicit Traaaction domain support (backwards compatible with Dub)
+  "app.traaaction.com",
+  "traaaction.com",
+  // Dub legacy domains
+  "app.dub.co",
+  "dub.co",
   "localhost:8888",
   "localhost",
 ]);
@@ -16,6 +23,8 @@ export const APP_DOMAIN =
     : process.env.NEXT_PUBLIC_VERCEL_ENV === "preview"
       ? `https://preview.${process.env.NEXT_PUBLIC_APP_DOMAIN}`
       : "http://localhost:8888";
+
+const BRANDING_BASE_PATH = `${APP_DOMAIN}/branding`;
 
 export const APP_DOMAIN_WITH_NGROK =
   process.env.NEXT_PUBLIC_VERCEL_ENV === "production"
@@ -48,6 +57,10 @@ export const ADMIN_HOSTNAMES = new Set([
 export const PARTNERS_HOSTNAMES = new Set([
   `partners.${process.env.NEXT_PUBLIC_APP_DOMAIN}`,
   `partners-staging.${process.env.NEXT_PUBLIC_APP_DOMAIN}`,
+  // Explicit Traaaction domain support
+  process.env.NEXT_PUBLIC_PARTNERS_APP_DOMAIN || "partners.traaaction.com",
+  // Dub legacy domain
+  "partners.dub.co",
   "partners.localhost:8888",
   "partners.localhost",
 ]);
@@ -66,11 +79,21 @@ export const PARTNERS_DOMAIN_WITH_NGROK =
       ? `https://partners-staging.${process.env.NEXT_PUBLIC_APP_DOMAIN}`
       : process.env.NEXT_PUBLIC_NGROK_URL || "http://partners.localhost:8888";
 
-export const DUB_LOGO = "https://assets.dub.co/logo.png";
-export const DUB_LOGO_SQUARE = "https://assets.dub.co/logo-square.png";
-export const DUB_QR_LOGO = "https://assets.dub.co/logo.png";
-export const DUB_WORDMARK = "https://assets.dub.co/wordmark.png";
-export const DUB_THUMBNAIL = "https://assets.dub.co/thumbnail.jpg";
+// Traaaction: allow overriding Dub assets with Traaaction brand via env, but default to local branding pack
+export const DUB_LOGO =
+  process.env.NEXT_PUBLIC_APP_LOGO_URL ||
+  `${BRANDING_BASE_PATH}/logo_principal.png`;
+export const DUB_LOGO_SQUARE =
+  process.env.NEXT_PUBLIC_APP_LOGO_SQUARE_URL ||
+  `${BRANDING_BASE_PATH}/logo_secondaire.png`;
+export const DUB_QR_LOGO =
+  process.env.NEXT_PUBLIC_APP_QR_LOGO_URL || DUB_LOGO_SQUARE;
+export const DUB_WORDMARK =
+  process.env.NEXT_PUBLIC_APP_WORDMARK_URL ||
+  `${BRANDING_BASE_PATH}/logo_principal.png`;
+export const DUB_THUMBNAIL =
+  process.env.NEXT_PUBLIC_APP_THUMBNAIL_URL ||
+  `${BRANDING_BASE_PATH}/logo_secondaire.png`;
 
 export const DUB_WORKSPACE_ID = "cl7pj5kq4006835rbjlt2ofka";
 export const ACME_WORKSPACE_ID = "clrei1gld0002vs9mzn93p8ik";
@@ -78,4 +101,9 @@ export const ACME_PROGRAM_ID = "prog_CYCu7IMAapjkRpTnr8F1azjN";
 export const LEGAL_WORKSPACE_ID = "clrflia0j0000vs7sqfhz9c7q";
 export const LEGAL_USER_ID = "clqei1lgc0000vsnzi01pbf47";
 
-export const R2_URL = process.env.STORAGE_BASE_URL || "https://dubassets.com";
+export const R2_URL = process.env.STORAGE_BASE_URL || `${APP_DOMAIN}/uploads`;
+
+// Traaaction: trusted badge icon with env override
+export const DUB_TRUSTED_BADGE =
+  process.env.NEXT_PUBLIC_APP_TRUSTED_BADGE_URL ||
+  `${BRANDING_BASE_PATH}/logo_secondaire.png`;

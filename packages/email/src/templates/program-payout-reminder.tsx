@@ -1,4 +1,4 @@
-import { currencyFormatter, DUB_WORDMARK, pluralize } from "@dub/utils";
+import { APP_DOMAIN, currencyFormatter, DUB_WORDMARK, pluralize } from "@dub/utils";
 import {
   Body,
   Column,
@@ -53,7 +53,7 @@ export default function ProgramPayoutReminder({
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-10 max-w-[600px] px-10 py-5">
             <Section className="mb-8 mt-6">
-              <Img src={DUB_WORDMARK} width="61" height="32" alt="dub" />
+              <Img src={DUB_WORDMARK} width="61" height="32" alt="Traaaction" />
             </Section>
 
             <Heading className="mx-0 p-0 text-lg font-medium text-neutral-800">
@@ -73,7 +73,6 @@ export default function ProgramPayoutReminder({
                 <Column className="w-1/2">
                   <Stats
                     title="Total payout amount"
-                    icon="https://assets.dub.co/misc/icons/nucleo/money-bills.png"
                     value={currencyFormatter(payout.amount)}
                   />
                 </Column>
@@ -81,7 +80,6 @@ export default function ProgramPayoutReminder({
                 <Column className="w-1/2">
                   <Stats
                     title="Partners awaiting payout"
-                    icon="https://assets.dub.co/misc/icons/nucleo/users.png"
                     value={payout.partnersCount}
                   />
                 </Column>
@@ -89,7 +87,7 @@ export default function ProgramPayoutReminder({
 
               <Section className="mt-6 text-center">
                 <Link
-                  href={`https://app.dub.co/${workspace.slug}/program/payouts?status=pending&confirmPayouts=true`}
+                  href={`${APP_DOMAIN}/${workspace.slug}/program/payouts?status=pending&confirmPayouts=true`}
                   className="box-border block w-full rounded-lg bg-black px-0 py-4 text-center text-sm leading-none text-white no-underline"
                 >
                   Review and confirm payouts
@@ -108,16 +106,16 @@ export default function ProgramPayoutReminder({
 const Stats = ({
   title,
   value,
-  icon,
 }: {
   title: string;
   value: string | number;
-  icon: string;
 }) => {
   return (
     <Row className="flex">
-      <Column className="flex h-10 w-10 rounded-md bg-neutral-100" align="left">
-        <Img src={icon} alt={title} className="m-auto block h-4 w-4" />
+      <Column className="flex h-10 w-10 items-center justify-center rounded-md bg-neutral-100 text-center">
+        <Text className="m-0 text-sm font-semibold text-neutral-700">
+          {title.slice(0, 1)}
+        </Text>
       </Column>
       <Column className="w-3" />
       <Column align="left" className="flex-1">

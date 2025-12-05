@@ -29,20 +29,20 @@ export default function UpgradeEmail({
   return (
     <Html>
       <Head />
-      <Preview>Thank you for upgrading to Dub {plan}!</Preview>
+      <Preview>Thank you for upgrading to Traaaction {plan}!</Preview>
       <Tailwind>
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
             <Section className="mt-8">
-              <Img src={DUB_WORDMARK} height="32" alt="Dub" />
+              <Img src={DUB_WORDMARK} height="32" alt="Traaaction" />
             </Section>
             <Heading className="mx-0 my-7 p-0 text-xl font-medium text-black">
-              Thank you for upgrading to Dub {plan}!
+              Thank you for upgrading to Traaaction {plan}!
             </Heading>
             <Section className="my-8">
               <Img
-                src="https://assets.dub.co/misc/thank-you-thumbnail.jpg"
-                alt="Thank you"
+                src={DUB_WORDMARK}
+                alt="Traaaction"
                 className="max-w-[500px]"
               />
             </Section>
@@ -50,12 +50,12 @@ export default function UpgradeEmail({
               Hey{name && ` ${name}`}!
             </Text>
             <Text className="text-sm leading-6 text-black">
-              My name is Steven, and I'm the founder of Dub.
+              My name is Steven, and I'm the founder of Traaaction.
             </Text>
             <Text className="text-sm leading-6 text-black">
               I wanted to personally reach out to thank you for upgrading to{" "}
-              <strong>Dub {plan}</strong>! Your support means the world to us
-              and helps us continue to build and improve Dub.
+              <strong>Traaaction {plan}</strong>! Your support means the world to
+              us and helps us continue to build and improve Traaaction.
             </Text>
             <Text className="text-sm leading-6 text-black">
               On the {plan} plan, you now have access to:
@@ -75,7 +75,7 @@ export default function UpgradeEmail({
               hesitate to reach out – I'm always happy to help!
             </Text>
             <Text className="text-sm font-light leading-6 text-neutral-400">
-              Steven from Dub
+              Steven from Traaaction
             </Text>
             <Footer email={email} marketing />
           </Container>

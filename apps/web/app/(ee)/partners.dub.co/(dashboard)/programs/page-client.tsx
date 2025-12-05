@@ -21,8 +21,8 @@ export function PartnersDashboardPageClient() {
     <PageWidthWrapper className="pb-10">
       {programEnrollments?.length == 0 ? (
         <SimpleEmptyState
-          title="No programs"
-          description="When you've joined or applied for a program it will appear here."
+          title="No startups" // Traaaction: Changed "programs" to "startups" for UI
+          description="When you've joined or applied for a startup program it will appear here." // Traaaction: Adapted wording for startups
           graphic={
             <div className="border-border-subtle flex flex-col gap-4 rounded-xl border p-3 shadow-[0_4px_12px_#0001]">
               <HexadecagonStar className="text-content-default size-6" />

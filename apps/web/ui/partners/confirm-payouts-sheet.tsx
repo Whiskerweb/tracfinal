@@ -517,7 +517,7 @@ function ConfirmPayoutsSheetContent() {
 
   const partnerColumn = useMemo(
     () => ({
-      header: "Partner",
+      header: "Student", // Traaaction: Changed "Partner" to "Student"
       cell: ({ row }) => (
         <PartnerRowItem
           partner={{

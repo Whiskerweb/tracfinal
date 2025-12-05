@@ -8,9 +8,10 @@ export default function ProgramPayoutsPage() {
     <PageContent
       title="Payouts"
       titleInfo={{
+        // Traaaction: rebranded copy and docs link for startup dashboard
         title:
-          "Learn more about how you can send payouts to your affiliate partners globally with Dub.",
-        href: "https://dub.co/help/article/partner-payouts",
+          "Learn more about how you can send payouts to your students globally with Traaaction.",
+        href: "https://docs.traaaction.com/student-programs/payouts",
       }}
       controls={<ProgramPayoutSettingsButton />}
     >

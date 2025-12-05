@@ -41,7 +41,7 @@ export default function ConnectedPayoutMethod({
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
             <Section className="mb-8 mt-6">
-              <Img src={DUB_WORDMARK} width="65" height="32" alt="dub" />
+              <Img src={DUB_WORDMARK} width="65" height="32" alt="Traaaction" />
             </Section>
 
             <Heading className="mx-0 p-0 text-lg font-medium text-neutral-800">
@@ -50,7 +50,7 @@ export default function ConnectedPayoutMethod({
 
             <Text className="mb-6 text-sm leading-6 text-neutral-600">
               Great news! Your bank account has been successfully connected to
-              your Dub partner account. You're all set to receive payouts.
+              your Traaaction student account. You're all set to receive payouts.
             </Text>
 
             {/* Payout Method Details Card */}
@@ -105,7 +105,7 @@ export default function ConnectedPayoutMethod({
             {/* Action Buttons */}
             <Section className="mb-6">
               <Link
-                href="https://partners.dub.co/payouts"
+                href="https://partners.traaaction.com/payouts"
                 className="box-border block w-full rounded-md bg-black px-0 py-3 text-center text-sm font-medium leading-none text-white no-underline"
               >
                 View payouts dashboard
@@ -123,7 +123,7 @@ export default function ConnectedPayoutMethod({
                 </strong>
                 : If you haven't already,{" "}
                 <Link
-                  href="https://ship.dub.co/partner-profile"
+                  href="https://docs.traaaction.com/students/partner-profile"
                   className="font-semibold text-black underline underline-offset-4"
                 >
                   complete your partner profile

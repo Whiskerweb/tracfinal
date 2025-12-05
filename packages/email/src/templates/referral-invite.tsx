@@ -1,3 +1,4 @@
+// Traaaction: rebranded referral invite email from Dub → Traaaction
 import { DUB_WORDMARK } from "@dub/utils";
 import {
   Body,
@@ -16,7 +17,7 @@ import { Footer } from "../components/footer";
 
 export default function ReferralInvite({
   email = "panic@thedis.co",
-  url = "https://dub.co",
+  url = "https://traaaction.com",
   workspaceUser = "Brendon Urie",
   workspaceUserEmail = "panic@thedis.co",
 }: {
@@ -28,15 +29,15 @@ export default function ReferralInvite({
   return (
     <Html>
       <Head />
-      <Preview>Sign up for Dub</Preview>
+      <Preview>Sign up for Traaaction</Preview>
       <Tailwind>
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
             <Section className="mt-8">
-              <Img src={DUB_WORDMARK} height="32" alt="Dub" />
+              <Img src={DUB_WORDMARK} height="32" alt="Traaaction" />
             </Section>
             <Heading className="mx-0 my-7 p-0 text-xl font-medium text-black">
-              Sign up for Dub
+              Sign up for Traaaction
             </Heading>
             {workspaceUser && workspaceUserEmail ? (
               <Text className="text-sm leading-6 text-black">
@@ -47,11 +48,11 @@ export default function ReferralInvite({
                 >
                   {workspaceUserEmail}
                 </Link>
-                ) has invited you to start using Dub!
+                ) has invited you to start using Traaaction!
               </Text>
             ) : (
               <Text className="text-sm leading-6 text-black">
-                You have been invited to start using Dub!
+                You have been invited to start using Traaaction!
               </Text>
             )}
             <Section className="mb-8 mt-8">

@@ -118,7 +118,7 @@ function ExportPartnersModal({
       setShowModal={setShowExportPartnersModal}
     >
       <div className="space-y-2 border-b border-neutral-200 p-4 sm:p-6">
-        <h3 className="text-lg font-medium leading-none">Export partners</h3>
+        <h3 className="text-lg font-medium leading-none">Export students</h3>
       </div>
 
       <form onSubmit={onSubmit}>
@@ -189,7 +189,7 @@ function ExportPartnersModal({
           <Button
             type="submit"
             loading={isSubmitting}
-            text="Export partners"
+            text="Export students"
             className="h-8 w-fit px-3"
           />
         </div>

@@ -43,7 +43,7 @@ export function GroupAdditionalLinks() {
           </h3>
           <InfoTooltip
             content={
-              "Allow partners to create additional referral links. [Learn more.](https://dub.co/help/article/partner-link-settings#additional-partner-links)"
+              "Allow students to create additional referral links. [Learn more.](https://docs.traaaction.com/student-programs/links#additional-links)"
             }
           />
         </div>

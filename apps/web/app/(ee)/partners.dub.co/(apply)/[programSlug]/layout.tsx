@@ -27,8 +27,8 @@ export async function generateMetadata(props: {
   }
 
   return constructMetadata({
-    title: `${program.name} Affiliate Program`,
-    description: `Join the ${program.name} affiliate program and ${
+    title: `${program.name} Student Program`, // Traaaction: Changed "Affiliate Program" to "Student Program"
+    description: `Join the ${program.name} student program and ${ // Traaaction: Changed "affiliate program" to "student program"
       program.rewards && program.rewards.length > 0
         ? formatRewardDescription(program.rewards[0]).toLowerCase()
         : "earn commissions"
@@ -122,7 +122,7 @@ export default async function ApplyLayout(
         {/* Background grid */}
         <div className="absolute inset-0 flex h-fit w-full items-center justify-center">
           <img
-            src="https://assets.dub.co/misc/program-apply-grid.svg"
+            src="/branding/logo_secondaire.png/misc/program-apply-grid.svg"
             alt=""
             width={1280}
             height={480}

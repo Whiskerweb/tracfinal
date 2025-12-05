@@ -30,7 +30,7 @@ export const PayoutStatusBadgePartner = ({
       payout.status === "pending" &&
       payout.amount < program.minPayoutAmount
     ) {
-      return `This program's minimum payout amount is ${currencyFormatter(
+      return `This startup program's minimum payout amount is ${currencyFormatter( // Traaaction: Clarified as "startup program"
         program.minPayoutAmount,
         { trailingZeroDisplay: "stripIfInteger" },
       )}. This payout will be accrued and processed during the next payout period.`;

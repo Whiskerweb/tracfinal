@@ -72,7 +72,7 @@ export const GET = withPartnerProfile(async ({ partner, params }) => {
 
   const invoiceMetadata = [
     {
-      label: "Program",
+      label: "Startup", // Traaaction: Changed "Program" to "Startup"
       value: (
         <View style={tw("flex-row items-center gap-2")}>
           {payout.program.logo && (

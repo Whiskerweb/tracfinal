@@ -1,3 +1,4 @@
+// Traaaction: rebranded onboarding email copy from Dub → Traaaction
 import { DUB_WORDMARK } from "@dub/utils";
 import {
   Body,
@@ -25,18 +26,18 @@ export default function WelcomeEmail({
   return (
     <Html>
       <Head />
-      <Preview>Welcome to Dub</Preview>
+      <Preview>Welcome to Traaaction</Preview>
       <Tailwind>
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
             <Section className="mt-8">
-              <Img src={DUB_WORDMARK} height="32" alt="Dub" />
+              <Img src={DUB_WORDMARK} height="32" alt="Traaaction" />
             </Section>
             <Heading className="mx-0 my-7 p-0 text-xl font-semibold text-black">
-              Welcome {name || "to Dub"}!
+              Welcome {name || "to Traaaction"}!
             </Heading>
             <Text className="mb-8 text-sm leading-6 text-gray-600">
-              Thank you for signing up for Dub! You can now start creating short
+              Thank you for signing up for Traaaction! You can now start creating short
               links, track conversions, and explore our API.
             </Text>
 
@@ -52,14 +53,14 @@ export default function WelcomeEmail({
               </strong>
               :{" "}
               <Link
-                href="https://dub.co/help/article/how-to-add-custom-domain"
+                href="https://docs.traaaction.com/links/custom-domain"
                 className="font-semibold text-black underline underline-offset-4"
               >
                 Add a custom domain
               </Link>{" "}
               or{" "}
               <Link
-                href="https://dub.co/help/article/free-dot-link-domain"
+                href="https://docs.traaaction.com/links/free-link-domain"
                 className="font-semibold text-black underline underline-offset-4"
               >
                 claim a free .link domain
@@ -73,7 +74,7 @@ export default function WelcomeEmail({
               </strong>
               : Monitor{" "}
               <Link
-                href="https://dub.co/help/article/dub-analytics"
+                href="https://docs.traaaction.com/analytics/overview"
                 className="font-semibold text-black underline underline-offset-4"
               >
                 click data
@@ -88,7 +89,7 @@ export default function WelcomeEmail({
               : Measure how your links convert to signups and sales with our
               built-in{" "}
               <Link
-                href="https://dub.co/help/article/dub-conversions"
+                href="https://docs.traaaction.com/conversions/tracking"
                 className="font-semibold text-black underline underline-offset-4"
               >
                 conversion tracking API
@@ -102,7 +103,7 @@ export default function WelcomeEmail({
               </strong>
               :{" "}
               <Link
-                href="https://dub.co/docs/introduction"
+                href="https://docs.traaaction.com/api/introduction"
                 className="font-semibold text-black underline underline-offset-4"
               >
                 Check out our docs
@@ -113,7 +114,7 @@ export default function WelcomeEmail({
             <Section className="mb-8">
               <Link
                 className="rounded-lg bg-black px-6 py-3 text-center text-[12px] font-semibold text-white no-underline"
-                href="https://app.dub.co"
+                href="https://app.traaaction.com"
               >
                 Go to your dashboard
               </Link>

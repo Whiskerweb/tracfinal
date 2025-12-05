@@ -77,7 +77,7 @@ function UnbanPartnerModal({
       setShowModal={setShowUnbanPartnerModal}
     >
       <div className="border-b border-neutral-200 p-4 sm:p-6">
-        <h3 className="text-lg font-medium leading-none">Unban partner</h3>
+        <h3 className="text-lg font-medium leading-none">Unban student</h3>
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)}>
@@ -136,7 +136,7 @@ function UnbanPartnerModal({
           />
           <Button
             type="submit"
-            text="Unban partner"
+            text="Unban student"
             disabled={isDisabled}
             loading={isPending}
             className="h-8 w-fit px-3"

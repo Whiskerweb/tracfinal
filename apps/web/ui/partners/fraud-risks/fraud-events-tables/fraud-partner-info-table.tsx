@@ -41,7 +41,7 @@ export function FraudPartnerInfoTable() {
       },
       {
         id: "partner",
-        header: "Partner",
+        header: "Student", // Traaaction: Changed "Partner" to "Student"
         minSize: 180,
         size: 220,
         cell: ({ row }) =>

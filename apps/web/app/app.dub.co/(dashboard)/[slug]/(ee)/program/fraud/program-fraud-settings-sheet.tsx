@@ -132,7 +132,7 @@ function ProgramFraudSettingsSheetContent({
                 Fraud settings
                 <InfoTooltip
                   content={
-                    "Learn more about our fraud and risk flags, including how to configure them. [Learn more.](https://dub.co/help/article/fraud-and-risk-flags)"
+                    "Learn more about our fraud and risk flags, including how to configure them. [Learn more.](https://docs.traaaction.com/student-programs/fraud-and-risk)"
                   }
                 />
               </Sheet.Title>

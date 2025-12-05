@@ -1,10 +1,8 @@
 import { prisma } from "@dub/prisma";
 import { Prisma } from "@dub/prisma/client";
-import { nanoid } from "@dub/utils";
+import { nanoid, R2_URL } from "@dub/utils";
 import "dotenv-flow/config";
 import { storage } from "../lib/storage";
-
-const R2_URL = "https://dubassets.com";
 
 async function main() {
   const where: Prisma.CustomerWhereInput = {

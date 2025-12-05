@@ -18,7 +18,7 @@ export function ReferralsEmbedEarningsSummary({
           <InfoTooltip content="Summary of your commission earnings from your referrals." />
         </div>
         <a
-          href={`https://partners.dub.co/${programSlug}/register${
+          href={`https://partners.traaaction.com/${programSlug}/register${
             partnerEmail ? `?email=${partnerEmail}` : ""
           }`}
           target="_blank"

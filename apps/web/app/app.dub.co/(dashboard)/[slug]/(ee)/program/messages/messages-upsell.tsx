@@ -14,8 +14,8 @@ export function MessagesUpsell() {
       title="Messages"
       titleInfo={{
         title:
-          "Chat with your partners in real time, with email notifications & read statuses built in.",
-        href: "https://dub.co/help/article/messaging-partners",
+          "Chat with your students in real time, with email notifications & read statuses built in.",
+        href: "https://docs.traaaction.com/student-programs/messaging",
       }}
     >
       {partnersUpgradeModal}
@@ -29,7 +29,7 @@ export function MessagesUpsell() {
           <DemoMessage
             isCurrentUser={true}
             avatarIndex={6}
-            programImage="https://assets.dub.co/misc/acme-logo.png"
+            programImage="/branding/logo_principal.png"
             text="That’d be perfect! I’ll send you the launch assets. 🎉🎉🎉"
           />
           <DemoMessage
@@ -44,14 +44,14 @@ export function MessagesUpsell() {
           </span>
           <p className="text-content-subtle mt-2 text-sm">
             <a
-              href="https://dub.co/help/article/messaging-partners"
+              href="https://docs.traaaction.com/student-programs/messaging"
               target="_blank"
               rel="noopener noreferrer"
               className="text-content-default hover:text-content-emphasis cursor-alias underline decoration-dotted underline-offset-2"
             >
               Messaging
             </a>{" "}
-            makes working with partners easier. Available on Advanced plans and
+            makes working with students easier. Available on Advanced plans and
             higher.
           </p>
         </div>
@@ -92,9 +92,8 @@ const DemoMessage = ({
         <div
           className="size-8 shrink-0 rounded-full bg-neutral-300"
           style={{
-            backgroundImage:
-              "url(https://assets.dub.co/partners/partner-images.jpg)",
-            backgroundSize: "1400%", // 14 images
+            backgroundImage: "url(/branding/logo_secondaire.png)",
+            backgroundSize: "cover",
             backgroundPositionX: (14 - (avatarIndex % 14)) * 100 + "%",
           }}
         />

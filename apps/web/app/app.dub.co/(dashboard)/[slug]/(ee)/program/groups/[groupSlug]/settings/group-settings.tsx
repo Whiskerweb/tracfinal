@@ -144,10 +144,11 @@ function GroupSettingsForm({ group }: { group: GroupProps }) {
           heading="Group ID"
           description={
             <>
-              For setting up the Dub embedded referral dashboard within your
+              {/* Traaaction: rebranded embedded referrals description */}
+              For setting up the Traaaction embedded referral dashboard within your
               app.{" "}
               <Link
-                href="https://dub.co/docs/partners/embedded-referrals"
+                href="https://docs.traaaction.com/student-programs/embedded-referrals"
                 target="_blank"
                 className="underline"
               >

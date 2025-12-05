@@ -9,9 +9,10 @@ export default function ProgramAnalytics() {
     <PageContent
       title="Analytics"
       titleInfo={{
+        // Traaaction: rebranded copy and docs link for startup dashboard
         title:
-          "Learn how to use Dub to track and measure your program's performance.",
-        href: "https://dub.co/help/article/program-analytics",
+          "Learn how to use Traaaction to track and measure your student program's performance.",
+        href: "https://docs.traaaction.com/student-programs/analytics",
       }}
     >
       <PageWidthWrapper>

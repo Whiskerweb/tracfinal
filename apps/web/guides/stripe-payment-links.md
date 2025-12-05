@@ -2,7 +2,7 @@ If you're using [Stripe Payment Links](https://docs.stripe.com/payment-links), s
 
 Then, when a user clicks on the shortened link, Dub will automatically append the unique click ID as the `client_reference_id` [query parameter](https://docs.stripe.com/payment-links/url-parameters) to the payment link.
 
-![Stripe payment link with Dub click ID](https://assets.dub.co/cms/conversions-payment-links.jpg)
+![Stripe payment link with Dub click ID](/branding/logo_secondaire.png/cms/conversions-payment-links.jpg)
 
 Finally, when the user completes the checkout flow, Dub will automatically track the sale event and update the customer's `externalId` with their Stripe customer ID for future reference.
 

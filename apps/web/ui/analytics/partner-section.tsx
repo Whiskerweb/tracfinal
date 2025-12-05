@@ -122,8 +122,9 @@ export function PartnerSection() {
   return (
     <AnalyticsCard
       tabs={[
-        { id: "segments", label: "Partner Segments", icon: Users6 },
-        { id: "links", label: "Partner Links", icon: Hyperlink },
+        // Traaaction: rebranded analytics UI copy (students/startups)
+        { id: "segments", label: "Student Segments", icon: Users6 },
+        { id: "links", label: "Student Links", icon: Hyperlink },
       ]}
       expandLimit={8}
       hasMore={(data?.length ?? 0) > 8}

@@ -107,13 +107,13 @@ function DubPartnersPopupInner({
         <div className="animate-slide-up-fade relative flex w-[260px] flex-col rounded-lg border border-neutral-900 bg-neutral-800 p-3 text-left">
           <div className="relative">
             <Link
-              href="https://dub.co/partners"
+              href="https://traaaction.com/student-programs"
               target="_blank"
               className="group relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-md border border-neutral-900 bg-neutral-800"
             >
               <BlurImage
-                src="https://assets.dub.co/misc/dub-partners-thumbnail.jpg"
-                alt="thumbnail"
+                src="/branding/logo_secondaire.png"
+                alt="Traaaction student programs"
                 fill
                 className="object-cover opacity-60"
               />
@@ -130,11 +130,11 @@ function DubPartnersPopupInner({
             </button>
           </div>
           <h2 className="text-content-inverted mt-4 text-sm font-semibold">
-            Dub Partners unlocked
+            Student Programs unlocked
           </h2>
           <p className="mt-1.5 text-xs text-neutral-300">
-            Kickstart viral product-led growth with powerful, branded partner
-            programs.
+            Launch and manage your student program to collaborate with students
+            and drive growth together.
           </p>
           <div className="mt-4 grid w-full grid-cols-2 gap-2">
             <Link

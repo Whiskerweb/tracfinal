@@ -59,7 +59,7 @@ export function PartnersGraphic({ className }: { className?: string }) {
                     className="bg-bg-emphasis aspect-square h-full"
                     style={{
                       backgroundImage:
-                        "url(https://assets.dub.co/partners/partner-images.jpg)",
+                        "url(/branding/logo_secondaire.png/partners/partner-images.jpg)",
                       backgroundSize: "1400%", // 14 images
                       backgroundPositionX: (14 - (idx % 14)) * 100 + "%",
                     }}

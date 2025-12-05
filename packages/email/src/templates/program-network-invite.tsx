@@ -26,21 +26,21 @@ export default function ProgramNetworkInvite({
   },
   rewards = [
     {
-      icon: "https://assets.dub.co/email-assets/icons/invoice-dollar.png",
+      icon: DUB_WORDMARK,
       label: "Earn up to 65% per sale for 1 year",
     },
     {
-      icon: "https://assets.dub.co/email-assets/icons/gift.png",
+      icon: DUB_WORDMARK,
       label: "New users get 20% off for 3 months",
     },
   ],
   bounties = [
     {
-      icon: "https://assets.dub.co/email-assets/icons/heart.png",
+      icon: DUB_WORDMARK,
       label: "Create a YouTube video about Acme",
     },
     {
-      icon: "https://assets.dub.co/email-assets/icons/trophy.png",
+      icon: DUB_WORDMARK,
       label: "Earn $100 after generating $1,000 in revenue",
     },
   ],
@@ -64,7 +64,7 @@ export default function ProgramNetworkInvite({
           <Container className="mx-auto my-8 max-w-[600px] px-8 py-8">
             <Section className="mb-8 mt-6">
               <Img
-                src={program.logo || "https://assets.dub.co/logo.png"}
+                src={program.logo || DUB_WORDMARK}
                 height="32"
                 alt={program.name}
               />
@@ -76,14 +76,14 @@ export default function ProgramNetworkInvite({
 
             <Text className="text-sm leading-6 text-neutral-600">
               {name && !name.includes("@") && <>Hi {name}, </>}
-              {program.name} found you on the Dub Partner Network and invited
-              you to join their partner program.
+              {program.name} found you on the Traaaction Student Network and
+              invited you to join their program.
             </Text>
 
             <Section className="my-8">
               <Link
                 className="rounded-lg bg-neutral-900 px-4 py-3 text-[12px] font-semibold text-white no-underline"
-                href={`https://partners.dub.co/${program.slug}/register?email=${encodeURIComponent(email)}&next=/programs/${program.slug}`}
+                href={`https://partners.traaaction.com/${program.slug}/register?email=${encodeURIComponent(email)}&next=/programs/${program.slug}`}
               >
                 Accept Invite
               </Link>

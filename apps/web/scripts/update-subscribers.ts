@@ -26,7 +26,7 @@ async function main() {
     }
 
     console.log(
-      `Subscribed ${user.email} to partners.dub.co and unsubscribed from app.dub.co`,
+      `Subscribed ${user.email} to partners.traaaction.com and unsubscribed from app.dub.co`,
     );
   }
 }

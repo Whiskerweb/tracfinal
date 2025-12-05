@@ -1,3 +1,4 @@
+const path = require("path");
 const { PrismaPlugin } = require("@prisma/nextjs-monorepo-workaround-plugin");
 
 // Suppress specific external package warnings
@@ -38,7 +39,28 @@ module.exports = {
       "@dub/ui",
       "@dub/utils",
       "@team-plain/typescript-sdk",
+      "lucide-react",
+      "@radix-ui/react-hover-card",
+      "motion",
+      "react-hook-form",
     ],
+    // Optimisations supplémentaires pour le développement
+    webVitalsAttribution: ["CLS", "LCP"],
+    // Améliore les performances de compilation
+    optimizeServerReact: true,
+    // Utilise le SWC minifier (plus rapide)
+    swcMinify: true,
+  },
+  // Configuration du compilateur pour de meilleures performances
+  compiler: {
+    removeConsole: false, // Garder les console.log en dev
+  },
+  // Optimisation du cache et de la mémoire
+  onDemandEntries: {
+    // période pendant laquelle une page reste en cache (en ms)
+    maxInactiveAge: 60 * 1000, // 1 minute au lieu de 15 secondes par défaut
+    // nombre de pages à garder simultanément
+    pagesBufferLength: 5, // réduit de 2 à 5 pour équilibrer
   },
   webpack: (config, { webpack, isServer }) => {
     if (isServer) {
@@ -58,19 +80,30 @@ module.exports = {
       exprContextCritical: false,
     };
 
+    config.resolve = config.resolve || {};
+    config.resolve.alias = {
+      ...(config.resolve.alias || {}),
+      "zod/v3": path.resolve(__dirname, "lib/zod-v3-shim.ts"),
+    };
+
     return config;
   },
   images: {
     remotePatterns: [
+      // Traaaction: allow Traaaction asset domains for when logos are hosted
       {
-        hostname: "assets.dub.co", // for Dub's static assets
+        hostname: "cdn.traaaction.com",
       },
       {
-        hostname: "dubassets.com", // for Dub's user generated images
+        hostname: "assets.traaaction.com",
       },
       {
-        hostname: "dev.dubassets.com", // dev bucket
+        hostname: "traaaction.com",
       },
+      {
+        hostname: "app.traaaction.com",
+      },
+      // Third-party image sources
       {
         hostname: "www.google.com",
       },

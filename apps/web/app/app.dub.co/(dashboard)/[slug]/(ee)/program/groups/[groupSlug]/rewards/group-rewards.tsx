@@ -301,7 +301,7 @@ const Banner = () => {
               </p>
             </div>
             <a
-              href="https://dub.co/help/article/partner-rewards"
+              href="https://docs.traaaction.com/student-programs/rewards"
               target="_blank"
               className={cn(
                 buttonVariants({ variant: "secondary" }),

@@ -36,10 +36,11 @@ export function ProgramCard({
 
   const defaultLink = programEnrollment.links?.[0];
 
+  // Traaaction: Adapted status messages for student/startup context
   const statusDescriptions = {
-    banned: "You're banned from this program.",
+    banned: "You're banned from this startup program.",
     rejected: "Your application has been rejected.",
-    deactivated: "Your partnership has been deactivated.",
+    deactivated: "Your enrollment has been deactivated.",
   };
   const statusDescription = statusDescriptions[status];
 
@@ -86,7 +87,7 @@ export function ProgramCard({
                 href={`/messages/${program.slug}`}
                 className="text-neutral-400 underline decoration-dotted underline-offset-2 hover:text-neutral-700"
               >
-                Reach out to the {program.name} team
+                Reach out to the {program.name} startup team // Traaaction: Clarified as startup team
               </Link>{" "}
               if you have any questions.
             </p>

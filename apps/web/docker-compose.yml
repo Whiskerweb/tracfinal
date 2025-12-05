@@ -23,17 +23,14 @@ services:
     image: ghcr.io/mattrobenolt/ps-http-sim:latest
     command:
       [
-        "-mysql-no-pass",
+        "-mysql-addr=switchback.proxy.rlwy.net:37558",
+        "-mysql-dbname=railway",
+        "-mysql-user=root",
+        "-mysql-pass=GSsqeKSALiZIonyIoqrtGpHXWtAcxhhC",
         "-listen-port=3900",
-        "-mysql-dbname=planetscale",
-        "-mysql-addr=ps-mysql",
       ]
-    depends_on:
-      - ps-mysql
     ports:
       - 3900:3900
-    links:
-      - ps-mysql
 
   mailhog:
     image: "mailhog/mailhog:latest"

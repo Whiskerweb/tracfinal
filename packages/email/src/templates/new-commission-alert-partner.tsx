@@ -48,7 +48,7 @@ export default function NewCommissionAlertPartner({
   shortLink?: string | null;
 }) {
   const earningsInDollars = currencyFormatter(commission.earnings);
-  const linkToEarnings = `https://partners.dub.co/programs/${program.slug}/earnings`;
+  const linkToEarnings = `https://partners.traaaction.com/programs/${program.slug}/earnings`;
 
   return (
     <Html>
@@ -57,14 +57,14 @@ export default function NewCommissionAlertPartner({
         You just earned {earningsInDollars} in commissions via{" "}
         {shortLink
           ? `your referral link ${getPrettyUrl(shortLink)}`
-          : "Dub Partners"}
+          : "Traaaction"}
       </Preview>
       <Tailwind>
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
             <Section className="mt-8">
               <Img
-                src={program.logo || "https://assets.dub.co/logo.png"}
+                src={program.logo || DUB_WORDMARK}
                 height="32"
                 alt={program.name}
               />
@@ -159,7 +159,7 @@ export default function NewCommissionAlertPartner({
             </Section>
             <Footer
               email={email}
-              notificationSettingsUrl="https://partners.dub.co/settings/notifications"
+              notificationSettingsUrl="https://partners.traaaction.com/settings/notifications"
             />
           </Container>
         </Body>

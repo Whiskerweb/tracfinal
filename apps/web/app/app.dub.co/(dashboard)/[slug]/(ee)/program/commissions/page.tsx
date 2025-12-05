@@ -12,9 +12,10 @@ export default function ProgramCommissions() {
     <PageContent
       title="Commissions"
       titleInfo={{
+        // Traaaction: rebranded copy and docs link for startup dashboard
         title:
-          "Learn how partner commissions work on Dub, and how to create manual commissions or clawbacks.",
-        href: "https://dub.co/help/article/partner-commissions-clawbacks",
+          "Learn how student commissions work on Traaaction, and how to create manual commissions or clawbacks.",
+        href: "https://docs.traaaction.com/student-programs/commissions",
       }}
       controls={
         <>

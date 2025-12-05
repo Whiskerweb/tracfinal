@@ -124,7 +124,7 @@ async function handler(req: Request) {
     /*
       Process 100 partners at a time for a program that match the criteria:
       - is currently approved
-      - has signed up for partners.dub.co
+      - has signed up for partners.traaaction.com
       - has links that have at least 1 total lead
     */
     while (true) {
@@ -169,7 +169,7 @@ async function handler(req: Request) {
       });
 
       console.log(
-        `Found ${programEnrollments.length} active partners that have signed up for partners.dub.co and have links with at least 1 total lead.`,
+        `Found ${programEnrollments.length} active partners that have signed up for partners.traaaction.com and have links with at least 1 total lead.`,
       );
 
       if (programEnrollments.length === 0) {

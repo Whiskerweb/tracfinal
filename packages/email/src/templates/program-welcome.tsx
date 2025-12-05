@@ -1,3 +1,4 @@
+// Traaaction: rebranded program welcome email for student programs
 import {
   DUB_LOGO,
   DUB_THUMBNAIL,
@@ -42,30 +43,30 @@ export default function ProgramWelcome({
     logo: string | null;
   };
 }) {
-  const workspaceUrlPrefix = `https://app.dub.co/${workspace.slug}`;
+  const workspaceUrlPrefix = `https://app.traaaction.com/${workspace.slug}`;
 
   return (
     <Html>
       <Head />
-      <Preview>Congratulations on creating a program!</Preview>
+      <Preview>Congratulations on creating your student program!</Preview>
       <Tailwind>
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-10 max-w-[600px] px-10 py-5">
             <Section className="mt-8">
-              <Img src={DUB_WORDMARK} height="32" alt="Dub" />
+              <Img src={DUB_WORDMARK} height="32" alt="Traaaction" />
             </Section>
             <Heading
               className="mt-8 text-lg font-semibold leading-7 text-neutral-900"
               as="h2"
             >
-              Congratulations on creating a program!
+              Congratulations on creating your student program!
             </Heading>
             <Text className="mb-6 mt-5 text-sm leading-5 text-neutral-600">
-              Your program{" "}
+              Your student program{" "}
               <span className="font-semibold text-neutral-800">
                 {program.name}
               </span>{" "}
-              is created and ready to share with your partners.
+              is created and ready to share with students.
             </Text>
             <Section className="mb-6 rounded-xl border border-solid border-neutral-200 bg-neutral-50 px-6 py-4">
               <Row>
@@ -112,17 +113,17 @@ export default function ProgramWelcome({
                 interactive builder
               </Link>{" "}
               to create a beautiful, branded program application form to get
-              more partners applying to join your program.
+              more students applying to join your program.
             </Text>
             <Text className="mb-4 text-sm leading-5 text-neutral-800">
               2. <span className="font-medium">Connect your bank account</span>:{" "}
               <Link
-                href="https://dub.co/help/article/how-to-set-up-bank-account"
+                href="https://docs.traaaction.com/student-programs/bank-account"
                 className="font-semibold text-neutral-800 underline underline-offset-2"
               >
                 Set up a bank account
               </Link>{" "}
-              to start paying out commissions to your partners.
+              to start paying out commissions to your students.
             </Text>
             <Text className="mb-4 text-sm leading-5 text-neutral-800">
               3. <span className="font-medium">Set up conversion tracking</span>
@@ -133,20 +134,20 @@ export default function ProgramWelcome({
               >
                 Follow our quickstart guide
               </Link>{" "}
-              to set up conversion tracking for your program.
+              to set up conversion tracking for your student program.
             </Text>
             <Text className="mb-4 text-sm leading-5 text-neutral-800">
-              4. <span className="font-medium">Invite your partners</span>:
+              4. <span className="font-medium">Invite your students</span>:
               Easily{" "}
               <Link
                 href={`${workspaceUrlPrefix}/program/partners`}
                 className="font-semibold text-neutral-800 underline underline-offset-2"
               >
-                invite influencers, affiliates, and users
+                invite students
               </Link>{" "}
               to your program, or{" "}
               <Link
-                href="https://dub.co/docs/partners/embedded-referrals"
+                href="https://docs.traaaction.com/student-programs/embedded-referrals"
                 className="font-semibold text-neutral-800 underline underline-offset-2"
               >
                 enroll them automatically.
@@ -161,7 +162,7 @@ export default function ProgramWelcome({
               >
                 click, lead, and sale-based rewards
               </Link>{" "}
-              to incentivize your partners to drive more traffic and
+              to incentivize your students to drive more traffic and
               conversions.
             </Text>
             <Section className="my-10">

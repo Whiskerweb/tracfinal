@@ -26,22 +26,22 @@ const socials = [
   {
     name: "Twitter",
     icon: Twitter,
-    href: "https://twitter.com/dubdotco",
+    href: "https://twitter.com/traaaction",
   },
   {
     name: "LinkedIn",
     icon: LinkedIn,
-    href: "https://www.linkedin.com/company/dubinc",
+    href: "https://www.linkedin.com/company/traaaction",
   },
   {
     name: "GitHub",
     icon: Github,
-    href: "https://github.com/dubinc/dub",
+    href: "https://github.com/traaaction",
   },
   {
     name: "YouTube",
     icon: YouTube,
-    href: "https://www.youtube.com/@dubdotco",
+    href: "https://www.youtube.com/@traaaction",
   },
 ];
 
@@ -54,7 +54,7 @@ const navigation = {
         href,
       }),
     ),
-    { id: null, name: "Dub Enterprise", href: "/enterprise" },
+    { id: null, name: "Traaaction Enterprise", href: "/enterprise" },
   ],
   solutions: [
     { name: "Marketing attribution", href: "/analytics" },
@@ -68,7 +68,7 @@ const navigation = {
     { name: "Pricing", href: "/pricing" },
     {
       name: "Affiliates",
-      href: "https://partners.dub.co/dub",
+      href: "https://partners.traaaction.com",
       target: "_blank",
     },
   ],
@@ -327,7 +327,7 @@ export function Footer({
             className="flex sm:justify-center"
           >
             <Image
-              src="https://assets.dub.co/misc/soc2.svg"
+              src="/branding/logo_secondaire.png/misc/soc2.svg"
               alt="AICPA SOC 2 Type II Certified"
               width={63}
               height={32}

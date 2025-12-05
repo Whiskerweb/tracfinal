@@ -55,7 +55,7 @@ export function ConnectPayoutButton(props: ButtonProps) {
 
     if (!partner.country) {
       toast.error(
-        "You haven't set your country yet. Please go to partners.dub.co/settings to set your country.",
+        "You haven't set your country yet. Please go to partners.traaaction.com/settings to set your country.",
       );
       return;
     }
@@ -66,7 +66,7 @@ export function ConnectPayoutButton(props: ButtonProps) {
       await executeStripeAsync();
     } else {
       toast.error(
-        "Your country is not supported for payout. Please go to partners.dub.co/settings to update your country, or contact support.",
+        "Your country is not supported for payout. Please go to partners.traaaction.com/settings to update your country, or contact support.",
       );
       return;
     }

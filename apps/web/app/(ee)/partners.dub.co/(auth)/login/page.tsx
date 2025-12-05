@@ -18,7 +18,7 @@ export default async function LoginPage(props: {
         <div className="mx-auto my-10 flex w-full max-w-sm flex-col gap-8">
           <div className="animate-slide-up-fade relative flex w-auto flex-col items-center [--offset:10px] [animation-duration:1.3s] [animation-fill-mode:both]">
             <img
-              src="https://assets.dub.co/testimonials/companies/framer.svg"
+              src="/branding/logo_secondaire.png/testimonials/companies/framer.svg"
               alt="Framer Logo"
               className="h-8"
             />
@@ -59,7 +59,7 @@ export default async function LoginPage(props: {
       <AuthLayout showTerms="partners">
         <div className="w-full max-w-sm">
           <h1 className="text-center text-xl font-semibold">
-            Log in to your Dub Partner account
+            Log in to your Traaaction Student account {/* Traaaction: Changed "Dub Partner" to "Traaaction Student" */}
           </h1>
           <div className="mt-8">
             <LoginForm
@@ -68,7 +68,7 @@ export default async function LoginPage(props: {
             />
           </div>
           <p className="mt-6 text-center text-sm font-medium text-neutral-500">
-            Don't have a partner account?&nbsp;
+            Don't have a student account?&nbsp; {/* Traaaction: Changed "partner" to "student" */}
             <Link
               href={`${programSlug ? `/${programSlug}` : ""}/register`}
               className="font-semibold text-neutral-700 transition-colors hover:text-neutral-900"

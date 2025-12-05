@@ -77,7 +77,7 @@ export function PayoutTable() {
         accessorFn: (d) => formatPeriod(d),
       },
       {
-        header: "Program",
+        header: "Startup", // Traaaction: Changed "Program" to "Startup"
         cell: ({ row }) => (
           <div className="flex items-center gap-2">
             <img

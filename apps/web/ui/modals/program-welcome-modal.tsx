@@ -69,7 +69,7 @@ function ProgramWelcomeModal({
               className="scrollbar-hide grid max-h-[calc(100vh-350px)] gap-4 overflow-y-auto pb-4"
             >
               <h1 className="text-lg font-medium text-neutral-950">
-                Welcome to your partner program
+                Welcome to your student program
               </h1>
               <p className="text-sm text-neutral-500">
                 You're now ready to start growing your revenue on autopilot with

@@ -10,7 +10,7 @@ export default function PartnersPayoutsSettings() {
       title="Payouts"
       titleInfo={{
         title:
-          "Connect a bank account and start receiving partner payouts from the affiliate programs you're working with.",
+          "Connect a bank account and start receiving student payouts from the startup programs you're working with.", // Traaaction: Changed "partner payouts" and "affiliate programs"
         href: "https://dub.co/help/article/receiving-payouts",
       }}
       controls={<PartnerPayoutSettingsButton />}

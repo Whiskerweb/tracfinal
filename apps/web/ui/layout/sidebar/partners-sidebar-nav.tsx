@@ -46,9 +46,9 @@ const NAV_GROUPS: SidebarNavGroups<SidebarNavData> = ({
   unreadMessagesCount,
 }) => [
   {
-    name: "Programs",
+    name: "Startups", // Traaaction: Changed "Programs" to "Startups" in UI
     description:
-      "View all your enrolled programs and review invitations to other programs.",
+      "View all your enrolled startup programs and review invitations to other startups.", // Traaaction: Adapted for startup context
     icon: GridIcon,
     href: "/programs",
     active: pathname.startsWith("/programs"),
@@ -56,22 +56,22 @@ const NAV_GROUPS: SidebarNavGroups<SidebarNavData> = ({
   {
     name: "Payouts",
     description:
-      "View all your upcoming and previous payouts for all your programs.",
+      "View all your upcoming and previous payouts for all your startup programs.", // Traaaction: Adapted for startup context
     icon: MoneyBills2,
     href: "/payouts",
     active: pathname.startsWith("/payouts"),
   },
   {
-    name: "Partner profile",
+    name: "Student profile", // Traaaction: Changed "Partner profile" to "Student profile"
     description:
-      "Build a great partner profile and get noticed in our partner network.",
+      "Build a great student profile and get noticed by startups.", // Traaaction: Adapted for student context
     icon: SquareUserSparkle2,
     href: "/profile",
     active: pathname.startsWith("/profile"),
   },
   {
     name: "Messages",
-    description: "Chat with programs you're enrolled in",
+    description: "Chat with startups you're enrolled in", // Traaaction: Changed "programs" to "startups"
     icon: Msgs,
     href: "/messages",
     active: pathname.startsWith("/messages"),
@@ -93,7 +93,7 @@ const NAV_AREAS: SidebarNavAreas<SidebarNavData> = {
       {
         items: [
           {
-            name: "Programs",
+            name: "Startups", // Traaaction: Changed "Programs" to "Startups" in UI
             icon: GridIcon,
             href: "/programs",
             isActive: (pathname, href) =>
@@ -112,7 +112,7 @@ const NAV_AREAS: SidebarNavAreas<SidebarNavData> = {
   }),
 
   profile: () => ({
-    title: "Partner profile",
+    title: "Student profile", // Traaaction: Changed "Partner profile" to "Student profile"
     direction: "left",
     content: [
       {

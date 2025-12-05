@@ -15,14 +15,14 @@ const mainLinks = [
     icon: LifeRingFill,
     title: "Help Center",
     description: "Answers to your questions",
-    thumbnail: "https://assets.dub.co/misc/help-thumbnail.jpg",
+    thumbnail: "/branding/logo_secondaire.png",
     href: "/help",
   },
   {
     icon: Book2Fill,
     title: "Docs",
     description: "Platform documentation",
-    thumbnail: "https://assets.dub.co/misc/docs-thumbnail.jpg",
+    thumbnail: "/branding/logo_secondaire.png",
     href: "/docs/introduction",
   },
 ];

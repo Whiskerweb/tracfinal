@@ -51,7 +51,7 @@ export default function WrappedPageClient() {
         <div
           className="flex h-24 flex-col items-center justify-center rounded-lg"
           style={{
-            backgroundImage: `url(https://assets.dub.co/misc/year-in-review-header.jpg)`,
+            backgroundImage: `url(/branding/logo_secondaire.png/misc/year-in-review-header.jpg)`,
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
@@ -105,7 +105,7 @@ export default function WrappedPageClient() {
         target="_blank"
       >
         <Image
-          src="https://assets.dub.co/blog/2024.jpg"
+          src="/branding/logo_secondaire.png/blog/2024.jpg"
           alt="Dub logo with confetti"
           width={1838}
           height={1172}

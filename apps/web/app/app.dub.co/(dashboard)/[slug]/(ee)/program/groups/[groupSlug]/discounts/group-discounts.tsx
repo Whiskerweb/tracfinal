@@ -183,7 +183,7 @@ const Banner = () => {
               </p>
             </div>
             <a
-              href="https://dub.co/help/article/dual-sided-incentives"
+              href="https://docs.traaaction.com/student-programs/incentives"
               target="_blank"
               className={cn(
                 buttonVariants({ variant: "secondary" }),

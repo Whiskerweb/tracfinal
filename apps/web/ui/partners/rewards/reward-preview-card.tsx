@@ -60,7 +60,7 @@ function PartnersCompactTable({
     data: partners || [],
     columns: [
       {
-        header: "Partner",
+        header: "Student", // Traaaction: Changed "Partner" to "Student"
         cell: ({ row }) => (
           <div className="flex items-center gap-2">
             <img
@@ -124,7 +124,7 @@ function PartnersCompactTable({
         </>
       ) : (
         <div className="text-content-muted flex h-24 items-center justify-center text-sm">
-          No partners found.
+          No students found. {/* Traaaction: Changed "partners" to "students" */}
         </div>
       )}
     </div>
@@ -153,7 +153,7 @@ function PartnerPreviewOrCount({
         <strong className="font-semibold">
           {nFormatter(partnersCount, { full: true })}
         </strong>{" "}
-        {partnersCount && pluralize("partner", partnersCount)}
+        {partnersCount && pluralize("student", partnersCount)} {/* Traaaction: Changed "partner" to "student" */}
       </span>
 
       <span

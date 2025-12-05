@@ -41,7 +41,7 @@ export function ProfileSettingsPageClient() {
       title="Profile"
       titleInfo={{
         title:
-          "Build a stronger partner profile and increase trust by adding and verifying your website and social accounts.",
+          "Build a stronger student profile and increase trust by adding and verifying your website and social accounts.", // Traaaction: Changed "partner" to "student"
         href: "https://dub.co/help/article/partner-profile",
       }}
       controls={
@@ -119,7 +119,7 @@ function Controls({
               <strong className="font-semibold">
                 Discoverable is {partner.discoverableAt ? "on" : "off"}
               </strong>{" "}
-              - Programs {partner.discoverableAt ? "will" : "won't"} be able to
+              - Startups {partner.discoverableAt ? "will" : "won't"} be able to // Traaaction: Changed "Programs" to "Startups"
               discover your profile and send invites.
             </p>
           }

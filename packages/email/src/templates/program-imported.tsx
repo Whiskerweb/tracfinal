@@ -43,7 +43,7 @@ export default function ProgramImported({
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
             <Section className="mb-8 mt-6">
-              <Img src={DUB_WORDMARK} height="32" alt="Dub" />
+              <Img src={DUB_WORDMARK} height="32" alt="Traaaction" />
             </Section>
             <Heading className="mx-0 my-7 p-0 text-lg font-medium text-black">
               Your {provider} campaign has been imported
@@ -51,19 +51,19 @@ export default function ProgramImported({
             <Text className="text-sm leading-6 text-black">
               We have successfully imported your {provider} campaign{" "}
               <Link
-                href={`https://app.dub.co/${workspace.slug}/program/partners`}
+                href={`https://app.traaaction.com/${workspace.slug}/program/partners`}
                 className="font-medium text-blue-600 no-underline"
               >
                 {program.name}↗
               </Link>{" "}
-              into Dub.
+              into Traaaction.
             </Text>
 
             {importId && (
               <Text className="mt-4 text-sm leading-6 text-black">
                 You can{" "}
                 <Link
-                  href={`https://app.dub.co/api/workspaces/${workspace.slug}/import/${importId}/download`}
+                  href={`https://app.traaaction.com/api/workspaces/${workspace.slug}/import/${importId}/download`}
                   className="font-medium text-blue-600 no-underline"
                   target="_blank"
                   rel="noopener noreferrer"

@@ -7,7 +7,7 @@ import Link from "next/link";
 
 export function NetworkUpsell({ contactUs }: { contactUs?: boolean }) {
   return (
-    <PageContent title="Partner Network">
+    <PageContent title="Student Network">
       <div className="flex min-h-[calc(100vh-200px)] flex-col items-center justify-center gap-6 overflow-hidden px-4 py-10">
         <div
           className="flex w-full max-w-sm flex-col gap-4 overflow-hidden px-4 [mask-image:linear-gradient(transparent,black,transparent)]"
@@ -19,16 +19,16 @@ export function NetworkUpsell({ contactUs }: { contactUs?: boolean }) {
         </div>
         <div className="max-w-80 text-pretty text-center">
           <span className="text-base font-medium text-neutral-900">
-            Partner Network
+            Student Network
           </span>
           <p className="mt-2 text-pretty text-sm text-neutral-500">
-            Discover and recruit partners to help grow your revenue. Available
-            on Enterprise plans.
+            Discover and recruit verified students to amplify your launches and
+            track every link they share. Available on Enterprise plans.
           </p>
         </div>
         <div className="flex items-center gap-2">
           <Link
-            href="https://dub.co/contact/sales"
+            href="https://traaaction.com/contact"
             target="_blank"
             rel="noopener noreferrer"
             className={cn(
@@ -79,9 +79,8 @@ function ExamplePartnerCell({
           key={partner.index}
           className="size-10 rounded-full border border-neutral-300 bg-neutral-300"
           style={{
-            backgroundImage:
-              "url(https://assets.dub.co/partners/partner-images.jpg)",
-            backgroundSize: "1400%", // 14 images
+            backgroundImage: "url(/branding/logo_secondaire.png)",
+            backgroundSize: "cover",
             backgroundPositionX: (14 - (partner.index % 14)) * 100 + "%",
           }}
         />

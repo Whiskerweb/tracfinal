@@ -131,7 +131,7 @@ export async function POST(req: NextRequest) {
       customerId: plainCustomer.data.id,
       customerGroupIdentifiers: [
         {
-          customerGroupKey: "partners.dub.co",
+          customerGroupKey: "partners.traaaction.com",
         },
       ],
     });

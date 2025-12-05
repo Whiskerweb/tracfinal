@@ -71,7 +71,7 @@ function NetworkPartnerSheetContent({
     <div className="flex size-full flex-col">
       <div className="flex h-16 shrink-0 items-center justify-between border-b border-neutral-200 px-6 py-4">
         <Sheet.Title className="text-lg font-semibold">
-          Partner network
+          Student network {/* Traaaction: Changed "Partner network" to "Student network" */}
         </Sheet.Title>
         <div className="flex items-center gap-4">
           <Link
@@ -203,7 +203,7 @@ function PartnerControls({
     invitePartnerFromNetworkAction,
     {
       onSuccess: async () => {
-        toast.success("Invitation sent to partner!");
+        toast.success("Invitation sent to student!"); // Traaaction: Changed "partner" to "student"
         setIsOpen(false);
         mutatePrefix(`/api/network/partners`);
       },
@@ -214,9 +214,9 @@ function PartnerControls({
   );
 
   const { setShowConfirmModal, confirmModal } = useConfirmModal({
-    title: "Invite Partner",
+    title: "Invite Student", // Traaaction: Changed "Partner" to "Student"
     description:
-      "Are you sure you want to invite this partner to your program?",
+      "Are you sure you want to invite this student to your startup program?", // Traaaction: Changed "partner" and "program"
     confirmText: "Invite",
     confirmShortcut: "s",
     confirmShortcutOptions: { sheet: true, modal: true },

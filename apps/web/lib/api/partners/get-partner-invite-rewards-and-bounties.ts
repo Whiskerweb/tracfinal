@@ -6,14 +6,14 @@ import { getGroupOrThrow } from "../groups/get-group-or-throw";
 import { serializeReward } from "./serialize-reward";
 
 const REWARD_ICONS: Record<EventType, string> = {
-  click: "https://assets.dub.co/email-assets/icons/cursor-rays.png",
-  lead: "https://assets.dub.co/email-assets/icons/user-plus.png",
-  sale: "https://assets.dub.co/email-assets/icons/invoice-dollar.png",
+  click: "/branding/logo_secondaire.png/email-assets/icons/cursor-rays.png",
+  lead: "/branding/logo_secondaire.png/email-assets/icons/user-plus.png",
+  sale: "/branding/logo_secondaire.png/email-assets/icons/invoice-dollar.png",
 };
 
 const BOUNTY_ICONS: Record<BountyType, string> = {
-  submission: "https://assets.dub.co/email-assets/icons/heart.png",
-  performance: "https://assets.dub.co/email-assets/icons/trophy.png",
+  submission: "/branding/logo_secondaire.png/email-assets/icons/heart.png",
+  performance: "/branding/logo_secondaire.png/email-assets/icons/trophy.png",
 };
 
 export async function getPartnerInviteRewardsAndBounties({
@@ -84,7 +84,7 @@ export async function getPartnerInviteRewardsAndBounties({
         ? [
             {
               label: formatDiscountDescription(group.discount),
-              icon: "https://assets.dub.co/email-assets/icons/gift.png",
+              icon: "/branding/logo_secondaire.png/email-assets/icons/gift.png",
             },
           ]
         : []),

@@ -53,7 +53,7 @@ function ReactivatePartnerModal({
       setShowModal={setShowReactivatePartnerModal}
     >
       <div className="border-b border-neutral-200 p-4 sm:p-6">
-        <h3 className="text-lg font-medium leading-none">Reactivate partner</h3>
+        <h3 className="text-lg font-medium leading-none">Reactivate student</h3>
       </div>
 
       <div className="flex flex-col gap-6 bg-neutral-50 p-4 sm:p-6">
@@ -91,7 +91,7 @@ function ReactivatePartnerModal({
         <Button
           type="button"
           variant="primary"
-          text="Reactivate partner"
+          text="Reactivate student"
           loading={isPending}
           onClick={handleReactivate}
           className="h-8 w-fit px-3"

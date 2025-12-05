@@ -114,7 +114,7 @@ export function ProgramHelpAndSupportContent({
 
           <SettingsRow
             heading="Messaging center"
-            description="Communicate with your partners directly inside Dub"
+            description="Communicate with your students directly inside Traaaction"
           >
             <div className="flex items-center justify-end">
               <div className="w-full max-w-md">
@@ -165,7 +165,7 @@ export function ProgramHelpAndSupportContent({
                   type="url"
                   className="block w-full rounded-md border-neutral-300 text-neutral-900 placeholder-neutral-400 focus:border-neutral-500 focus:outline-none focus:ring-neutral-500 sm:text-sm"
                   {...register("helpUrl")}
-                  placeholder="https://dub.co/help"
+                  placeholder="https://docs.traaaction.com/student-programs/help-center"
                 />
               </div>
             </div>
@@ -181,7 +181,7 @@ export function ProgramHelpAndSupportContent({
                   type="url"
                   className="block w-full rounded-md border-neutral-300 text-neutral-900 placeholder-neutral-400 focus:border-neutral-500 focus:outline-none focus:ring-neutral-500 sm:text-sm"
                   {...register("termsUrl")}
-                  placeholder="https://dub.co/legal/affiliates"
+                  placeholder="https://docs.traaaction.com/legal/student-programs"
                 />
               </div>
             </div>

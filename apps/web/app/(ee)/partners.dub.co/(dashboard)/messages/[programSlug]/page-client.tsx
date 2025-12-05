@@ -137,12 +137,12 @@ export function PartnerMessagesProgramPageClient() {
                 ) : (
                   <>
                     <img
-                      src={program?.logo || "https://assets.dub.co/logo.png"}
+                      src={program?.logo || "/branding/logo_secondaire.png/logo.png"}
                       alt={`${program?.name} logo`}
                       className="size-8 shrink-0 rounded-full"
                     />
                     <h2 className="text-content-emphasis text-lg font-semibold leading-7">
-                      {program?.name ?? "Program"}
+                      {program?.name ?? "Startup"} {/* Traaaction: Changed "Program" to "Startup" */}
                     </h2>
                   </>
                 )}
@@ -345,7 +345,7 @@ function ProgramInfoPanel({
               {program.name}
             </span>
             <span className="text-content-subtle text-sm font-medium">
-              Partner since {formatDate(programEnrollment.createdAt)}
+              Student since {formatDate(programEnrollment.createdAt)} {/* Traaaction: Changed "Partner" to "Student" */}
             </span>
           </div>
         </div>

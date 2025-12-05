@@ -59,7 +59,7 @@ function ExamplePartnerCell({
               className="aspect-square h-full rounded-lg border border-neutral-300 bg-neutral-300"
               style={{
                 backgroundImage:
-                  "url(https://assets.dub.co/partners/partner-images.jpg)",
+                "url(/branding/logo_secondaire.png)",
                 backgroundSize: "1400%", // 14 images
                 backgroundPositionX: (14 - (partner.index % 14)) * 100 + "%",
               }}

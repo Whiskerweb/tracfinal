@@ -77,7 +77,7 @@ function DeactivatePartnerModal({
       setShowModal={setShowDeactivatePartnerModal}
     >
       <div className="border-b border-neutral-200 p-4 sm:p-6">
-        <h3 className="text-lg font-medium leading-none">Deactivate partner</h3>
+        <h3 className="text-lg font-medium leading-none">Deactivate student</h3>
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)}>
@@ -137,7 +137,7 @@ function DeactivatePartnerModal({
           <Button
             type="submit"
             variant="danger"
-            text="Deactivate partner"
+            text="Deactivate student"
             disabled={isDisabled}
             loading={isPending}
             className="h-8 w-fit px-3"

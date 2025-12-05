@@ -67,8 +67,8 @@ export default function NewSaleAlertProgramOwner({
     earnings: number;
   };
 }) {
-  const salesLink = `https://app.dub.co/${workspace.slug}/program/commissions?partnerId=${partner.id}`;
-  const notificationPreferencesLink = `https://app.dub.co/${workspace.slug}/settings/notifications`;
+  const salesLink = `https://app.traaaction.com/${workspace.slug}/program/commissions?partnerId=${partner.id}`;
+  const notificationPreferencesLink = `https://app.traaaction.com/${workspace.slug}/settings/notifications`;
 
   const saleAmountInDollars = currencyFormatter(commission.amount);
 
@@ -104,7 +104,7 @@ export default function NewSaleAlertProgramOwner({
           <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
             <Section className="mt-8">
               <Img
-                src={program.logo || "https://assets.dub.co/logo.png"}
+                src={program.logo || DUB_WORDMARK}
                 height="32"
                 alt={program.name}
               />
