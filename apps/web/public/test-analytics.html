@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test @traaaction/analytics SDK</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .status {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .status-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .status-item:last-child {
+            border-bottom: none;
+        }
+        
+        .status-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 12px;
+            font-size: 20px;
+        }
+        
+        .status-label {
+            font-weight: 600;
+            color: #334155;
+            flex: 1;
+        }
+        
+        .status-value {
+            color: #64748b;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+        }
+        
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 15px 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .console {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        .console-line {
+            margin-bottom: 8px;
+            color: #e2e8f0;
+        }
+        
+        .console-line.success {
+            color: #10b981;
+        }
+        
+        .console-line.error {
+            color: #ef4444;
+        }
+        
+        .console-line.info {
+            color: #3b82f6;
+        }
+        
+        .console-line.warning {
+            color: #f59e0b;
+        }
+        
+        .timestamp {
+            color: #64748b;
+            margin-right: 8px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        
+        .badge.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+        
+        .badge.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .badge.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Test @traaaction/analytics</h1>
+        <p class="subtitle">SDK de tracking indépendant - Validation en standalone</p>
+        
+        <div class="status">
+            <div class="status-item">
+                <span class="status-icon">📦</span>
+                <span class="status-label">Script chargé</span>
+                <span class="status-value" id="script-status">Chargement...</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">🔧</span>
+                <span class="status-label">Tracker initialisé</span>
+                <span class="status-value" id="tracker-status">En attente...</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">🌐</span>
+                <span class="status-label">API Host</span>
+                <span class="status-value" id="api-host">-</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">🍪</span>
+                <span class="status-label">Click ID</span>
+                <span class="status-value" id="click-id">-</span>
+            </div>
+        </div>
+        
+        <div class="buttons">
+            <button onclick="testTracker()">🔍 Vérifier Tracker</button>
+            <button onclick="testTrackLead()">📊 Test trackLead</button>
+            <button onclick="testTrackSale()">💰 Test trackSale</button>
+            <button onclick="testUtilities()">🛠️ Test Utilities</button>
+            <button onclick="clearConsole()">🗑️ Clear Console</button>
+        </div>
+        
+        <div class="console" id="console">
+            <div class="console-line info">
+                <span class="timestamp">[00:00:00]</span>
+                <span>💡 Console de test prête</span>
+            </div>
+            <div class="console-line">
+                <span class="timestamp">[00:00:00]</span>
+                <span>Chargement du script analytics.js...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chargement du SDK -->
+    <script src="/analytics.js"></script>
+    
+    <script>
+        let logIndex = 0;
+        
+        function log(message, type = 'info') {
+            const console = document.getElementById('console');
+            const time = new Date().toLocaleTimeString('fr-FR');
+            const line = document.createElement('div');
+            line.className = `console-line ${type}`;
+            line.innerHTML = `<span class="timestamp">[${time}]</span><span>${message}</span>`;
+            console.appendChild(line);
+            console.scrollTop = console.scrollHeight;
+            logIndex++;
+        }
+        
+        function updateStatus(id, value, badge = null) {
+            const el = document.getElementById(id);
+            el.textContent = value;
+            if (badge) {
+                el.innerHTML = `${value} <span class="badge ${badge.type}">${badge.text}</span>`;
+            }
+        }
+        
+        function clearConsole() {
+            const console = document.getElementById('console');
+            console.innerHTML = '<div class="console-line info"><span class="timestamp">[' + 
+                new Date().toLocaleTimeString('fr-FR') + 
+                ']</span><span>Console effacée</span></div>';
+            log('Console réinitialisée', 'info');
+        }
+        
+        // Vérifier que le script est chargé
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                if (typeof window.traaaction !== 'undefined') {
+                    log('✅ Script analytics.js chargé avec succès', 'success');
+                    updateStatus('script-status', 'OK', { type: 'success', text: '✓' });
+                    checkTracker();
+                } else {
+                    log('❌ Erreur : window.traaaction n\'est pas défini', 'error');
+                    log('Vérifiez que /analytics.js est accessible', 'warning');
+                    updateStatus('script-status', 'ERREUR', { type: 'error', text: '✗' });
+                }
+            }, 500);
+        });
+        
+        function checkTracker() {
+            try {
+                const tracker = window.traaaction;
+                log('🔍 Analyse du tracker...', 'info');
+                log(`Type: ${typeof tracker}`, 'info');
+                log(`Méthodes disponibles: ${Object.keys(tracker).join(', ')}`, 'info');
+                
+                if (tracker.config) {
+                    updateStatus('tracker-status', 'Initialisé', { type: 'success', text: '✓' });
+                    updateStatus('api-host', tracker.config.apiHost || 'Non configuré');
+                    log('✅ Tracker correctement initialisé', 'success');
+                } else {
+                    log('⚠️ Tracker présent mais config manquante', 'warning');
+                }
+                
+                // Vérifier Click ID
+                if (tracker.getClickId) {
+                    const clickId = tracker.getClickId();
+                    updateStatus('click-id', clickId || 'Aucun');
+                    log(`Click ID: ${clickId || 'Aucun'}`, 'info');
+                }
+            } catch (e) {
+                log(`❌ Erreur lors de la vérification: ${e.message}`, 'error');
+                updateStatus('tracker-status', 'ERREUR', { type: 'error', text: '✗' });
+            }
+        }
+        
+        function testTracker() {
+            log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'info');
+            log('📋 TEST: Vérification du tracker', 'info');
+            
+            try {
+                if (typeof window.traaaction === 'undefined') {
+                    log('❌ window.traaaction n\'existe pas', 'error');
+                    return;
+                }
+                
+                const tracker = window.traaaction;
+                log('✅ Tracker trouvé', 'success');
+                log(`Type: ${typeof tracker}`, 'info');
+                
+                // Lister toutes les méthodes
+                const methods = Object.keys(tracker).filter(key => typeof tracker[key] === 'function');
+                log(`📚 Méthodes disponibles (${methods.length}):`, 'info');
+                methods.forEach(method => {
+                    log(`  - ${method}()`, 'info');
+                });
+                
+                // Vérifier la config
+                if (tracker.config) {
+                    log('📝 Configuration:', 'info');
+                    log(`  - API Host: ${tracker.config.apiHost}`, 'info');
+                    log(`  - Attribution: ${tracker.config.attributionModel || 'default'}`, 'info');
+                    log(`  - Query Param: ${tracker.config.queryParam || 'ref'}`, 'info');
+                }
+                
+                log('✅ Test terminé avec succès', 'success');
+            } catch (e) {
+                log(`❌ Erreur: ${e.message}`, 'error');
+                console.error(e);
+            }
+        }
+        
+        async function testTrackLead() {
+            log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'info');
+            log('📊 TEST: Track Lead Event', 'info');
+            
+            try {
+                if (!window.traaaction || !window.traaaction.trackLead) {
+                    log('❌ trackLead() n\'existe pas', 'error');
+                    return;
+                }
+                
+                const leadData = {
+                    eventName: 'Test Lead from HTML',
+                    customerExternalId: 'test_' + Date.now(),
+                    customerEmail: 'test@traaaction.com',
+                    customerName: 'Test User'
+                };
+                
+                log('📤 Envoi de l\'événement lead...', 'info');
+                log(`Données: ${JSON.stringify(leadData, null, 2)}`, 'info');
+                
+                const result = await window.traaaction.trackLead(leadData);
+                
+                log('✅ trackLead() exécuté avec succès', 'success');
+                log(`Résultat: ${JSON.stringify(result)}`, 'success');
+            } catch (e) {
+                log(`❌ Erreur: ${e.message}`, 'error');
+                console.error(e);
+            }
+        }
+        
+        async function testTrackSale() {
+            log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'info');
+            log('💰 TEST: Track Sale Event', 'info');
+            
+            try {
+                if (!window.traaaction || !window.traaaction.trackSale) {
+                    log('❌ trackSale() n\'existe pas', 'error');
+                    return;
+                }
+                
+                const saleData = {
+                    eventName: 'Test Sale from HTML',
+                    customerExternalId: 'test_' + Date.now(),
+                    customerEmail: 'test@traaaction.com',
+                    amount: 99.99,
+                    currency: 'EUR',
+                    invoiceId: 'INV-' + Date.now()
+                };
+                
+                log('📤 Envoi de l\'événement sale...', 'info');
+                log(`Données: ${JSON.stringify(saleData, null, 2)}`, 'info');
+                
+                const result = await window.traaaction.trackSale(saleData);
+                
+                log('✅ trackSale() exécuté avec succès', 'success');
+                log(`Résultat: ${JSON.stringify(result)}`, 'success');
+            } catch (e) {
+                log(`❌ Erreur: ${e.message}`, 'error');
+                console.error(e);
+            }
+        }
+        
+        function testUtilities() {
+            log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'info');
+            log('🛠️ TEST: Fonctions utilitaires', 'info');
+            
+            try {
+                const tracker = window.traaaction;
+                
+                // Test getClickId
+                if (tracker.getClickId) {
+                    const clickId = tracker.getClickId();
+                    log(`📍 Click ID: ${clickId || 'Aucun'}`, 'info');
+                } else {
+                    log('⚠️ getClickId() non disponible', 'warning');
+                }
+                
+                // Test getReferralCode
+                if (tracker.getReferralCode) {
+                    const ref = tracker.getReferralCode();
+                    log(`🔗 Referral Code: ${ref || 'Aucun'}`, 'info');
+                } else {
+                    log('⚠️ getReferralCode() non disponible', 'warning');
+                }
+                
+                // Test setReferralCode
+                if (tracker.setReferralCode) {
+                    tracker.setReferralCode('TEST_REF_123');
+                    log('✅ setReferralCode("TEST_REF_123") appelé', 'success');
+                    const newRef = tracker.getReferralCode();
+                    log(`🔄 Nouveau referral code: ${newRef}`, 'info');
+                } else {
+                    log('⚠️ setReferralCode() non disponible', 'warning');
+                }
+                
+                log('✅ Tests utilitaires terminés', 'success');
+            } catch (e) {
+                log(`❌ Erreur: ${e.message}`, 'error');
+                console.error(e);
+            }
+        }
+        
+        // Capturer les logs console
+        const originalLog = console.log;
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            const message = args.map(arg => 
+                typeof arg === 'object' ? JSON.stringify(arg) : String(arg)
+            ).join(' ');
+            if (message.includes('[Traaaction]')) {
+                log(message, 'success');
+            }
+        };
+        
+        const originalError = console.error;
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            const message = args.map(arg => 
+                typeof arg === 'object' ? JSON.stringify(arg) : String(arg)
+            ).join(' ');
+            log(`Console Error: ${message}`, 'error');
+        };
+    </script>
+</body>
+</html>

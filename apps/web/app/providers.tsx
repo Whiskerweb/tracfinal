@@ -1,7 +1,8 @@
 "use client";
 
 import { PosthogPageview } from "@/ui/layout/posthog-pageview";
-import { Analytics as DubAnalytics } from "@dub/analytics/react";
+// Traaaction: Use our own analytics SDK instead of @dub/analytics
+import { Analytics as TraaactionAnalytics } from "@traaaction/analytics/react";
 import {
   KeyboardShortcutProvider,
   TooltipProvider,
@@ -33,14 +34,21 @@ export default function RootProviders({ children }: { children: ReactNode }) {
           <Toaster className="pointer-events-auto" closeButton />
           <PosthogPageview />
           {children}
-          <DubAnalytics
-            apiHost="/_proxy/dub"
+          {/* Traaaction: Independent analytics tracking */}
+          <TraaactionAnalytics
+            apiHost={
+              process.env.NEXT_PUBLIC_VERCEL_ENV === "production"
+                ? "https://api.traaaction.com"
+                : "/_proxy/traaaction"
+            }
             cookieOptions={{
-              domain: process.env.VERCEL === "1" ? ".dub.co" : "localhost",
+              domain: process.env.VERCEL === "1" ? ".traaaction.com" : "localhost",
             }}
             domainsConfig={{
-              refer: "refer.dub.co",
+              refer: process.env.NEXT_PUBLIC_APP_SHORT_DOMAIN || "traaaction.com",
             }}
+            attributionModel="last-click"
+            queryParam="via"
           />
         </KeyboardShortcutProvider>
       </TooltipProvider>

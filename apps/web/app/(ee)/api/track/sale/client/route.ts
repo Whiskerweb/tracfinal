@@ -23,7 +23,7 @@ export const POST = withPublishableKey(
     if (!allowRequest) {
       throw new DubApiError({
         code: "forbidden",
-        message: `Request origin '${getHostnameFromRequest(req)}' is not included in the allowed hostnames for this workspace. Update your allowed hostnames here: https://app.dub.co/settings/analytics`,
+        message: `Request origin '${getHostnameFromRequest(req)}' is not included in the allowed hostnames for this workspace. Update your allowed hostnames in workspace settings.`,
       });
     }
 
@@ -48,6 +48,17 @@ export const POST = withPublishableKey(
         message: "customerExternalId is required",
       });
     }
+
+    // Traaaction: Log event reception for debugging
+    console.log("[Traaaction] Sale event received", {
+      workspace: workspace.slug,
+      eventName,
+      customerExternalId,
+      amount,
+      currency,
+      clickId,
+      timestamp: new Date().toISOString(),
+    });
 
     const response = await trackSale({
       customerExternalId,
