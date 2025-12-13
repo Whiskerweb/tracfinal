@@ -8,12 +8,9 @@ cmds = [
 
 [phases.build]
 cmds = [
-  # Build in dependency order: utils first (no deps), then ui (depends on utils), then prisma
-  'pnpm --filter=@traaaction/utils build',
-  'pnpm --filter=@traaaction/ui build',
-  'pnpm --filter=@traaaction/prisma generate',
-  # Then build the web app
-  'pnpm --filter=web build'
+  # Let Turbo handle the dependency graph - it knows the order
+  'cd apps/web && pnpm prisma:generate',
+  'cd apps/web && pnpm build'
 ]
 
 [start]
