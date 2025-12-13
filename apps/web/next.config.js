@@ -23,8 +23,11 @@ module.exports = {
   reactStrictMode: false,
   transpilePackages: [
     "shiki",
+    "@traaaction/ui",
+    "@traaaction/utils",
     "@traaaction/prisma",
     "@traaaction/email",
+    "@traaaction/embed-react",
     "@boxyhq/saml-jackson",
   ],
   outputFileTracingIncludes: {
