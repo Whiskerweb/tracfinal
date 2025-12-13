@@ -1,5 +1,5 @@
 packages:
   - "apps/*"
   - "!packages/cli"
+  - "!packages/embeds"
   - "packages/*"
-  - "packages/embeds/*"
