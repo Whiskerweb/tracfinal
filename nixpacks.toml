@@ -1,14 +1,20 @@
+# Force pnpm usage - prevent npm auto-detection
+providers = ["node"]
+
 [phases.setup]
-nixPkgs = ['nodejs-18_x', 'pnpm-8_x']
+nixPkgs = ['nodejs-18_x']
+nixLibs = []
+aptPkgs = []
 
 [phases.install]
+# Manually install pnpm and use it (don't rely on auto-detection)
 cmds = [
+  'npm install -g pnpm@8',
   'pnpm install --frozen-lockfile'
 ]
 
 [phases.build]
 cmds = [
-  # Use Turbo to build everything in correct order, skip DTS to avoid type conflicts
   'NODE_ENV=production pnpm turbo run build --filter=web...'
 ]
 
