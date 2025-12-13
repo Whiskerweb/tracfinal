@@ -34,8 +34,8 @@ import {
   TooltipContent,
   useKeyboardShortcut,
   useRouterStuff,
-} from "@dub/ui";
-import { cn, isValidUrl } from "@dub/utils";
+} from "@traaaction/ui";
+import { cn, isValidUrl } from "@traaaction/utils";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import {
   Dispatch,

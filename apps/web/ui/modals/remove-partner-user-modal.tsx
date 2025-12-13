@@ -1,7 +1,7 @@
 import { mutatePrefix } from "@/lib/swr/mutate";
 import usePartnerProfile from "@/lib/swr/use-partner-profile";
 import { PartnerUserProps } from "@/lib/types";
-import { Avatar, Button, Modal, useMediaQuery } from "@dub/ui";
+import { Avatar, Button, Modal, useMediaQuery } from "@traaaction/ui";
 import { signOut, useSession } from "next-auth/react";
 import { useSearchParams } from "next/navigation";
 

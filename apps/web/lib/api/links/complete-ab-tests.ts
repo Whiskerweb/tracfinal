@@ -2,7 +2,7 @@ import { getAnalytics } from "@/lib/analytics/get-analytics";
 import { recordLink } from "@/lib/tinybird";
 import { sendWorkspaceWebhook } from "@/lib/webhook/publish";
 import { ABTestVariantsSchema, linkEventSchema } from "@/lib/zod/schemas/links";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { Link } from "@prisma/client";
 import { waitUntil } from "@vercel/functions";
 import { linkCache } from "./cache";

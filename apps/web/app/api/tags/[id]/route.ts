@@ -1,10 +1,10 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { includeProgramEnrollment } from "@/lib/api/links/include-program-enrollment";
 import { includeTags } from "@/lib/api/links/include-tags";
 import { withWorkspace } from "@/lib/auth";
 import { recordLink } from "@/lib/tinybird";
 import { LinkTagSchema, updateTagBodySchema } from "@/lib/zod/schemas/tags";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
@@ -22,7 +22,7 @@ export const PATCH = withWorkspace(
     });
 
     if (!tag) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: "Tag not found.",
       });
@@ -42,7 +42,7 @@ export const PATCH = withWorkspace(
       return NextResponse.json(LinkTagSchema.parse(response));
     } catch (error) {
       if (error.code === "P2002") {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "conflict",
           message: "A tag with that name already exists.",
         });
@@ -83,7 +83,7 @@ export const DELETE = withWorkspace(
       });
 
       if (!response) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "not_found",
           message: "Tag not found.",
         });
@@ -102,7 +102,7 @@ export const DELETE = withWorkspace(
       return NextResponse.json({ id });
     } catch (error) {
       if (error.code === "P2025") {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "not_found",
           message: "Tag not found.",
         });

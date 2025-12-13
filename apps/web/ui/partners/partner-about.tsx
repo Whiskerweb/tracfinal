@@ -8,7 +8,7 @@ import {
 } from "@/lib/partners/partner-profile";
 import { EnrolledPartnerExtendedProps } from "@/lib/types";
 import { OnlinePresenceSummary } from "@/ui/partners/online-presence-summary";
-import { Icon } from "@dub/ui";
+import { Icon } from "@traaaction/ui";
 
 export function PartnerAbout({
   partner,

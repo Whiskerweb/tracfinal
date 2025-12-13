@@ -3,7 +3,7 @@ import {
   PartnerOnlinePresenceFields,
 } from "@/lib/partners/online-presence";
 import { EnrolledPartnerExtendedProps } from "@/lib/types";
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { Fragment } from "react";
 import { OnlinePresenceCard } from "./online-presence-card";
 

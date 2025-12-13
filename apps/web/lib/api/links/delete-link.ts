@@ -1,7 +1,7 @@
 import { storage } from "@/lib/storage";
 import { recordLink } from "@/lib/tinybird";
-import { prisma } from "@dub/prisma";
-import { R2_URL } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { R2_URL } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { queueDiscountCodeDeletion } from "../discounts/queue-discount-code-deletion";
 import { linkCache } from "./cache";

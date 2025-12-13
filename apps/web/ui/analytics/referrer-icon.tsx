@@ -1,5 +1,5 @@
-import { LinkLogo } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { LinkLogo } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { Link2 } from "lucide-react";
 
 export function ReferrerIcon({

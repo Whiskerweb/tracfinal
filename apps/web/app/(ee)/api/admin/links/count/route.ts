@@ -1,6 +1,6 @@
-import { withAdmin } from "@/lib/auth";
-import { prisma } from "@dub/prisma";
-import { DUB_DOMAINS_ARRAY, LEGAL_USER_ID } from "@dub/utils";
+﻿import { withAdmin } from "@/lib/auth";
+import { prisma } from "@traaaction/prisma";
+import { Traaaction_DOMAINS_ARRAY, LEGAL_USER_ID } from "@traaaction/utils";
 import { NextResponse } from "next/server";
 
 // GET /api/admin/links/count
@@ -24,7 +24,7 @@ export const GET = withAdmin(async ({ searchParams }) => {
         }
       : {
           domain: {
-            in: DUB_DOMAINS_ARRAY,
+            in: Traaaction_DOMAINS_ARRAY,
           },
         }),
     userId: {

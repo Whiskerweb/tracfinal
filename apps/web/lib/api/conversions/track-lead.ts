@@ -1,5 +1,5 @@
-import { createId } from "@/lib/api/create-id";
-import { DubApiError } from "@/lib/api/errors";
+﻿import { createId } from "@/lib/api/create-id";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { detectAndRecordFraudEvent } from "@/lib/api/fraud/detect-record-fraud-event";
 import { includeTags } from "@/lib/api/links/include-tags";
 import { generateRandomName } from "@/lib/names";
@@ -15,9 +15,9 @@ import {
   trackLeadRequestSchema,
   trackLeadResponseSchema,
 } from "@/lib/zod/schemas/leads";
-import { prisma } from "@dub/prisma";
-import { Link, WorkflowTrigger } from "@dub/prisma/client";
-import { nanoid, pick, R2_URL } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { Link, WorkflowTrigger } from "@traaaction/prisma/client";
+import { nanoid, pick, R2_URL } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { z } from "zod";
 import { syncPartnerLinksStats } from "../partners/sync-partner-links-stats";
@@ -56,7 +56,7 @@ export const trackLead = async ({
   // otherwise, throw an error (this is for mode="deferred" lead tracking)
   if (!clickId) {
     if (!customer || !customer.clickId) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message:
           "The `clickId` property was not provided in the request, and no existing customer with the provided `customerExternalId` was found.",
@@ -109,7 +109,7 @@ export const trackLead = async ({
 
     // if there is no click data, throw an error
     if (!clickData) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: `Click event not found for clickId: ${clickId}`,
       });
@@ -123,21 +123,21 @@ export const trackLead = async ({
     });
 
     if (!link) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: `Link not found for clickId: ${clickId}`,
       });
     }
 
     if (link.projectId !== workspace.id) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: `Link ${link.id} for clickId ${clickId} does not belong to the workspace`,
       });
     }
 
     if (link.disabledAt) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: `Link ${link.id} for clickId ${clickId} is disabled, lead not tracked`,
       });

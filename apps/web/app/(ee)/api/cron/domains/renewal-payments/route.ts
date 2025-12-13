@@ -1,9 +1,9 @@
-import { createId } from "@/lib/api/create-id";
+﻿import { createId } from "@/lib/api/create-id";
 import { handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { verifyVercelSignature } from "@/lib/cron/verify-vercel";
 import { createPaymentIntent } from "@/lib/stripe/create-payment-intent";
-import { prisma } from "@dub/prisma";
-import { log } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { log } from "@traaaction/utils";
 import { Invoice, Project, RegisteredDomain } from "@prisma/client";
 import { addDays, endOfDay, startOfDay } from "date-fns";
 import { NextResponse } from "next/server";
@@ -140,7 +140,7 @@ export async function GET(req: Request) {
         stripeId: workspace.stripeId!,
         amount: invoice.total,
         invoiceId: invoice.id,
-        statementDescriptor: "Dub",
+        statementDescriptor: "Traaaction",
         description: `Domain renewal invoice (${invoice.id})`,
         idempotencyKey: `${invoice.id}-${invoice.failedAttempts}`,
       });

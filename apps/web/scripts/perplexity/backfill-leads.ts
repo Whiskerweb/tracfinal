@@ -1,12 +1,12 @@
-// @ts-nocheck some weird typing issues below
+﻿// @ts-nocheck some weird typing issues below
 
 import { createId } from "@/lib/api/create-id";
 import { generateRandomName } from "@/lib/names";
 import { determinePartnerReward } from "@/lib/partners/determine-partner-reward";
-import { prisma } from "@dub/prisma";
-import { EventType } from "@dub/prisma/client";
-import { capitalize, nanoid } from "@dub/utils";
-import { COUNTRIES_TO_CONTINENTS } from "@dub/utils/src/constants/continents";
+import { prisma } from "@traaaction/prisma";
+import { EventType } from "@traaaction/prisma/client";
+import { capitalize, nanoid } from "@traaaction/utils";
+import { COUNTRIES_TO_CONTINENTS } from "@traaaction/utils/src/constants/continents";
 import { geolocation } from "@vercel/functions";
 import "dotenv-flow/config";
 import * as fs from "fs";
@@ -167,7 +167,7 @@ async function main() {
 
       // Record clicks
       const clickRes = await fetch(
-        `${process.env.TINYBIRD_API_URL}/v0/events?name=dub_click_events&wait=true`,
+        `${process.env.TINYBIRD_API_URL}/v0/events?name=traaaction_click_events&wait=true`,
         {
           method: "POST",
           headers: {

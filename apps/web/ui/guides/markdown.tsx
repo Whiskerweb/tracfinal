@@ -1,5 +1,5 @@
-import { Check, Copy, useCopyToClipboard } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Check, Copy, useCopyToClipboard } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import ReactMarkdown from "react-markdown";
 import "react-medium-image-zoom/dist/styles.css";
 import remarkGfm from "remark-gfm";

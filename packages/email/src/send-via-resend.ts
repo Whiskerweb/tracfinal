@@ -1,4 +1,4 @@
-import type { CreateEmailOptions } from "resend";
+﻿import type { CreateEmailOptions } from "resend";
 import { resend } from "./resend";
 import { VARIANT_TO_FROM_MAP } from "./resend/constants";
 import { ResendBulkEmailOptions, ResendEmailOptions } from "./resend/types";
@@ -27,9 +27,9 @@ const resendEmailForOptions = (
     from: from || VARIANT_TO_FROM_MAP[variant],
     subject: subject!,
     bcc,
-    // if replyTo is set to "noreply@dub.co", don't set replyTo
-    // else set it to the value of replyTo or fallback to RESEND_REPLY_TO_EMAIL or support@dub.co
-    ...(replyTo === "noreply" ? {} : { replyTo: replyTo || process.env.RESEND_REPLY_TO_EMAIL || "support@dub.co" }),
+    // if replyTo is set to "noreply@traaaction.com", don't set replyTo
+    // else set it to the value of replyTo or fallback to RESEND_REPLY_TO_EMAIL or support@traaaction.com
+    ...(replyTo === "noreply" ? {} : { replyTo: replyTo || process.env.RESEND_REPLY_TO_EMAIL || "support@traaaction.com" }),
     scheduledAt,
     tags,
     ...(variant === "marketing"

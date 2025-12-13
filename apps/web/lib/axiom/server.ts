@@ -9,7 +9,7 @@ import {
   nextJsFormatters,
   transformRouteHandlerSuccessResult,
 } from "@axiomhq/nextjs";
-import { getSearchParams } from "@dub/utils";
+import { getSearchParams } from "@traaaction/utils";
 import { axiomClient } from "./axiom";
 
 const isAxiomEnabled = process.env.AXIOM_DATASET && process.env.AXIOM_TOKEN;

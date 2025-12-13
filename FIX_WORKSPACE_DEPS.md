@@ -1,7 +1,7 @@
 # 🔧 FIX : Erreur Dépendances Workspace
 
 > **Date** : 5 décembre 2025  
-> **Problème** : Module not found: Can't resolve '@dub/utils'  
+> **Problème** : Module not found: Can't resolve '@traaaction/utils'  
 > **Cause** : Configuration monorepo
 
 ---
@@ -17,7 +17,7 @@
 ### ❌ ERREUR DE COMPILATION
 
 ```
-Module not found: Can't resolve '@dub/utils'
+Module not found: Can't resolve '@traaaction/utils'
 ./lib/axiom/server.ts:12:1
 ```
 
@@ -41,8 +41,8 @@ Remove-Item node_modules -Recurse -Force -ErrorAction SilentlyContinue
 pnpm install
 
 # 4. Builder les packages workspace dans l'ordre
-pnpm --filter=@dub/utils build
-pnpm --filter=@dub/prisma build
+pnpm --filter=@traaaction/utils build
+pnpm --filter=@traaaction/prisma build
 pnpm --filter=@traaaction/analytics build
 
 # 5. Redémarrer apps/web
@@ -64,7 +64,7 @@ Si vous voulez tester le SDK immédiatement sans attendre le rebuild complet :
 
 ```typescript
 // Ligne 12 - Commenter temporairement
-// import { getSearchParams } from "@dub/utils";
+// import { getSearchParams } from "@traaaction/utils";
 
 // Remplacer les usages de getSearchParams par une fonction locale simple
 const getSearchParams = (url: string) => new URL(url).searchParams;
@@ -99,7 +99,7 @@ Si ce fichier est manquant ou incorrect, les workspace packages ne sont pas lié
 
 ### Contexte
 
-Dans un monorepo pnpm, les packages locaux (comme `@dub/utils`) doivent être :
+Dans un monorepo pnpm, les packages locaux (comme `@traaaction/utils`) doivent être :
 1. ✅ Listés dans `pnpm-workspace.yaml`
 2. ✅ Installés avec `pnpm install` à la racine
 3. ✅ Buildés avec leur propre `pnpm build`
@@ -107,7 +107,7 @@ Dans un monorepo pnpm, les packages locaux (comme `@dub/utils`) doivent être :
 ### Ce qui s'est passé
 
 Probablement :
-- Package `@dub/utils` existe dans `packages/utils/`
+- Package `@traaaction/utils` existe dans `packages/utils/`
 - Mais n'a pas été buildé récemment
 - Ou les symlinks workspace sont cassés
 
@@ -115,7 +115,7 @@ Probablement :
 
 ## 📊 DIAGNOSTIC
 
-### Vérifier que @dub/utils existe
+### Vérifier que @traaaction/utils existe
 
 ```powershell
 # Vérifier le package
@@ -124,7 +124,7 @@ Test-Path C:\Users\Lucas\Desktop\track\packages\utils\package.json
 
 # Vérifier son nom
 type C:\Users\Lucas\Desktop\track\packages\utils\package.json | Select-String '"name"'
-# Devrait afficher "@dub/utils"
+# Devrait afficher "@traaaction/utils"
 ```
 
 ### Vérifier les symlinks workspace
@@ -139,7 +139,7 @@ dir node_modules\.pnpm | Select-String "@dub+utils"
 
 ## 🚀 TEST DU SDK @traaaction/analytics
 
-**IMPORTANT** : L'erreur `@dub/utils` n'empêche **PAS** de tester notre SDK !
+**IMPORTANT** : L'erreur `@traaaction/utils` n'empêche **PAS** de tester notre SDK !
 
 ### Pourquoi ?
 
@@ -168,7 +168,7 @@ Commenter temporairement l'import problématique (Solution 2 ci-dessus).
 cd C:\Users\Lucas\Desktop\track
 Remove-Item node_modules -Recurse -Force
 pnpm install
-pnpm --filter=@dub/utils build
+pnpm --filter=@traaaction/utils build
 cd apps\web
 pnpm next dev --port 8888
 ```
@@ -199,7 +199,7 @@ Malgré l'erreur, nous avons réussi :
 - ✅ Next.js démarre sur port 8888
 - ✅ Script copié vers public/analytics.js
 
-**L'erreur @dub/utils est un problème existant du projet, pas de notre SDK.**
+**L'erreur @traaaction/utils est un problème existant du projet, pas de notre SDK.**
 
 ---
 
@@ -216,7 +216,7 @@ cd C:\Users\Lucas\Desktop\track
 pnpm install
 ```
 
-### Si @dub/utils build échoue
+### Si @traaaction/utils build échoue
 
 ```powershell
 cd packages\utils

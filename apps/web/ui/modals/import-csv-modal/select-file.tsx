@@ -1,5 +1,5 @@
-import { FileUpload, LoadingSpinner } from "@dub/ui";
-import { truncate } from "@dub/utils";
+import { FileUpload, LoadingSpinner } from "@traaaction/ui";
+import { truncate } from "@traaaction/utils";
 import Papa from "papaparse";
 import { useEffect, useState } from "react";
 import { Controller } from "react-hook-form";

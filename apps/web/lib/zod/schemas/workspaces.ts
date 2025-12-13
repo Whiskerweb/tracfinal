@@ -1,5 +1,5 @@
 import z from "@/lib/zod";
-import { DEFAULT_REDIRECTS, RESERVED_SLUGS, validSlugRegex } from "@dub/utils";
+import { DEFAULT_REDIRECTS, RESERVED_SLUGS, validSlugRegex } from "@traaaction/utils";
 import { WorkspaceRole } from "@prisma/client";
 import slugify from "@sindresorhus/slugify";
 import { DomainSchema } from "./domains";

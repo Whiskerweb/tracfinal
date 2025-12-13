@@ -1,6 +1,6 @@
 import useDomains from "@/lib/swr/use-domains";
-import { Button, Combobox, Globe, StatusBadge } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Button, Combobox, Globe, StatusBadge } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { ReactNode, useMemo, useRef, useState } from "react";
 import { useAddEditDomainModal } from "../modals/add-edit-domain-modal";
 

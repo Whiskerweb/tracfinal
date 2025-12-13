@@ -14,11 +14,11 @@ import {
 } from "@/lib/zod/schemas/groups";
 import { programDataSchema } from "@/lib/zod/schemas/program-onboarding";
 import { REWARD_EVENT_COLUMN_MAPPING } from "@/lib/zod/schemas/rewards";
-import { sendEmail } from "@dub/email";
-import ProgramInvite from "@dub/email/templates/program-invite";
-import ProgramWelcome from "@dub/email/templates/program-welcome";
-import { prisma } from "@dub/prisma";
-import { getDomainWithoutWWW, nanoid, R2_URL } from "@dub/utils";
+import { sendEmail } from "@traaaction/email";
+import ProgramInvite from "@traaaction/email/templates/program-invite";
+import ProgramWelcome from "@traaaction/email/templates/program-welcome";
+import { prisma } from "@traaaction/prisma";
+import { getDomainWithoutWWW, nanoid, R2_URL } from "@traaaction/utils";
 import { Program, Project, User } from "@prisma/client";
 import { waitUntil } from "@vercel/functions";
 import { redirect } from "next/navigation";

@@ -1,7 +1,7 @@
 import { mutatePrefix } from "@/lib/swr/mutate";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { UserProps } from "@/lib/types";
-import { Avatar, Button, Modal, useMediaQuery } from "@dub/ui";
+import { Avatar, Button, Modal, useMediaQuery } from "@traaaction/ui";
 import { useSearchParams } from "next/navigation";
 import {
   Dispatch,

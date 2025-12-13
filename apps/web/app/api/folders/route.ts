@@ -1,5 +1,5 @@
-import { createId } from "@/lib/api/create-id";
-import { DubApiError } from "@/lib/api/errors";
+﻿import { createId } from "@/lib/api/create-id";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { parseRequestBody } from "@/lib/api/utils";
 import { withWorkspace } from "@/lib/auth";
 import { exceededLimitError } from "@/lib/exceeded-limit-error";
@@ -10,8 +10,8 @@ import {
   FolderSchema,
   listFoldersQuerySchema,
 } from "@/lib/zod/schemas/folders";
-import { prisma } from "@dub/prisma";
-import { Prisma } from "@dub/prisma/client";
+import { prisma } from "@traaaction/prisma";
+import { Prisma } from "@traaaction/prisma/client";
 import { NextResponse } from "next/server";
 
 // GET /api/folders - get all folders for a workspace
@@ -56,7 +56,7 @@ export const POST = withWorkspace(
     const { canManageFolderPermissions } = getPlanCapabilities(workspace.plan);
 
     if (!canManageFolderPermissions && accessLevel !== "write") {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
         message:
           "You can only change the access level of a folder on Business and above plans.",
@@ -73,7 +73,7 @@ export const POST = withWorkspace(
           const { foldersUsage, foldersLimit } = result[0];
 
           if (foldersUsage >= foldersLimit) {
-            throw new DubApiError({
+            throw new TraaactionApiError({
               code: "exceeded_limit",
               message: exceededLimitError({
                 plan: workspace.plan,
@@ -125,7 +125,7 @@ export const POST = withWorkspace(
       });
     } catch (error) {
       if (error.code === "P2002") {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "conflict",
           message: `A folder with the name ${name} already exists.`,
         });

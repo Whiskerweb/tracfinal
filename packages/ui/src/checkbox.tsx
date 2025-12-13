@@ -2,7 +2,7 @@
 
 import * as CheckboxPrimitive from "@radix-ui/react-checkbox";
 
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { forwardRef } from "react";
 import { Check2, Minus } from "./icons";
 

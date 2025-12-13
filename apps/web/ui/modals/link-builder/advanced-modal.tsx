@@ -1,6 +1,6 @@
 import { LinkFormData } from "@/ui/links/link-builder/link-builder-provider";
 import { useLinkBuilderKeyboardShortcut } from "@/ui/links/link-builder/use-link-builder-keyboard-shortcut";
-import { Button, InfoTooltip, Modal, Tooltip } from "@dub/ui";
+import { Button, InfoTooltip, Modal, Tooltip } from "@traaaction/ui";
 import {
   Dispatch,
   SetStateAction,

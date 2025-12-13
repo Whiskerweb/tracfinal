@@ -1,11 +1,11 @@
-"use client";
+﻿"use client";
 
 import { updateGroupBrandingAction } from "@/lib/actions/partners/update-group-branding";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { ProgramColorPicker } from "@/ui/partners/program-color-picker";
-import { Button, FileUpload, InfoTooltip } from "@dub/ui";
-import { Plus } from "@dub/ui/icons";
-import { cn } from "@dub/utils/src";
+import { Button, FileUpload, InfoTooltip } from "@traaaction/ui";
+import { Plus } from "@traaaction/ui/icons";
+import { cn } from "@traaaction/utils/src";
 import { useAction } from "next-safe-action/hooks";
 import { ReactNode, useCallback, useId, useState } from "react";
 import { Controller, useFormState } from "react-hook-form";
@@ -66,7 +66,7 @@ export function BrandingSettingsForm() {
                 Set the style and content for this partner group.{" "}
                 <a
                   className="cursor-help font-semibold underline decoration-dotted underline-offset-2"
-                  href="https://dub.co/help/article/program-landing-page"
+                  href="https://traaaction.com/help/article/program-landing-page"
                   target="_blank"
                   rel="noopener noreferrer"
                 >

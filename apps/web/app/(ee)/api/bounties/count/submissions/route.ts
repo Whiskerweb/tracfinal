@@ -1,7 +1,7 @@
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { withWorkspace } from "@/lib/auth";
-import { prisma } from "@dub/prisma";
-import { BountySubmissionStatus } from "@dub/prisma/client";
+import { prisma } from "@traaaction/prisma";
+import { BountySubmissionStatus } from "@traaaction/prisma/client";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 

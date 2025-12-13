@@ -1,10 +1,10 @@
-import { createId } from "@/lib/api/create-id";
+﻿import { createId } from "@/lib/api/create-id";
 import { handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { qstash } from "@/lib/cron";
 import { verifyQstashSignature } from "@/lib/cron/verify-qstash";
 import { verifyVercelSignature } from "@/lib/cron/verify-vercel";
-import { prisma } from "@dub/prisma";
-import { APP_DOMAIN_WITH_NGROK, chunk, log } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { APP_DOMAIN_WITH_NGROK, chunk, log } from "@traaaction/utils";
 import { logAndRespond } from "../../utils";
 
 export const dynamic = "force-dynamic";
@@ -192,7 +192,7 @@ async function handler(req: Request) {
                   periodStart,
                   periodEnd,
                   amount: totalEarnings,
-                  description: `Dub Partners payout${programName ? ` (${programName})` : ""}`,
+                  description: `Traaaction Partners payout${programName ? ` (${programName})` : ""}`,
                 },
               });
             }

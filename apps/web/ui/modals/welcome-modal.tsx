@@ -1,5 +1,5 @@
-import { Button, Modal, useRouterStuff, useScrollProgress } from "@dub/ui";
-import { cn, getPlanDetails, PLANS, PRO_PLAN } from "@dub/utils";
+﻿import { Button, Modal, useRouterStuff, useScrollProgress } from "@traaaction/ui";
+import { cn, getPlanDetails, PLANS, PRO_PLAN } from "@traaaction/utils";
 import { usePlausible } from "next-plausible";
 import { useSearchParams } from "next/navigation";
 import posthog from "posthog-js";
@@ -81,8 +81,8 @@ function WelcomeModal({
                 )}
               >
                 {plan
-                  ? `Dub ${plan.name} looks good on you!`
-                  : "Welcome to Dub!"}
+                  ? `Traaaction ${plan.name} looks good on you!`
+                  : "Welcome to Traaaction!"}
               </h1>
               <p
                 className={cn(

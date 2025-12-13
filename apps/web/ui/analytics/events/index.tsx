@@ -2,8 +2,8 @@
 
 import useWorkspace from "@/lib/swr/use-workspace";
 import EmptyState from "@/ui/shared/empty-state";
-import { Menu3 } from "@dub/ui/icons";
-import { cn } from "@dub/utils";
+import { Menu3 } from "@traaaction/ui/icons";
+import { cn } from "@traaaction/utils";
 import { useContext } from "react";
 import AnalyticsProvider, { AnalyticsContext } from "../analytics-provider";
 import { AnalyticsToggle } from "../toggle";

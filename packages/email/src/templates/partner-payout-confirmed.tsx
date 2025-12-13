@@ -4,7 +4,7 @@ import {
   DUB_WORDMARK,
   formatDate,
   formatDateTimeSmart,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import {
   Body,
   Container,

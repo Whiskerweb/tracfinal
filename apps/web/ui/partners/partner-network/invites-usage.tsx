@@ -1,8 +1,8 @@
-"use client";
+﻿"use client";
 
 import usePartnerNetworkInvitesUsage from "@/lib/swr/use-partner-network-invites-usage";
-import { EnvelopeArrowRight, Tooltip } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { EnvelopeArrowRight, Tooltip } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 
 export function InvitesUsage() {
   const { remaining } = usePartnerNetworkInvitesUsage();
@@ -14,7 +14,7 @@ export function InvitesUsage() {
           Invitation limits are reset at the start of your billing cycle. If you
           need more invites,{" "}
           <a
-            href="https://dub.co/contact/sales"
+            href="https://traaaction.com/contact/sales"
             target="_blank"
             rel="noopener noreferrer"
             className="underline"

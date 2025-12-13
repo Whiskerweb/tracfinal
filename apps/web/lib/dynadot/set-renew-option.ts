@@ -1,4 +1,4 @@
-import { log } from "@dub/utils";
+import { log } from "@traaaction/utils";
 import { z } from "zod";
 import { DYNADOT_API_KEY, DYNADOT_BASE_URL } from "./constants";
 

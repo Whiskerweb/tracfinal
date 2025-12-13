@@ -1,7 +1,7 @@
 import { ExpandedLinkProps } from "@/lib/types";
 import { UserAvatar } from "@/ui/links/link-title-column";
-import { TimestampTooltip } from "@dub/ui";
-import { timeAgo } from "@dub/utils";
+import { TimestampTooltip } from "@traaaction/ui";
+import { timeAgo } from "@traaaction/utils";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 

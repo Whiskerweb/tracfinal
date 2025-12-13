@@ -1,5 +1,5 @@
 {
-  "name": "@dub/email",
+  "name": "@traaaction/email",
   "version": "0.0.0",
   "private": true,
   "main": "./src/index.ts",
@@ -8,7 +8,7 @@
     "dev": "email dev --dir ./src/templates -p 3333"
   },
   "dependencies": {
-    "@dub/utils": "workspace:*",
+    "@traaaction/utils": "workspace:*",
     "@react-email/components": "^0.0.22",
     "@react-email/markdown": "^0.0.17",
     "date-fns": "^4.1.0",

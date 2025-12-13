@@ -1,5 +1,5 @@
 import { TagProps } from "@/lib/types";
-import { fetcher } from "@dub/utils";
+import { fetcher } from "@traaaction/utils";
 import useSWR from "swr";
 import { z } from "zod";
 import { getTagsQuerySchema } from "../zod/schemas/tags";

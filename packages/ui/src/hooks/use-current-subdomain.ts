@@ -1,4 +1,4 @@
-import { ADMIN_HOSTNAMES, APP_HOSTNAMES, PARTNERS_HOSTNAMES } from "@dub/utils";
+import { ADMIN_HOSTNAMES, APP_HOSTNAMES, PARTNERS_HOSTNAMES } from "@traaaction/utils";
 import { useEffect, useState } from "react";
 
 export function useCurrentSubdomain() {

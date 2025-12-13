@@ -2,9 +2,9 @@ import { MAX_INVITES_PER_REQUEST } from "@/lib/constants/partner-profile";
 import { mutatePrefix } from "@/lib/swr/mutate";
 import usePartnerProfile from "@/lib/swr/use-partner-profile";
 import { invitePartnerUserSchema } from "@/lib/zod/schemas/partner-profile";
-import { Button, Modal, useMediaQuery, useRouterStuff } from "@dub/ui";
-import { Trash } from "@dub/ui/icons";
-import { capitalize, pluralize } from "@dub/utils";
+import { Button, Modal, useMediaQuery, useRouterStuff } from "@traaaction/ui";
+import { Trash } from "@traaaction/ui/icons";
+import { capitalize, pluralize } from "@traaaction/utils";
 import { Plus } from "lucide-react";
 import {
   Dispatch,

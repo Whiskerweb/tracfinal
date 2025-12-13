@@ -1,5 +1,5 @@
 import z from "@/lib/zod";
-import { InvoiceStatus, PaymentMethod } from "@dub/prisma/client";
+import { InvoiceStatus, PaymentMethod } from "@traaaction/prisma/client";
 
 export const InvoiceSchema = z.object({
   id: z.string(),

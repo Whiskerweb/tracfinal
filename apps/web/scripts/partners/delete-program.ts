@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { R2_URL } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { R2_URL } from "@traaaction/utils";
 import "dotenv-flow/config";
 import { storage } from "../../lib/storage";
 

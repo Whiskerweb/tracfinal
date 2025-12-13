@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { DubApiError } from "../errors";
+﻿import { prisma } from "@traaaction/prisma";
+import { TraaactionApiError } from "../errors";
 
 export const getGroupOrThrow = async ({
   programId,
@@ -35,14 +35,14 @@ export const getGroupOrThrow = async ({
   });
 
   if (!group) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message: `Group with ID ${groupId} not found.`,
     });
   }
 
   if (group.programId !== programId) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "forbidden",
       message: `Group with ID ${groupId} not found in your program.`,
     });

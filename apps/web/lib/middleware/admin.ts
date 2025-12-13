@@ -1,6 +1,6 @@
 import { parse } from "@/lib/middleware/utils";
-import { prismaEdge } from "@dub/prisma/edge";
-import { DUB_WORKSPACE_ID } from "@dub/utils";
+import { prismaEdge } from "@traaaction/prisma/edge";
+import { DUB_WORKSPACE_ID } from "@traaaction/utils";
 import { NextRequest, NextResponse } from "next/server";
 import { getUserViaToken } from "./utils/get-user-via-token";
 
@@ -29,6 +29,6 @@ export async function AdminMiddleware(req: NextRequest) {
   }
 
   return NextResponse.rewrite(
-    new URL(`/admin.dub.co${path === "/" ? "" : path}`, req.url),
+    new URL(`/admin.traaaction.com${path === "/" ? "" : path}`, req.url),
   );
 }

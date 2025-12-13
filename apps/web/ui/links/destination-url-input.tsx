@@ -1,8 +1,8 @@
-"use client";
+﻿"use client";
 
 import { DomainProps } from "@/lib/types";
-import { InfoTooltip, useMediaQuery, UTM_PARAMETERS } from "@dub/ui";
-import { getParamsFromURL, getUrlFromString } from "@dub/utils";
+import { InfoTooltip, useMediaQuery, UTM_PARAMETERS } from "@traaaction/ui";
+import { getParamsFromURL, getUrlFromString } from "@traaaction/utils";
 import { forwardRef, HTMLProps, ReactNode, useId } from "react";
 import { useFormContext } from "react-hook-form";
 import { AlertCircleFill } from "../shared/icons";
@@ -48,9 +48,9 @@ export const DestinationUrlInput = forwardRef<
               Destination URL
             </label>
             {key === "_root" ? (
-              <ProBadgeTooltip content="The URL your users will get redirected to when they visit your root domain link. [Learn more.](https://dub.co/help/article/how-to-redirect-root-domain)" />
+              <ProBadgeTooltip content="The URL your users will get redirected to when they visit your root domain link. [Learn more.](https://traaaction.com/help/article/how-to-redirect-root-domain)" />
             ) : (
-              <InfoTooltip content="The URL your users will get redirected to when they visit your short link. [Learn more.](https://dub.co/help/article/how-to-create-link)" />
+              <InfoTooltip content="The URL your users will get redirected to when they visit your short link. [Learn more.](https://traaaction.com/help/article/how-to-create-link)" />
             )}
           </div>
           {right}
@@ -62,7 +62,7 @@ export const DestinationUrlInput = forwardRef<
             id={inputId}
             placeholder={
               domains?.find(({ slug }) => slug === domain)?.placeholder ||
-              "https://dub.co/help/article/what-is-dub"
+              "https://traaaction.com/help/article/what-is-dub"
             }
             autoFocus={!key && !isMobile}
             autoComplete="off"

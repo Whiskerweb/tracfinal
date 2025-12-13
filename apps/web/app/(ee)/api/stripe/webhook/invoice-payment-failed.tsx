@@ -1,6 +1,6 @@
-import { sendEmail } from "@dub/email";
-import FailedPayment from "@dub/email/templates/failed-payment";
-import { prisma } from "@dub/prisma";
+﻿import { sendEmail } from "@traaaction/email";
+import FailedPayment from "@traaaction/email/templates/failed-payment";
+import { prisma } from "@traaaction/prisma";
 import Stripe from "stripe";
 
 export async function invoicePaymentFailed(event: Stripe.Event) {
@@ -72,7 +72,7 @@ export async function invoicePaymentFailed(event: Stripe.Event) {
             : attemptCount == 3
               ? "3rd notice: "
               : ""
-        }Your payment for Dub.co failed`,
+        }Your payment for traaaction.com failed`,
         react: (
           <FailedPayment
             attemptCount={attemptCount}

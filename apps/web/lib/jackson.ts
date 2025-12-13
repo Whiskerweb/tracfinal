@@ -1,18 +1,18 @@
-import type {
+﻿import type {
   IConnectionAPIController,
   IDirectorySyncController,
   IOAuthController,
   JacksonOption,
 } from "@boxyhq/saml-jackson";
 import samlJackson from "@boxyhq/saml-jackson";
-import { APP_DOMAIN_WITH_NGROK } from "@dub/utils";
+import { APP_DOMAIN_WITH_NGROK } from "@traaaction/utils";
 
-export const samlAudience = "https://saml.dub.co";
+export const samlAudience = "https://saml.traaaction.com";
 
 const opts: JacksonOption = {
   externalUrl:
     process.env.NODE_ENV === "production"
-      ? "https://api.dub.co"
+      ? "https://api.traaaction.com"
       : APP_DOMAIN_WITH_NGROK,
   samlPath:
     process.env.NODE_ENV === "production"

@@ -1,4 +1,4 @@
-import { FOLDER_WORKSPACE_ACCESS } from "@/lib/folder/constants";
+﻿import { FOLDER_WORKSPACE_ACCESS } from "@/lib/folder/constants";
 import { getPlanCapabilities } from "@/lib/plan-capabilities";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { FolderAccessLevel, FolderSummary } from "@/lib/types";
@@ -9,8 +9,8 @@ import {
   Tooltip,
   TooltipContent,
   useMediaQuery,
-} from "@dub/ui";
-import { OG_AVATAR_URL } from "@dub/utils";
+} from "@traaaction/ui";
+import { OG_AVATAR_URL } from "@traaaction/utils";
 import { FormEvent, useState } from "react";
 import { toast } from "sonner";
 import { mutate } from "swr";
@@ -90,8 +90,8 @@ export const AddFolderForm = ({ onSuccess, onCancel }: AddFolderFormProps) => {
 
         <MarkdownDescription>
           {step === 1
-            ? "You can use folders to [manage and organize your links](https://dub.co/help/article/link-folders)."
-            : "Set the [default folder access for the workspace](https://dub.co/help/article/folders-rbac). Individual user permissions can be set in the folder settings."}
+            ? "You can use folders to [manage and organize your links](https://traaaction.com/help/article/link-folders)."
+            : "Set the [default folder access for the workspace](https://traaaction.com/help/article/folders-rbac). Individual user permissions can be set in the folder settings."}
         </MarkdownDescription>
       </div>
 

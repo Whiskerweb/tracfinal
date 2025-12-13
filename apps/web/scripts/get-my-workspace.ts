@@ -4,7 +4,7 @@
  */
 
 import "dotenv-flow/config";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 
 async function getWorkspaceUrl(userEmail?: string) {
   if (!userEmail) {

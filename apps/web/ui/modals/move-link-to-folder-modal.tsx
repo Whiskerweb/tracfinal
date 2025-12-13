@@ -1,5 +1,5 @@
 import { ExpandedLinkProps } from "@/lib/types";
-import { Modal } from "@dub/ui";
+import { Modal } from "@traaaction/ui";
 import { useCallback, useMemo, useState } from "react";
 import { MoveLinkForm } from "../folders/move-link-form";
 

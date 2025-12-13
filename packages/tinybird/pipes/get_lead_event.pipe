@@ -7,7 +7,7 @@ SQL >
 
     %
     SELECT *
-    FROM dub_lead_events_mv
+    FROM traaaction_lead_events_mv
     WHERE
         customer_id
         = {{

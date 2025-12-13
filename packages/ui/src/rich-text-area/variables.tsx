@@ -1,4 +1,4 @@
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { computePosition, flip, shift } from "@floating-ui/dom";
 import { Editor, posToDOMRect, ReactRenderer } from "@tiptap/react";
 import { forwardRef, useEffect, useImperativeHandle, useState } from "react";

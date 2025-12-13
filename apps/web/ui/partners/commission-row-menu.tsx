@@ -1,5 +1,5 @@
 import { CommissionResponse } from "@/lib/types";
-import { Button, Icon, Popover, useCopyToClipboard } from "@dub/ui";
+import { Button, Icon, Popover, useCopyToClipboard } from "@traaaction/ui";
 import {
   CircleCheck,
   CircleXmark,
@@ -7,8 +7,8 @@ import {
   Duplicate,
   InvoiceDollar,
   ShieldAlert,
-} from "@dub/ui/icons";
-import { cn } from "@dub/utils";
+} from "@traaaction/ui/icons";
+import { cn } from "@traaaction/utils";
 import { Row } from "@tanstack/react-table";
 import { Command } from "cmdk";
 import { useState } from "react";

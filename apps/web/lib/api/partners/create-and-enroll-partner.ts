@@ -1,15 +1,15 @@
-"use server";
+﻿"use server";
 
 import { createId } from "@/lib/api/create-id";
 import { isStored, storage } from "@/lib/storage";
 import { CreatePartnerProps, ProgramProps, WorkspaceProps } from "@/lib/types";
 import { sendWorkspaceWebhook } from "@/lib/webhook/publish";
 import { EnrolledPartnerSchema } from "@/lib/zod/schemas/partners";
-import { prisma } from "@dub/prisma";
-import { Prisma, ProgramEnrollmentStatus } from "@dub/prisma/client";
-import { nanoid } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { Prisma, ProgramEnrollmentStatus } from "@traaaction/prisma/client";
+import { nanoid } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
-import { DubApiError } from "../errors";
+import { TraaactionApiError } from "../errors";
 import { getGroupOrThrow } from "../groups/get-group-or-throw";
 import { createPartnerDefaultLinks } from "./create-partner-default-links";
 
@@ -78,7 +78,7 @@ export const createAndEnrollPartner = async ({
         // check if the tenantId already exists for a different enrolled partner
         // if so, throw an error
         if (existingTenantEnrollment) {
-          throw new DubApiError({
+          throw new TraaactionApiError({
             message: `Partner with tenantId '${partner.tenantId}' already enrolled in this program.`,
             code: "conflict",
           });
@@ -112,7 +112,7 @@ export const createAndEnrollPartner = async ({
 
   // this should never happen, but just in case
   if (!finalGroupId) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       message:
         "There was no group ID provided, and the program does not have a default group. Please contact support.",
       code: "bad_request",

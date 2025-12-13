@@ -1,7 +1,7 @@
 import { prefixWorkspaceId } from "@/lib/api/workspaces/workspace-id";
 import { plain } from "@/lib/plain";
-import { prisma } from "@dub/prisma";
-import { capitalize, formatDate } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { capitalize, formatDate } from "@traaaction/utils";
 import { uiComponent } from "@team-plain/typescript-sdk";
 import { NextRequest, NextResponse } from "next/server";
 import {

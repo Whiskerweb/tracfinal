@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { linkConstructorSimple } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { linkConstructorSimple } from "@traaaction/utils";
 import { Prisma } from "@prisma/client";
 import "dotenv-flow/config";
 import { encodeKeyIfCaseSensitive } from "../lib/api/links/case-sensitivity";

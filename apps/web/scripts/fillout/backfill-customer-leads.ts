@@ -1,9 +1,9 @@
-// @ts-nocheck some weird typing issues below
+﻿// @ts-nocheck some weird typing issues below
 
 import { createId } from "@/lib/api/create-id";
 import { generateRandomName } from "@/lib/names";
-import { prisma } from "@dub/prisma";
-import { nanoid } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { nanoid } from "@traaaction/utils";
 import "dotenv-flow/config";
 import * as fs from "fs";
 import * as Papa from "papaparse";
@@ -129,7 +129,7 @@ async function main() {
         const clicksBatch = clicks as typeof clicksToCreate;
         console.log(`backfilling ${clicksBatch.length} clicks for ${year}`);
         const clickRes = await fetch(
-          `${process.env.TINYBIRD_API_URL}/v0/events?name=dub_click_events&wait=true`,
+          `${process.env.TINYBIRD_API_URL}/v0/events?name=traaaction_click_events&wait=true`,
           {
             method: "POST",
             headers: {

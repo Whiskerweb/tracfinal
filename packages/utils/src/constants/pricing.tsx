@@ -1,4 +1,4 @@
-import { nFormatter } from "../functions";
+﻿import { nFormatter } from "../functions";
 import { INFINITY_NUMBER } from "./misc";
 
 export type PlanFeature = {
@@ -205,7 +205,7 @@ export const PLANS: PlanDetails[] = [
           title:
             "Subject to fair use policy – you will be notified if you exceed the limit, which are high enough for frequent usage.",
           cta: "Learn more.",
-          href: "https://dub.co/blog/introducing-dub-ai",
+          href: "https://traaaction.com/blog/introducing-dub-ai",
         },
       },
       {
@@ -215,7 +215,7 @@ export const PLANS: PlanDetails[] = [
           title:
             "All our paid plans come with a free .link custom domain, which helps improve click-through rates.",
           cta: "Learn more.",
-          href: "https://dub.co/help/article/free-dot-link-domain",
+          href: "https://traaaction.com/help/article/free-dot-link-domain",
         },
       },
       {
@@ -225,7 +225,7 @@ export const PLANS: PlanDetails[] = [
           title:
             "Organize and manage access to your links on Dub using folders.",
           cta: "Learn more.",
-          href: "https://dub.co/help/article/link-folders",
+          href: "https://traaaction.com/help/article/link-folders",
         },
       },
       {
@@ -296,7 +296,7 @@ export const PLANS: PlanDetails[] = [
           title:
             "Send payouts to your partners with 1-click (or automate it completely) – all across the world.",
           cta: "Learn more.",
-          href: "https://dub.co/help/article/partner-payouts",
+          href: "https://traaaction.com/help/article/partner-payouts",
         },
       },
       {
@@ -309,7 +309,7 @@ export const PLANS: PlanDetails[] = [
         tooltip: {
           title: "Use Dub Partners to manage and pay out your affiliates.",
           cta: "Learn more.",
-          href: "https://dub.co/partners",
+          href: "https://traaaction.com/partners",
         },
       },
       {
@@ -319,7 +319,7 @@ export const PLANS: PlanDetails[] = [
           title:
             "Get real-time insights into your customers' behavior and preferences.",
           cta: "Learn more.",
-          href: "https://dub.co/help/article/customer-insights",
+          href: "https://traaaction.com/help/article/customer-insights",
         },
       },
       {
@@ -329,7 +329,7 @@ export const PLANS: PlanDetails[] = [
           title:
             "Get more data on your link clicks and QR code scans with a detailed, real-time stream of events in your workspace",
           cta: "Learn more.",
-          href: "https://dub.co/help/article/real-time-events-stream",
+          href: "https://traaaction.com/help/article/real-time-events-stream",
         },
       },
       {
@@ -415,7 +415,7 @@ export const PLANS: PlanDetails[] = [
           title:
             "Send payouts to your partners with 1-click (or automate it completely) – all across the world.",
           cta: "Learn more.",
-          href: "https://dub.co/help/article/partner-payouts",
+          href: "https://traaaction.com/help/article/partner-payouts",
         },
       },
       {
@@ -429,7 +429,7 @@ export const PLANS: PlanDetails[] = [
           title:
             "Create dynamic click, lead, or sale-based rewards with country and product-specific modifiers.",
           cta: "Learn more.",
-          href: "https://dub.co/help/article/partner-rewards",
+          href: "https://traaaction.com/help/article/partner-rewards",
         },
       },
       {
@@ -457,7 +457,7 @@ export const PLANS: PlanDetails[] = [
           title:
             "Send marketing and transactional emails to your partners to increase engagement and drive conversions.",
           cta: "Learn more.",
-          href: "https://dub.co/help/article/email-campaigns",
+          href: "https://traaaction.com/help/article/email-campaigns",
         },
       },
       {

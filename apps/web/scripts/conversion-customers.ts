@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { chunk } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { chunk } from "@traaaction/utils";
 import "dotenv-flow/config";
 
 // one-time script to get all workspaces/users that used conversion tracking on Dub in the last 3 months

@@ -12,8 +12,8 @@ import {
   Popover,
   Trash,
   useCopyToClipboard,
-} from "@dub/ui";
-import { cn } from "@dub/utils";
+} from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { ReactNode, useState } from "react";
 import { toast } from "sonner";
 

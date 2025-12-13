@@ -1,4 +1,4 @@
-import { fetcher } from "@dub/utils";
+import { fetcher } from "@traaaction/utils";
 import useSWR, { SWRConfiguration } from "swr";
 import { ProgramProps } from "../types";
 import useWorkspace from "./use-workspace";

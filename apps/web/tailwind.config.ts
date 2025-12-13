@@ -1,4 +1,4 @@
-import sharedConfig from "@dub/tailwind-config/tailwind.config";
+import sharedConfig from "@traaaction/tailwind-config/tailwind.config";
 import type { Config } from "tailwindcss";
 
 const config: Pick<Config, "presets"> = {

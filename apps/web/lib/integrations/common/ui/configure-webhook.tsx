@@ -11,9 +11,9 @@ import {
 } from "@/lib/webhook/constants";
 import { Link } from "@/ui/shared/icons";
 import { LinksSelector } from "@/ui/webhooks/link-selector";
-import { Button, Checkbox } from "@dub/ui";
-import { fetcher } from "@dub/utils";
-import { cn } from "@dub/utils/src/functions";
+import { Button, Checkbox } from "@traaaction/ui";
+import { fetcher } from "@traaaction/utils";
+import { cn } from "@traaaction/utils/src/functions";
 import { FormEvent, useEffect, useState } from "react";
 import { toast } from "sonner";
 import useSWR, { mutate } from "swr";

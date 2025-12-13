@@ -1,4 +1,4 @@
-import { deleteWorkspaceFolders } from "@/lib/api/folders/delete-workspace-folders";
+﻿import { deleteWorkspaceFolders } from "@/lib/api/folders/delete-workspace-folders";
 import { linkCache } from "@/lib/api/links/cache";
 import { includeProgramEnrollment } from "@/lib/api/links/include-program-enrollment";
 import { includeTags } from "@/lib/api/links/include-tags";
@@ -7,8 +7,8 @@ import { isBlacklistedEmail } from "@/lib/edge-config/is-blacklisted-email";
 import { stripe } from "@/lib/stripe";
 import { recordLink } from "@/lib/tinybird";
 import { webhookCache } from "@/lib/webhook/cache";
-import { prisma } from "@dub/prisma";
-import { capitalize, FREE_PLAN, log } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { capitalize, FREE_PLAN, log } from "@traaaction/utils";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { sendCancellationFeedback } from "./utils/send-cancellation-feedback";
@@ -123,13 +123,13 @@ export async function customerSubscriptionDeleted(event: Stripe.Event) {
       },
     }),
 
-    // disable dub.link premium default domain for the workspace
+    // disable Traaaction.link premium default domain for the workspace
     prisma.defaultDomains.update({
       where: {
         projectId: workspace.id,
       },
       data: {
-        dublink: false,
+        Traaactionlink: false,
       },
     }),
 

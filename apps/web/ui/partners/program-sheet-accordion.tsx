@@ -6,8 +6,8 @@ import {
   AccordionItem,
   AccordionTrigger,
   AnimatedSizeContainer,
-} from "@dub/ui";
-import { cn } from "@dub/utils";
+} from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import * as React from "react";
 
 // Program sheet specific accordion that completely overrides base styles

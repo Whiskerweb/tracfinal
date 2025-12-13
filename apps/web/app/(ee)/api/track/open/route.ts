@@ -1,5 +1,5 @@
-import { COMMON_CORS_HEADERS } from "@/lib/api/cors";
-import { DubApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { COMMON_CORS_HEADERS } from "@/lib/api/cors";
+import { TraaactionApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { linkCache } from "@/lib/api/links/cache";
 import { recordClickCache } from "@/lib/api/links/record-click-cache";
 import { parseRequestBody } from "@/lib/api/utils";
@@ -14,14 +14,14 @@ import {
   trackOpenRequestSchema,
   trackOpenResponseSchema,
 } from "@/lib/zod/schemas/opens";
-import { LOCALHOST_IP, nanoid } from "@dub/utils";
+import { LOCALHOST_IP, nanoid } from "@traaaction/utils";
 import { ipAddress, waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
 // POST /api/track/open – Track an open event for deep link
 export const POST = withAxiom(async (req) => {
   try {
-    const { deepLink: deepLinkUrl, dubDomain } = trackOpenRequestSchema.parse(
+    const { deepLink: deepLinkUrl, TraaactionDomain } = trackOpenRequestSchema.parse(
       await parseRequestBody(req),
     );
 
@@ -87,7 +87,7 @@ export const POST = withAxiom(async (req) => {
       });
 
       if (!link) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "not_found",
           message: `Deep link not found: ${deepLink}`,
         });
@@ -99,7 +99,7 @@ export const POST = withAxiom(async (req) => {
     }
 
     if (!cachedLink.projectId) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: "Deep link does not belong to a workspace.",
       });

@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { STRIPE_INTEGRATION_ID } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { STRIPE_INTEGRATION_ID } from "@traaaction/utils";
 import type Stripe from "stripe";
 
 // Handle event "account.application.deauthorized"

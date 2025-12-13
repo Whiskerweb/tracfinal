@@ -1,6 +1,6 @@
 // @ts-nocheck – contains old schema code
 
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import "dotenv-flow/config";
 
 /* 

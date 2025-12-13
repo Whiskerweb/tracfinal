@@ -3,7 +3,7 @@
 import { getRewardAmount } from "@/lib/partners/get-reward-amount";
 import { GroupProps } from "@/lib/types";
 import { programLanderEarningsCalculatorBlockSchema } from "@/lib/zod/schemas/program-lander";
-import { InvoiceDollar } from "@dub/ui";
+import { InvoiceDollar } from "@traaaction/ui";
 import NumberFlow from "@number-flow/react";
 import { useId, useState } from "react";
 import { z } from "zod";

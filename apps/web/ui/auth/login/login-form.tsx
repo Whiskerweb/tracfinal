@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatedSizeContainer, Button, useLocalStorage } from "@dub/ui";
+import { AnimatedSizeContainer, Button, useLocalStorage } from "@traaaction/ui";
 import { useSearchParams } from "next/navigation";
 import {
   ComponentType,

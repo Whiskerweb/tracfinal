@@ -1,5 +1,5 @@
 import { MIN_TEST_PERCENTAGE } from "@/lib/zod/schemas/links";
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export function TrafficSplitSlider({

@@ -1,7 +1,7 @@
-import { DubApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { TraaactionApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { ratelimit } from "@/lib/upstash";
-import { prisma } from "@dub/prisma";
-import { getSearchParams } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { getSearchParams } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { headers } from "next/headers";
 import { withAxiom } from "../axiom/server";
@@ -38,7 +38,7 @@ export const withSession = (handler: WithSessionHandler) =>
         const authorizationHeader = requestHeaders.get("Authorization");
         if (authorizationHeader) {
           if (!authorizationHeader.includes("Bearer ")) {
-            throw new DubApiError({
+            throw new TraaactionApiError({
               code: "bad_request",
               message:
                 "Misconfigured authorization header. Did you forget to add 'Bearer '? Learn more: https://d.to/auth",
@@ -64,7 +64,7 @@ export const withSession = (handler: WithSessionHandler) =>
             },
           });
           if (!user) {
-            throw new DubApiError({
+            throw new TraaactionApiError({
               code: "unauthorized",
               message: "Unauthorized: Invalid API key.",
             });
@@ -81,7 +81,7 @@ export const withSession = (handler: WithSessionHandler) =>
           responseHeaders.set("X-RateLimit-Reset", reset.toString());
 
           if (!success) {
-            throw new DubApiError({
+            throw new TraaactionApiError({
               code: "rate_limit_exceeded",
               message: "Too many requests.",
             });
@@ -120,7 +120,7 @@ export const withSession = (handler: WithSessionHandler) =>
         } else {
           session = await getSession();
           if (!session?.user.id) {
-            throw new DubApiError({
+            throw new TraaactionApiError({
               code: "unauthorized",
               message: "Unauthorized: Login required.",
             });

@@ -9,8 +9,8 @@ import {
   Tooltip,
   useMediaQuery,
   UserCheck,
-} from "@dub/ui";
-import { ReferredVia } from "@dub/ui/icons";
+} from "@traaaction/ui";
+import { ReferredVia } from "@traaaction/ui/icons";
 import {
   APP_DOMAIN,
   cn,
@@ -19,7 +19,7 @@ import {
   nFormatter,
   pluralize,
   timeAgo,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import Link from "next/link";
 import { useContext, useMemo, useState } from "react";
 import { useShareDashboardModal } from "../modals/share-dashboard-modal";

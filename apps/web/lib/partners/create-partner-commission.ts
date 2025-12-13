@@ -1,4 +1,4 @@
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import {
   CommissionStatus,
   CommissionType,
@@ -7,8 +7,8 @@ import {
   Partner,
   ProgramEnrollment,
   WorkflowTrigger,
-} from "@dub/prisma/client";
-import { currencyFormatter, log } from "@dub/utils";
+} from "@traaaction/prisma/client";
+import { currencyFormatter, log } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { differenceInMonths } from "date-fns";
 import { recordAuditLog } from "../api/audit-logs/record-audit-log";

@@ -1,7 +1,7 @@
-import { prisma } from "@dub/prisma";
-import { Webhook } from "@dub/prisma/client";
+﻿import { prisma } from "@traaaction/prisma";
+import { Webhook } from "@traaaction/prisma/client";
 import { z } from "zod";
-import { DubApiError } from "../api/errors";
+import { TraaactionApiError } from "../api/errors";
 import { getDefaultProgramIdOrThrow } from "../api/programs/get-default-program-id-or-throw";
 import { Session } from "../auth";
 import { getFolders } from "../folder/get-folders";
@@ -36,7 +36,7 @@ export async function validateWebhook({
 
     // TODO: Maybe show this for all in the future?
     if (program.payoutMode === "internal") {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: `The 'payout.confirmed' trigger is not currently available for your workspace.`,
       });
@@ -57,7 +57,7 @@ export async function validateWebhook({
     });
 
     if (webhookUrlExists) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "conflict",
         message: "A Webhook with this URL already exists.",
       });
@@ -87,7 +87,7 @@ export async function validateWebhook({
     });
 
     if (links.length !== linkIds.length) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message:
           "Invalid link IDs provided. Please check the links you are adding the webhook to.",

@@ -1,10 +1,10 @@
-import { DubApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { TraaactionApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { withAxiom } from "@/lib/axiom/server";
 import { PartnerGroupProps } from "@/lib/types";
 import { ratelimit } from "@/lib/upstash";
-import { prisma } from "@dub/prisma";
-import { Link, Program, ProgramEnrollment } from "@dub/prisma/client";
-import { getSearchParams } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { Link, Program, ProgramEnrollment } from "@traaaction/prisma/client";
+import { getSearchParams } from "@traaaction/utils";
 import { headers } from "next/headers";
 import { referralsEmbedToken } from "./token-class";
 
@@ -48,7 +48,7 @@ export const withReferralsEmbedToken = (
         const embedToken = requestHeaders.get("Authorization")?.split(" ")[1];
 
         if (!embedToken) {
-          throw new DubApiError({
+          throw new TraaactionApiError({
             code: "unauthorized",
             message: "Embed public token not found in the request.",
           });
@@ -58,7 +58,7 @@ export const withReferralsEmbedToken = (
           (await referralsEmbedToken.get(embedToken)) ?? {};
 
         if (!programId || !partnerId) {
-          throw new DubApiError({
+          throw new TraaactionApiError({
             code: "unauthorized",
             message: "Invalid embed public token.",
           });
@@ -75,7 +75,7 @@ export const withReferralsEmbedToken = (
         responseHeaders.set("X-RateLimit-Reset", reset.toString());
 
         if (!success) {
-          throw new DubApiError({
+          throw new TraaactionApiError({
             code: "rate_limit_exceeded",
             message: "Too many requests.",
           });
@@ -109,7 +109,7 @@ export const withReferralsEmbedToken = (
           });
 
         if (!partnerGroup) {
-          throw new DubApiError({
+          throw new TraaactionApiError({
             code: "forbidden",
             message:
               "You’re not part of any group yet. Please reach out to the program owner to be added.",

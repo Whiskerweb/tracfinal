@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { PAYPAL_SUPPORTED_COUNTRIES } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { PAYPAL_SUPPORTED_COUNTRIES } from "@traaaction/utils";
 import { PayoutStatus } from "@prisma/client";
 import { z } from "zod";
 import { PartnerSchema } from "../zod/schemas/partners";

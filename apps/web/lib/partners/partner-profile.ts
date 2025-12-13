@@ -3,8 +3,8 @@ import {
   MonthlyTraffic,
   PreferredEarningStructure,
   SalesChannel,
-} from "@dub/prisma/client";
-import type { Icon } from "@dub/ui/icons";
+} from "@traaaction/prisma/client";
+import type { Icon } from "@traaaction/ui/icons";
 import {
   Apple,
   BookOpen,
@@ -30,7 +30,7 @@ import {
   Trophy,
   TV,
   UsersSettings,
-} from "@dub/ui/icons";
+} from "@traaaction/ui/icons";
 
 export const industryInterests: {
   id: IndustryInterest;

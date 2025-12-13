@@ -1,4 +1,4 @@
-import { claimDotLinkDomain } from "@/lib/api/domains/claim-dot-link-domain";
+﻿import { claimDotLinkDomain } from "@/lib/api/domains/claim-dot-link-domain";
 import { inviteUser } from "@/lib/api/users";
 import { onboardingStepCache } from "@/lib/api/workspaces/onboarding-step-cache";
 import { tokenCache } from "@/lib/auth/token-cache";
@@ -7,11 +7,11 @@ import { stripe } from "@/lib/stripe";
 import { WorkspaceProps } from "@/lib/types";
 import { redis } from "@/lib/upstash";
 import { Invite } from "@/lib/zod/schemas/invites";
-import { sendBatchEmail } from "@dub/email";
-import UpgradeEmail from "@dub/email/templates/upgrade-email";
-import { prisma } from "@dub/prisma";
-import { User } from "@dub/prisma/client";
-import { getPlanAndTierFromPriceId, log } from "@dub/utils";
+import { sendBatchEmail } from "@traaaction/email";
+import UpgradeEmail from "@traaaction/email/templates/upgrade-email";
+import { prisma } from "@traaaction/prisma";
+import { User } from "@traaaction/prisma/client";
+import { getPlanAndTierFromPriceId, log } from "@traaaction/utils";
 import Stripe from "stripe";
 
 export async function checkoutSessionCompleted(event: Stripe.Event) {
@@ -113,8 +113,8 @@ export async function checkoutSessionCompleted(event: Stripe.Event) {
     sendBatchEmail(
       users.map((user) => ({
         to: user.email as string,
-        replyTo: "steven.tey@dub.co",
-        subject: `Thank you for upgrading to Dub ${plan.name}!`,
+        replyTo: "steven.tey@traaaction.com",
+        subject: `Thank you for upgrading to Traaaction ${plan.name}!`,
         react: UpgradeEmail({
           name: user.name,
           email: user.email as string,
@@ -124,13 +124,13 @@ export async function checkoutSessionCompleted(event: Stripe.Event) {
         variant: "marketing",
       })),
     ),
-    // enable dub.link premium default domain for the workspace
+    // enable Traaaction.link premium default domain for the workspace
     prisma.defaultDomains.update({
       where: {
         projectId: workspaceId,
       },
       data: {
-        dublink: true,
+        Traaactionlink: true,
       },
     }),
     // expire tokens cache

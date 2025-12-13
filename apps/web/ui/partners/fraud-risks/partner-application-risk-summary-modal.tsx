@@ -2,8 +2,8 @@
 
 import { FRAUD_SEVERITY_CONFIG } from "@/lib/api/fraud/constants";
 import { FraudRuleInfo, FraudSeverity } from "@/lib/types";
-import { Modal } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Modal } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { X } from "lucide-react";
 import {
   Dispatch,

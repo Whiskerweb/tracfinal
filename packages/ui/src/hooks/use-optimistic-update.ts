@@ -1,4 +1,4 @@
-import { fetcher } from "@dub/utils";
+import { fetcher } from "@traaaction/utils";
 import { toast } from "sonner";
 import useSWR from "swr";
 

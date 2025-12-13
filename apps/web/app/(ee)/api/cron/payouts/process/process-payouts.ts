@@ -1,4 +1,4 @@
-import { getPayoutEligibilityFilter } from "@/lib/api/payouts/payout-eligibility-filter";
+﻿import { getPayoutEligibilityFilter } from "@/lib/api/payouts/payout-eligibility-filter";
 import { FAST_ACH_FEE_CENTS, FOREX_MARKUP_RATE } from "@/lib/constants/payouts";
 import { qstash } from "@/lib/cron";
 import {
@@ -8,16 +8,16 @@ import {
 import { stripe } from "@/lib/stripe";
 import { createFxQuote } from "@/lib/stripe/create-fx-quote";
 import { calculatePayoutFeeForMethod } from "@/lib/stripe/payment-methods";
-import { sendEmail } from "@dub/email";
-import ProgramPayoutThankYou from "@dub/email/templates/program-payout-thank-you";
-import { prisma } from "@dub/prisma";
-import { Program, ProgramPayoutMode, Project } from "@dub/prisma/client";
+import { sendEmail } from "@traaaction/email";
+import ProgramPayoutThankYou from "@traaaction/email/templates/program-payout-thank-you";
+import { prisma } from "@traaaction/prisma";
+import { Program, ProgramPayoutMode, Project } from "@traaaction/prisma/client";
 import {
   APP_DOMAIN_WITH_NGROK,
   currencyFormatter,
   log,
   nFormatter,
-} from "@dub/utils";
+} from "@traaaction/utils";
 
 const nonUsdPaymentMethodTypes = {
   sepa_debit: "eur",
@@ -236,8 +236,8 @@ export async function processPayouts({
       confirmation_method: "automatic",
       confirm: true,
       transfer_group: invoice.id,
-      statement_descriptor: "Dub Partners",
-      description: `Dub Partners payout invoice (${invoice.id})`,
+      statement_descriptor: "Traaaction Partners",
+      description: `Traaaction Partners payout invoice (${invoice.id})`,
     },
     {
       idempotencyKey: `process-payout-invoice/${invoice.id}`,

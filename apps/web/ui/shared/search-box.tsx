@@ -1,8 +1,8 @@
 "use client";
 
-import { LoadingSpinner, useRouterStuff } from "@dub/ui";
-import { CircleXmark, Magnifier } from "@dub/ui/icons";
-import { cn } from "@dub/utils";
+import { LoadingSpinner, useRouterStuff } from "@traaaction/ui";
+import { CircleXmark, Magnifier } from "@traaaction/ui/icons";
+import { cn } from "@traaaction/utils";
 import {
   forwardRef,
   useCallback,

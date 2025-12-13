@@ -1,7 +1,7 @@
 import { CustomerActivityResponse } from "@/lib/types";
-import { DynamicTooltipWrapper, LinkLogo, TimestampTooltip } from "@dub/ui";
-import { CursorRays, MoneyBill2, UserCheck } from "@dub/ui/icons";
-import { formatDateTimeSmart, getApexDomain, getPrettyUrl } from "@dub/utils";
+import { DynamicTooltipWrapper, LinkLogo, TimestampTooltip } from "@traaaction/ui";
+import { CursorRays, MoneyBill2, UserCheck } from "@traaaction/ui/icons";
+import { formatDateTimeSmart, getApexDomain, getPrettyUrl } from "@traaaction/utils";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { MetadataViewer } from "../analytics/events/metadata-viewer";

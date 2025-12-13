@@ -1,12 +1,12 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { OAUTH_CONFIG } from "@/lib/api/oauth/constants";
 import { createToken } from "@/lib/api/oauth/utils";
 import { consolidateScopes, getScopesForRole } from "@/lib/api/tokens/scopes";
 import { parseRequestBody } from "@/lib/api/utils";
 import { withWorkspace } from "@/lib/auth";
 import { authorizeRequestSchema } from "@/lib/zod/schemas/oauth";
-import { prisma } from "@dub/prisma";
-import { SHOPIFY_INTEGRATION_ID, STRIPE_INTEGRATION_ID } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { SHOPIFY_INTEGRATION_ID, STRIPE_INTEGRATION_ID } from "@traaaction/utils";
 import { NextResponse } from "next/server";
 
 // POST /api/oauth/authorize - approve OAuth authorization request
@@ -28,7 +28,7 @@ export const POST = withWorkspace(async ({ session, req, workspace }) => {
   );
 
   if (scopesMissing.length > 0) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message: "You don't have the permission to install this integration.",
     });
@@ -51,7 +51,7 @@ export const POST = withWorkspace(async ({ session, req, workspace }) => {
     ) &&
     (workspace.plan === "free" || workspace.plan === "pro")
   ) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message:
         "This integration is only available for workspaces with a Business plan or higher. Please upgrade your plan to continue.",
@@ -61,7 +61,7 @@ export const POST = withWorkspace(async ({ session, req, workspace }) => {
   const redirectUris = (app.redirectUris || []) as string[];
 
   if (!redirectUris.includes(redirectUri)) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message: "Invalid redirect_uri parameter for the application.",
     });
@@ -69,7 +69,7 @@ export const POST = withWorkspace(async ({ session, req, workspace }) => {
 
   // If PKCE is required, ensure that the code_challenge and code_challenge_method are present
   if (app.pkce && (!codeChallenge || !codeChallengeMethod)) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message: "Missing code_challenge or code_challenge_method parameters.",
     });

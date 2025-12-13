@@ -1,4 +1,4 @@
-import { getPlanCapabilities } from "@/lib/plan-capabilities";
+﻿import { getPlanCapabilities } from "@/lib/plan-capabilities";
 import { useFolderPermissions } from "@/lib/swr/use-folder-permissions";
 import useWorkspace from "@/lib/swr/use-workspace";
 import {
@@ -16,8 +16,8 @@ import {
   Trash,
   useKeyboardShortcut,
   usePagination,
-} from "@dub/ui";
-import { cn } from "@dub/utils";
+} from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { memo, ReactNode, useContext, useMemo } from "react";
 import { useArchiveLinkModal } from "../modals/archive-link-modal";
 import { useDeleteLinkModal } from "../modals/delete-link-modal";
@@ -136,7 +136,7 @@ export const LinksToolbar = memo(
             <TooltipContent
               title="Conversion tracking is only available on Business plans and above."
               cta="Upgrade to Business"
-              href={slug ? `/${slug}/upgrade` : "https://dub.co/pricing"}
+              href={slug ? `/${slug}/upgrade` : "https://traaaction.com/pricing"}
               target="_blank"
             />
           ),

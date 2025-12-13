@@ -5,8 +5,8 @@ import {
   PartnerEventWebhookPayload,
   SaleEventWebhookPayload,
 } from "@/lib/webhook/types";
-import { Link } from "@dub/prisma/client";
-import { capitalize } from "@dub/utils";
+import { Link } from "@traaaction/prisma/client";
+import { capitalize } from "@traaaction/utils";
 import { z } from "zod";
 
 const integration = {

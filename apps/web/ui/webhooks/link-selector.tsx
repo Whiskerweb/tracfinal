@@ -2,8 +2,8 @@
 
 import useLinks from "@/lib/swr/use-links";
 import { LinkProps } from "@/lib/types";
-import { Combobox, LinkLogo } from "@dub/ui";
-import { cn, getApexDomain, linkConstructor, truncate } from "@dub/utils";
+import { Combobox, LinkLogo } from "@traaaction/ui";
+import { cn, getApexDomain, linkConstructor, truncate } from "@traaaction/utils";
 import { useMemo, useState } from "react";
 import { useDebounce } from "use-debounce";
 

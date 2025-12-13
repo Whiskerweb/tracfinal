@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
 import useWorkspace from "@/lib/swr/use-workspace";
-import { MaxWidthWrapper } from "@dub/ui";
+import { MaxWidthWrapper } from "@traaaction/ui";
 import { CursorRays } from "../layout/sidebar/icons/cursor-rays";
 import { AnimatedEmptyState } from "../shared/animated-empty-state";
 
@@ -25,7 +25,7 @@ export default function WorkspaceExceededClicks() {
             nextPlan ? `Upgrade to ${nextPlan.name}` : "Contact support"
           }
           learnMoreHref={
-            nextPlan ? `/${slug}/upgrade` : "https://dub.co/contact/sales"
+            nextPlan ? `/${slug}/upgrade` : "https://traaaction.com/contact/sales"
           }
         />
       </div>

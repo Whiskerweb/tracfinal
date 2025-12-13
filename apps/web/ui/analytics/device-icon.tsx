@@ -1,6 +1,6 @@
 import { DeviceTabs } from "@/lib/analytics/types";
 import { Chrome, Safari } from "@/ui/shared/icons/devices";
-import { BlurImage } from "@dub/ui";
+import { BlurImage } from "@traaaction/ui";
 import {
   AppleLogo,
   Cube,
@@ -11,7 +11,7 @@ import {
   Tablet,
   Watch,
   Window,
-} from "@dub/ui/icons";
+} from "@traaaction/ui/icons";
 import { TRIGGER_DISPLAY } from "./trigger-display";
 
 export function DeviceIcon({

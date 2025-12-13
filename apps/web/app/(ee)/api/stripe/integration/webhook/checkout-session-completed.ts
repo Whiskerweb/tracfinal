@@ -1,4 +1,4 @@
-import { convertCurrency } from "@/lib/analytics/convert-currency";
+﻿import { convertCurrency } from "@/lib/analytics/convert-currency";
 import { isFirstConversion } from "@/lib/analytics/is-first-conversion";
 import { createId } from "@/lib/api/create-id";
 import { detectAndRecordFraudEvent } from "@/lib/api/fraud/detect-record-fraud-event";
@@ -26,9 +26,9 @@ import {
   transformLeadEventData,
   transformSaleEventData,
 } from "@/lib/webhook/transform";
-import { prisma } from "@dub/prisma";
-import { Customer, Project, WorkflowTrigger } from "@dub/prisma/client";
-import { COUNTRIES_TO_CONTINENTS, nanoid, pick } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { Customer, Project, WorkflowTrigger } from "@traaaction/prisma/client";
+import { COUNTRIES_TO_CONTINENTS, nanoid, pick } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import type Stripe from "stripe";
 import { getConnectedCustomer } from "./utils/get-connected-customer";
@@ -42,7 +42,7 @@ export async function checkoutSessionCompleted(
   mode: StripeMode,
 ) {
   let charge = event.data.object as Stripe.Checkout.Session;
-  let dubCustomerExternalId = charge.metadata?.dubCustomerId; // TODO: need to update to dubCustomerExternalId in the future for consistency
+  let TraaactionCustomerExternalId = charge.metadata?.dubCustomerId; // TODO: need to update to TraaactionCustomerExternalId in the future for consistency
   const clientReferenceId = charge.client_reference_id;
   const stripeAccountId = event.account as string;
   const stripeCustomerId = charge.customer as string;
@@ -78,17 +78,17 @@ export async function checkoutSessionCompleted(
 
   /*
       for stripe checkout links:
-      - if client_reference_id is a dub_id, we find the click event
+      - if client_reference_id is a Traaaction_id, we find the click event
       - the click event will be used to create a lead event + customer
       - the lead event will then be passed to the remaining logic to record a sale
     */
   if (clientReferenceId?.startsWith("dub_id_")) {
-    const dubClickId = clientReferenceId.split("dub_id_")[1];
+    const TraaactionClickId = clientReferenceId.split("dub_id_")[1];
 
-    clickEvent = await getClickEvent({ clickId: dubClickId });
+    clickEvent = await getClickEvent({ clickId: TraaactionClickId });
 
     if (!clickEvent) {
-      return `Click event with dub_id ${dubClickId} not found, skipping...`;
+      return `Click event with Traaaction_id ${dubClickId} not found, skipping...`;
     }
 
     existingCustomer = await prisma.customer.findFirst({
@@ -160,24 +160,24 @@ export async function checkoutSessionCompleted(
   } else if (stripeCustomerId) {
     /*
     for regular stripe checkout setup (provided stripeCustomerId is present):
-    - if dubCustomerExternalId is provided:
+    - if TraaactionCustomerExternalId is provided:
       - we try to update the customer with the stripe customerId (for future events)
        if the customer is not found, we check if a promotion code was used in the checkout:
         - if yes, follow the promotion code logic below
         - if no, we skip the event
     - else:
-      - we first try to see if the customer with the Stripe ID already exists in Dub
-        - if it does, great, we can use the customer found on Dub
+      - we first try to see if the customer with the Stripe ID already exists in Traaaction
+        - if it does, great, we can use the customer found on Traaaction
       - if it doesn't, we try to find the customer on the connected account
       - if present:
           - we update the customer with the stripe customerId
-          - we then find the lead event using the customer's unique ID on Dub
+          - we then find the lead event using the customer's unique ID on Traaaction
           - the lead event will then be passed to the remaining logic to record a sale
       - if not present:
           - we check if a promotion code was used in the checkout
           - if a promotion code is present, we try to attribute via the promotion code:
             - confirm the promotion code exists in Stripe
-            - find the associated discount code and link in Dub
+            - find the associated discount code and link in Traaaction
             - record a fake click event for attribution
             - create a new customer and lead event
             - proceed with sale recording
@@ -186,7 +186,7 @@ export async function checkoutSessionCompleted(
     if (dubCustomerExternalId) {
       customer = await updateCustomerWithStripeCustomerId({
         stripeAccountId,
-        dubCustomerExternalId,
+        TraaactionCustomerExternalId,
         stripeCustomerId,
       });
 
@@ -205,7 +205,7 @@ export async function checkoutSessionCompleted(
             return `Failed to attribute via promotion code ${promotionCodeId}, skipping...`;
           }
         } else {
-          return `dubCustomerExternalId was provided but customer with dubCustomerExternalId ${dubCustomerExternalId} not found on Dub, skipping...`;
+          return `dubCustomerExternalId was provided but customer with TraaactionCustomerExternalId ${dubCustomerExternalId} not found on Traaaction, skipping...`;
         }
       }
     } else {
@@ -229,7 +229,7 @@ export async function checkoutSessionCompleted(
       });
 
       if (existingCustomer) {
-        dubCustomerExternalId = existingCustomer.externalId ?? stripeCustomerId;
+        TraaactionCustomerExternalId = existingCustomer.externalId ?? stripeCustomerId;
         customer = existingCustomer;
       } else {
         const connectedCustomer = await getConnectedCustomer({
@@ -239,14 +239,14 @@ export async function checkoutSessionCompleted(
         });
 
         if (connectedCustomer?.metadata.dubCustomerId) {
-          dubCustomerExternalId = connectedCustomer.metadata.dubCustomerId; // TODO: need to update to dubCustomerExternalId in the future for consistency
+          TraaactionCustomerExternalId = connectedCustomer.metadata.dubCustomerId; // TODO: need to update to TraaactionCustomerExternalId in the future for consistency
           customer = await updateCustomerWithStripeCustomerId({
             stripeAccountId,
-            dubCustomerExternalId,
+            TraaactionCustomerExternalId,
             stripeCustomerId,
           });
           if (!customer) {
-            return `dubCustomerExternalId was found on the connected customer ${stripeCustomerId} but customer with dubCustomerExternalId ${dubCustomerExternalId} not found on Dub, skipping...`;
+            return `dubCustomerExternalId was found on the connected customer ${stripeCustomerId} but customer with TraaactionCustomerExternalId ${dubCustomerExternalId} not found on Traaaction, skipping...`;
           }
         } else if (promotionCodeId) {
           const promoCodeResponse = await attributeViaPromoCode({
@@ -262,7 +262,7 @@ export async function checkoutSessionCompleted(
             return `Failed to attribute via promotion code ${promotionCodeId}, skipping...`;
           }
         } else {
-          return `dubCustomerExternalId not found in Stripe checkout session metadata (nor is it available on the connected customer ${stripeCustomerId}), client_reference_id is not a dub_id, and promotion code is not provided, skipping...`;
+          return `dubCustomerExternalId not found in Stripe checkout session metadata (nor is it available on the connected customer ${stripeCustomerId}), client_reference_id is not a Traaaction_id, and promotion code is not provided, skipping...`;
         }
       }
     }
@@ -279,7 +279,7 @@ export async function checkoutSessionCompleted(
       linkId = leadEvent.link_id as string;
     }
   } else {
-    return "No stripeCustomerId or dubCustomerExternalId found in Stripe checkout session metadata, skipping...";
+    return "No stripeCustomerId or TraaactionCustomerExternalId found in Stripe checkout session metadata, skipping...";
   }
 
   let chargeAmountTotal =
@@ -300,7 +300,7 @@ export async function checkoutSessionCompleted(
       `trackSale:stripe:invoiceId:${invoiceId}`, // here we assume that Stripe's invoice ID is unique across all customers
       {
         timestamp: new Date().toISOString(),
-        dubCustomerExternalId,
+        TraaactionCustomerExternalId,
         stripeCustomerId,
         stripeAccountId,
         invoiceId,

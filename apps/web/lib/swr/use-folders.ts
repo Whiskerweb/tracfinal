@@ -1,6 +1,6 @@
 import { Folder } from "@/lib/types";
-import { useRouterStuff } from "@dub/ui";
-import { fetcher } from "@dub/utils";
+import { useRouterStuff } from "@traaaction/ui";
+import { fetcher } from "@traaaction/utils";
 import useSWR, { SWRConfiguration } from "swr";
 import useWorkspace from "./use-workspace";
 

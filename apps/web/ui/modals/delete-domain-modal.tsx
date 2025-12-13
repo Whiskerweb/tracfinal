@@ -1,7 +1,7 @@
-import { mutatePrefix } from "@/lib/swr/mutate";
+﻿import { mutatePrefix } from "@/lib/swr/mutate";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { DomainProps } from "@/lib/types";
-import { Button, LinkLogo, Modal, useMediaQuery } from "@dub/ui";
+import { Button, LinkLogo, Modal, useMediaQuery } from "@traaaction/ui";
 import {
   Dispatch,
   SetStateAction,
@@ -40,7 +40,7 @@ function DeleteDomainModal({
             their analytics, permanently.
           </p>
           {Boolean(props.registeredDomain) && (
-            <p>The domain will also be provisioned back to Dub.</p>
+            <p>The domain will also be provisioned back to Traaaction.</p>
           )}
           <p>
             <strong className="font-semibold text-neutral-700">

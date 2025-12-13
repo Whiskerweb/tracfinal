@@ -1,7 +1,7 @@
 "use client";
 
 import useProgramEnrollment from "@/lib/swr/use-program-enrollment";
-import { BookOpen, EnvelopeArrowRight, Page2 } from "@dub/ui";
+import { BookOpen, EnvelopeArrowRight, Page2 } from "@traaaction/ui";
 import { memo } from "react";
 
 export const ProgramHelpLinks = memo(() => {

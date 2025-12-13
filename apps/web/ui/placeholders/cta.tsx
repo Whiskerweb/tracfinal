@@ -1,5 +1,5 @@
-import { Grid } from "@dub/ui";
-import { cn, createHref, UTMTags } from "@dub/utils";
+﻿import { Grid } from "@traaaction/ui";
+import { cn, createHref, UTMTags } from "@traaaction/utils";
 import { Star, StarHalf } from "lucide-react";
 import { ReactNode } from "react";
 import { ButtonLink } from "./button-link";
@@ -22,7 +22,7 @@ const RATINGS = [
     name: "Trustpilot",
     logo: "/branding/logo_secondaire.png/companies/trustpilot.svg",
     stars: 4.5,
-    href: "https://www.trustpilot.com/review/dub.co",
+    href: "https://www.trustpilot.com/review/traaaction.com",
   },
 ];
 
@@ -30,7 +30,7 @@ export function CTA({
   domain,
   utmParams,
   title = "Supercharge your marketing efforts",
-  subtitle = "See why Dub is the link management platform of choice for modern marketing teams.",
+  subtitle = "See why Traaaction is the link management platform of choice for modern marketing teams.",
   className,
 }: {
   domain: string;
@@ -100,7 +100,7 @@ export function CTA({
       </div>
 
       <div className="relative mx-auto mt-10 flex max-w-fit space-x-4">
-        <ButtonLink variant="primary" href="https://app.dub.co/register">
+        <ButtonLink variant="primary" href="https://app.traaaction.com/register">
           Start for free
         </ButtonLink>
         <ButtonLink

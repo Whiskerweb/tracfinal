@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { User } from "@dub/prisma/client";
+import { prisma } from "@traaaction/prisma";
+import { User } from "@traaaction/prisma/client";
 import { MAX_LOGIN_ATTEMPTS } from "./constants";
 
 export const incrementLoginAttempts = async (

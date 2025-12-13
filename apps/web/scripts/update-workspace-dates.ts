@@ -1,5 +1,5 @@
 import { redis } from "@/lib/upstash";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import "dotenv-flow/config";
 
 async function main() {

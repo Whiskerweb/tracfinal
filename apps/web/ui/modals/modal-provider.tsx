@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { mutatePrefix } from "@/lib/swr/mutate";
 import useWorkspace from "@/lib/swr/use-workspace";
@@ -10,8 +10,8 @@ import { useAddWorkspaceModal } from "@/ui/modals/add-workspace-modal";
 import { useImportBitlyModal } from "@/ui/modals/import-bitly-modal";
 import { useImportCsvModal } from "@/ui/modals/import-csv-modal";
 import { useImportShortModal } from "@/ui/modals/import-short-modal";
-import { useCookies } from "@dub/ui";
-import { DEFAULT_LINK_PROPS, getUrlFromString } from "@dub/utils";
+import { useCookies } from "@traaaction/ui";
+import { DEFAULT_LINK_PROPS, getUrlFromString } from "@traaaction/utils";
 import { useSession } from "next-auth/react";
 import { useSearchParams } from "next/navigation";
 import {
@@ -125,7 +125,7 @@ function ModalProviderClient({ children }: { children: ReactNode }) {
   }, [searchParams]);
 
   const [hashes, setHashes] = useCookies<SimpleLinkProps[]>("hashes__dub", [], {
-    domain: !!process.env.NEXT_PUBLIC_VERCEL_URL ? ".dub.co" : undefined,
+    domain: !!process.env.NEXT_PUBLIC_VERCEL_URL ? ".traaaction.com" : undefined,
   });
 
   const { id: workspaceId, error } = useWorkspace();

@@ -1,8 +1,8 @@
 "use client";
 
 import { LinkProps } from "@/lib/types";
-import { Tooltip, useMediaQuery } from "@dub/ui";
-import { cn, getPrettyUrl } from "@dub/utils";
+import { Tooltip, useMediaQuery } from "@traaaction/ui";
+import { cn, getPrettyUrl } from "@traaaction/utils";
 import NumberFlow, { NumberFlowGroup } from "@number-flow/react";
 import { Search } from "lucide-react";
 import { motion } from "motion/react";

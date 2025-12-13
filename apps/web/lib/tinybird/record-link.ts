@@ -44,7 +44,7 @@ export const dubLinksMetadataSchema = z.object({
 });
 
 const recordLinkTB = tb.buildIngestEndpoint({
-  datasource: "dub_links_metadata",
+  datasource: "traaaction_links_metadata",
   event: dubLinksMetadataSchema,
   wait: true,
 });

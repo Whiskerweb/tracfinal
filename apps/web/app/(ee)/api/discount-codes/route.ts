@@ -1,6 +1,6 @@
-import { recordAuditLog } from "@/lib/api/audit-logs/record-audit-log";
+﻿import { recordAuditLog } from "@/lib/api/audit-logs/record-audit-log";
 import { createId } from "@/lib/api/create-id";
-import { DubApiError } from "@/lib/api/errors";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { getProgramEnrollmentOrThrow } from "@/lib/api/programs/get-program-enrollment-or-throw";
 import { parseRequestBody } from "@/lib/api/utils";
@@ -11,7 +11,7 @@ import {
   DiscountCodeSchema,
   getDiscountCodesQuerySchema,
 } from "@/lib/zod/schemas/discount";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
@@ -58,10 +58,10 @@ export const POST = withWorkspace(
     );
 
     if (!workspace.stripeConnectId) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message:
-          "Your workspace isn't connected to Stripe yet. Please install the Dub Stripe app in settings to create discount codes.",
+          "Your workspace isn't connected to Stripe yet. Please install the Traaaction Stripe app in settings to create discount codes.",
       });
     }
 
@@ -80,14 +80,14 @@ export const POST = withWorkspace(
     const link = links.find((link) => link.id === linkId);
 
     if (!link) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: "Partner link not found.",
       });
     }
 
     if (!discount) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message:
           "No discount is assigned to this partner group. Please add a discount before proceeding.",
@@ -106,7 +106,7 @@ export const POST = withWorkspace(
       });
 
       if (duplicateByCode) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "bad_request",
           message: `A discount with the code ${code} already exists in the program. Please choose a different code.`,
         });
@@ -119,7 +119,7 @@ export const POST = withWorkspace(
     );
 
     if (duplicateByLink) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: `This link already has a discount code (${duplicateByLink.code}) assigned.`,
       });
@@ -137,7 +137,7 @@ export const POST = withWorkspace(
       });
 
       if (!stripeDiscountCode?.code) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "bad_request",
           message: "Failed to create Stripe discount code. Please try again.",
         });
@@ -173,7 +173,7 @@ export const POST = withWorkspace(
 
       return NextResponse.json(DiscountCodeSchema.parse(discountCode));
     } catch (error) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message:
           error.code === "more_permissions_required_for_application"

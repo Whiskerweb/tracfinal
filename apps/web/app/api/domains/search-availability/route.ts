@@ -1,7 +1,7 @@
-import { withWorkspace } from "@/lib/auth";
+﻿import { withWorkspace } from "@/lib/auth";
 import { searchDomainsAvailability } from "@/lib/dynadot/search-domains";
 import { ratelimit } from "@/lib/upstash";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -28,8 +28,8 @@ export const GET = withWorkspace(
       return new Response("Don't DDoS me pls 🥺", { status: 429 });
     }
 
-    // check if the domain is already registered on Dub
-    const domainOnDub = await prisma.domain.findUnique({
+    // check if the domain is already registered on Traaaction
+    const domainOnTraaaction = await prisma.domain.findUnique({
       where: {
         slug: domain,
         verified: true,

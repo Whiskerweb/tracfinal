@@ -7,7 +7,7 @@ import {
   DiamondTurnRight,
   InputPassword,
   Switch,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import { useState } from "react";
 
 const OPTIONS = [

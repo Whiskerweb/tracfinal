@@ -1,7 +1,7 @@
 "use client";
 
 import { Markdown } from "@/ui/shared/markdown";
-import { Page2 } from "@dub/ui/icons";
+import { Page2 } from "@traaaction/ui/icons";
 import * as HoverCard from "@radix-ui/react-hover-card";
 
 export function CommentsBadge({ comments }: { comments: string }) {

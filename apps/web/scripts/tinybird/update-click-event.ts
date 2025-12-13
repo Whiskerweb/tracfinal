@@ -20,7 +20,7 @@ async function main() {
   console.log(updatedData);
 
   const res = await fetch(
-    `${process.env.TINYBIRD_API_URL}/v0/events?name=dub_click_events&wait=true`,
+    `${process.env.TINYBIRD_API_URL}/v0/events?name=traaaction_click_events&wait=true`,
     {
       method: "POST",
       headers: {
@@ -34,13 +34,13 @@ async function main() {
   // delete data from tinybird
   const deleteRes = await Promise.allSettled([
     deleteData({
-      dataSource: "dub_click_events_mv",
+      dataSource: "traaaction_click_events_mv",
       clickId,
       columnName,
       oldValue: oldData[columnName],
     }),
     deleteData({
-      dataSource: "dub_click_events_id",
+      dataSource: "traaaction_click_events_id",
       clickId,
       columnName,
       oldValue: oldData[columnName],
@@ -61,7 +61,7 @@ const deleteData = async ({
   oldValue: string;
 }) => {
   return fetch(
-    `https://api.us-east.tinybird.co/v0/datasources/${dataSource}/delete`,
+    `${process.env.TINYBIRD_API_URL}/v0/datasources/${dataSource}/delete`,
     {
       method: "POST",
       headers: {

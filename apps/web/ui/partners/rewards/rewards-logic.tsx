@@ -18,7 +18,7 @@ import {
   STRING_CONDITION_OPERATORS,
 } from "@/lib/zod/schemas/rewards";
 import { X } from "@/ui/shared/icons";
-import { EventType, RewardStructure } from "@dub/prisma/client";
+import { EventType, RewardStructure } from "@traaaction/prisma/client";
 import {
   ArrowTurnRight2,
   Button,
@@ -29,7 +29,7 @@ import {
   Popover,
   User,
   Users,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import {
   capitalize,
   cn,
@@ -37,7 +37,7 @@ import {
   currencyFormatter,
   pluralize,
   truncate,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { Command } from "cmdk";
 import { Package } from "lucide-react";
 import { motion } from "motion/react";

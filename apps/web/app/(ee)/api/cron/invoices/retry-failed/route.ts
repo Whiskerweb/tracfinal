@@ -1,7 +1,7 @@
-import { handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { verifyQstashSignature } from "@/lib/cron/verify-qstash";
 import { createPaymentIntent } from "@/lib/stripe/create-payment-intent";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { z } from "zod";
 
 export const dynamic = "force-dynamic";
@@ -72,7 +72,7 @@ export async function POST(req: Request) {
       stripeId: invoice.workspace.stripeId,
       amount: invoice.total,
       invoiceId: invoice.id,
-      statementDescriptor: "Dub",
+      statementDescriptor: "Traaaction",
       description: `Domain renewal invoice (${invoice.id})`,
       idempotencyKey: `${invoice.id}-${invoice.failedAttempts}`,
     });

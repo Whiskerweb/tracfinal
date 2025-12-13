@@ -1,9 +1,9 @@
 import { createId } from "@/lib/api/create-id";
 import { DEFAULT_PARTNER_GROUP } from "@/lib/zod/schemas/groups";
 import { RESOURCE_COLORS } from "@/ui/colors";
-import { prisma } from "@dub/prisma";
-import { Prisma } from "@dub/prisma/client";
-import { randomValue } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { Prisma } from "@traaaction/prisma/client";
+import { randomValue } from "@traaaction/utils";
 import "dotenv-flow/config";
 
 // one time script for migrating to partner groups

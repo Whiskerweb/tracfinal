@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { DubApiError } from "../errors";
+﻿import { prisma } from "@traaaction/prisma";
+import { TraaactionApiError } from "../errors";
 
 export const getBountyWithDetails = async ({
   bountyId,
@@ -42,7 +42,7 @@ export const getBountyWithDetails = async ({
   `) satisfies Array<any>;
 
   if (!bounties.length) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message: `Bounty ${bountyId} not found.`,
     });

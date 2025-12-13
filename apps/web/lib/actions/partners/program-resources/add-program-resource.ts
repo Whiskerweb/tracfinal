@@ -9,8 +9,8 @@ import {
   programResourceFileSchema,
   programResourceLinkSchema,
 } from "@/lib/zod/schemas/program-resources";
-import { prisma } from "@dub/prisma";
-import { nanoid } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { nanoid } from "@traaaction/utils";
 import slugify from "@sindresorhus/slugify";
 import { z } from "zod";
 import { authActionClient } from "../../safe-action";

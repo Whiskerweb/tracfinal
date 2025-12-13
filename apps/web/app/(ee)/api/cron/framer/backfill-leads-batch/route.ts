@@ -1,5 +1,5 @@
-import { createId } from "@/lib/api/create-id";
-import { DubApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { createId } from "@/lib/api/create-id";
+import { TraaactionApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { parseRequestBody } from "@/lib/api/utils";
 import { withWorkspace } from "@/lib/auth";
 import { generateRandomName } from "@/lib/names";
@@ -11,9 +11,9 @@ import {
 import { redis } from "@/lib/upstash";
 import { clickEventSchemaTB } from "@/lib/zod/schemas/clicks";
 import { parseDateSchema } from "@/lib/zod/schemas/utils";
-import { prisma } from "@dub/prisma";
-import { Prisma } from "@dub/prisma/client";
-import { linkConstructorSimple, nanoid } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { Prisma } from "@traaaction/prisma/client";
+import { linkConstructorSimple, nanoid } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 import { z } from "zod";
@@ -56,7 +56,7 @@ const getFramerLeadEvents = tb.buildPipe({
 export const POST = withWorkspace(async ({ req, workspace }) => {
   try {
     if (workspace.id !== FRAMER_WORKSPACE_ID) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "unauthorized",
         message: "Unauthorized",
       });
@@ -293,7 +293,7 @@ export const POST = withWorkspace(async ({ req, workspace }) => {
     await Promise.all([
       // Record clicks
       fetch(
-        `${process.env.TINYBIRD_API_URL}/v0/events?name=dub_click_events&wait=true`,
+        `${process.env.TINYBIRD_API_URL}/v0/events?name=traaaction_click_events&wait=true`,
         {
           method: "POST",
           headers: {

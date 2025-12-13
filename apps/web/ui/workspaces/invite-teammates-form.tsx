@@ -1,10 +1,10 @@
-import { mutatePrefix } from "@/lib/swr/mutate";
+﻿import { mutatePrefix } from "@/lib/swr/mutate";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { Invite } from "@/lib/zod/schemas/invites";
-import { WorkspaceRole } from "@dub/prisma/client";
-import { Button, useMediaQuery, useRouterStuff } from "@dub/ui";
-import { Trash } from "@dub/ui/icons";
-import { capitalize, cn, pluralize } from "@dub/utils";
+import { WorkspaceRole } from "@traaaction/prisma/client";
+import { Button, useMediaQuery, useRouterStuff } from "@traaaction/ui";
+import { Trash } from "@traaaction/ui/icons";
+import { capitalize, cn, pluralize } from "@traaaction/utils";
 import { Plus } from "lucide-react";
 import posthog from "posthog-js";
 import { useFieldArray, useForm } from "react-hook-form";
@@ -72,7 +72,7 @@ export function InviteTeammatesForm({
             toast.custom(
               () => (
                 <CustomToast icon={CheckCircleFill}>
-                  {`${pluralize("Invitation", teammates.length)} saved. You'll need a pro plan to invite teammates. [Learn more](https://dub.co/help/article/how-to-invite-teammates)`}
+                  {`${pluralize("Invitation", teammates.length)} saved. You'll need a pro plan to invite teammates. [Learn more](https://traaaction.com/help/article/how-to-invite-teammates)`}
                 </CustomToast>
               ),
               { duration: 7000 },

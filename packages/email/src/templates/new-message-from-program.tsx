@@ -1,5 +1,5 @@
 // Traaaction: rebranded messaging email for student programs
-import { DUB_WORDMARK, OG_AVATAR_URL } from "@dub/utils";
+import { DUB_WORDMARK, OG_AVATAR_URL } from "@traaaction/utils";
 import {
   Body,
   Column,

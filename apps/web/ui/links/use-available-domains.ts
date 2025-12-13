@@ -1,5 +1,5 @@
-import useDomains from "@/lib/swr/use-domains";
-import { DUB_DOMAINS, SHORT_DOMAIN } from "@dub/utils";
+﻿import useDomains from "@/lib/swr/use-domains";
+import { Traaaction_DOMAINS, SHORT_DOMAIN } from "@traaaction/utils";
 import { useMemo } from "react";
 
 // Sort domains alphabetically, with a specific domain prioritized
@@ -18,7 +18,7 @@ const sortDomains = (domains: any[], prioritySlug?: string) => {
 
 /**
  * @param {string} [options.currentDomain] The current domain of a link being updated (useful when the link's current domain has been archived)
- * @param {boolean} [options.onboarding] Whether the user is on the onboarding page (we can assume the user doesn't have any custom domains yet, so just show the Dub default domains)
+ * @param {boolean} [options.onboarding] Whether the user is on the onboarding page (we can assume the user doesn't have any custom domains yet, so just show the Traaaction default domains)
  * @returns {Array} An array of available domains for creating or updating a link.
  */
 export function useAvailableDomains(
@@ -43,9 +43,9 @@ export function useAvailableDomains(
   });
 
   const domains = useMemo(() => {
-    // Case 1: Onboarding - only show non-archived Dub domains
+    // Case 1: Onboarding - only show non-archived Traaaction domains
     if (options.onboarding) {
-      return DUB_DOMAINS.filter((d) => !d.archived);
+      return Traaaction_DOMAINS.filter((d) => !d.archived);
     }
 
     // Case 2: Current domain exists but is not in active domains
@@ -83,7 +83,7 @@ export function useAvailableDomains(
         ...domain,
         isWorkspaceDomain: true,
       })),
-      // Default domains next, with dub.link first, then alphabetically
+      // Default domains next, with Traaaction.link first, then alphabetically
       ...sortDomains(activeDefaultDomains, "dub.link").map((domain) => ({
         ...domain,
         isWorkspaceDomain: false,

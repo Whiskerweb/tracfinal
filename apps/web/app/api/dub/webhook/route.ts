@@ -1,9 +1,9 @@
-import { webhookPayloadSchema } from "@/lib/webhook/schemas";
+﻿import { webhookPayloadSchema } from "@/lib/webhook/schemas";
 import crypto from "crypto";
 import { leadCreated } from "./lead-created";
 import { saleCreated } from "./sale-created";
 
-// POST /api/dub/webhook - receive webhooks for Dub
+// POST /api/dub/webhook - receive webhooks for Traaaction
 export const POST = async (req: Request) => {
   const body = await req.json();
   const { event, data } = webhookPayloadSchema.parse(body);

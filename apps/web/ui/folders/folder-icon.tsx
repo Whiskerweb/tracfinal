@@ -5,8 +5,8 @@ import {
   FolderLock,
   FolderPlus,
   FolderShield,
-} from "@dub/ui/icons";
-import { cn } from "@dub/utils";
+} from "@traaaction/ui/icons";
+import { cn } from "@traaaction/utils";
 
 const folderIconsMap: Record<
   FolderAccessLevel | "new" | "unsorted" | "none",

@@ -1,4 +1,4 @@
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import "dotenv-flow/config";
 import { publishPartnerActivityEvent } from "../../lib/upstash/redis-streams";
 

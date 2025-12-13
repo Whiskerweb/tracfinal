@@ -7,17 +7,14 @@ async function main() {
   //  delete data from tinybird
   const deleteRes = await Promise.allSettled([
     deleteData({
-      dataSource: "dub_links_metadata",
+      dataSource: "traaaction_links_metadata",
       deleteCondition,
     }),
     deleteData({
-      dataSource: "dub_links_metadata_latest",
+      dataSource: "traaaction_links_metadata_latest",
       deleteCondition,
     }),
-    deleteData({
-      dataSource: "dub_regular_links_metadata_latest",
-      deleteCondition,
-    }),
+    // Note: dub_regular_links_metadata_latest n'existe plus dans le nouveau workspace
   ]);
   console.log(deleteRes);
 }
@@ -30,7 +27,7 @@ const deleteData = async ({
   deleteCondition: string;
 }) => {
   return fetch(
-    `https://api.us-east.tinybird.co/v0/datasources/${dataSource}/delete`,
+    `${process.env.TINYBIRD_API_URL}/v0/datasources/${dataSource}/delete`,
     {
       method: "POST",
       headers: {

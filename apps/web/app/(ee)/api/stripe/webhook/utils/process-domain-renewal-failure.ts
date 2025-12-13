@@ -1,11 +1,11 @@
-import { qstash } from "@/lib/cron";
+﻿import { qstash } from "@/lib/cron";
 import { setRenewOption } from "@/lib/dynadot/set-renew-option";
-import { sendBatchEmail } from "@dub/email";
-import DomainExpired from "@dub/email/templates/domain-expired";
-import DomainRenewalFailed from "@dub/email/templates/domain-renewal-failed";
-import { prisma } from "@dub/prisma";
-import { Invoice } from "@dub/prisma/client";
-import { APP_DOMAIN_WITH_NGROK } from "@dub/utils";
+import { sendBatchEmail } from "@traaaction/email";
+import DomainExpired from "@traaaction/email/templates/domain-expired";
+import DomainRenewalFailed from "@traaaction/email/templates/domain-renewal-failed";
+import { prisma } from "@traaaction/prisma";
+import { Invoice } from "@traaaction/prisma/client";
+import { APP_DOMAIN_WITH_NGROK } from "@traaaction/utils";
 
 export async function processDomainRenewalFailure({
   invoice,
@@ -44,7 +44,7 @@ export async function processDomainRenewalFailure({
 
   // Domain renewal failed 3 times:
   // 1. Turn off auto-renew for the domains on Dynadot
-  // 2. Disable auto-renew for the domains on Dub
+  // 2. Disable auto-renew for the domains on Traaaction
   // 3. Send email to the workspace users
   if (invoice.failedAttempts >= 3) {
     await Promise.allSettled(

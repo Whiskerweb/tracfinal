@@ -1,8 +1,8 @@
 import { createFraudEvents } from "@/lib/api/fraud/create-fraud-events";
 import { qstash } from "@/lib/cron";
 import { stripe } from "@/lib/stripe";
-import { prisma } from "@dub/prisma";
-import { APP_DOMAIN_WITH_NGROK, log, nanoid } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { APP_DOMAIN_WITH_NGROK, log, nanoid } from "@traaaction/utils";
 import Stripe from "stripe";
 
 const queue = qstash.queue({

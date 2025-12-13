@@ -1,6 +1,6 @@
 import { constructDiscountAmount } from "@/lib/api/sales/construct-discount-amount";
 import { DiscountProps } from "@/lib/types";
-import { pluralize } from "@dub/utils";
+import { pluralize } from "@traaaction/utils";
 
 export function formatDiscountDescription(
   discount: Pick<

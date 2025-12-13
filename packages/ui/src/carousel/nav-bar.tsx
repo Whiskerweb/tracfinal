@@ -1,4 +1,4 @@
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { VariantProps, cva } from "class-variance-authority";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { motion } from "motion/react";

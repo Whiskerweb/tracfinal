@@ -1,6 +1,6 @@
 "use client";
 
-import { BlurImage, Popup, PopupContext } from "@dub/ui";
+import { BlurImage, Popup, PopupContext } from "@traaaction/ui";
 import { X } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";

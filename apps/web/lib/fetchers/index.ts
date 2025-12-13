@@ -1,4 +1,4 @@
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { cache } from "react";
 import { getSession } from "../auth";
 

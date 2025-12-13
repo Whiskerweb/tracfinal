@@ -1,4 +1,4 @@
-import { fetcher, getFirstAndLastDay } from "@dub/utils";
+import { fetcher, getFirstAndLastDay } from "@traaaction/utils";
 import { endOfDay, startOfDay } from "date-fns";
 import { useSearchParams } from "next/navigation";
 import { useMemo } from "react";

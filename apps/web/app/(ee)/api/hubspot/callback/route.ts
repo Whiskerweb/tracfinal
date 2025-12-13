@@ -1,11 +1,11 @@
-import { DubApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { TraaactionApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { getSession } from "@/lib/auth";
 import { HubSpotApi } from "@/lib/integrations/hubspot/api";
 import { HUBSPOT_DUB_CONTACT_PROPERTIES } from "@/lib/integrations/hubspot/constants";
 import { hubSpotOAuthProvider } from "@/lib/integrations/hubspot/oauth";
 import { installIntegration } from "@/lib/integrations/install";
 import { WorkspaceProps } from "@/lib/types";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { waitUntil } from "@vercel/functions";
 import { redirect } from "next/navigation";
 
@@ -30,7 +30,7 @@ export const GET = async (req: Request) => {
     const session = await getSession();
 
     if (!session?.user.id) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "unauthorized",
         message: "Unauthorized. Please login to continue.",
       });
@@ -60,7 +60,7 @@ export const GET = async (req: Request) => {
 
     // Check if the user is a member of the workspace
     if (workspace.users.length === 0) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: "You are not a member of this workspace. ",
       });
@@ -68,7 +68,7 @@ export const GET = async (req: Request) => {
 
     // Check if the user is an owner of the workspace
     if (workspace.users[0].role !== "owner") {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: "Only workspace owners can install integrations. ",
       });

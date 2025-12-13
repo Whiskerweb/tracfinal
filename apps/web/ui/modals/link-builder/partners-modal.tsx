@@ -1,6 +1,6 @@
 import { LinkFormData } from "@/ui/links/link-builder/link-builder-provider";
 import { PartnerSelector } from "@/ui/partners/partner-selector";
-import { Button, Modal, Tooltip } from "@dub/ui";
+import { Button, Modal, Tooltip } from "@traaaction/ui";
 import {
   Dispatch,
   SetStateAction,

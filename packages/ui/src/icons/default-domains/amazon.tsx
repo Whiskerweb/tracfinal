@@ -1,4 +1,4 @@
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 
 export function Amazon({ className }: { className?: string }) {
   return (

@@ -1,4 +1,4 @@
-import { cn, DUB_WORDMARK } from "@dub/utils";
+import { cn, DUB_WORDMARK } from "@traaaction/utils";
 
 export function BountyThumbnailImage({
   type,

@@ -1,5 +1,5 @@
 import { getContentAPI } from "@/lib/fetchers/get-content-api";
-import { ClientOnly } from "@dub/ui";
+import { ClientOnly } from "@traaaction/ui";
 import { News, NewsArticle } from "./news";
 
 export async function NewsRSC() {

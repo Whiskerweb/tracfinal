@@ -1,8 +1,8 @@
 import { getEvents } from "@/lib/analytics/get-events";
 import { getLeadEvent, recordSale } from "@/lib/tinybird";
 import { clickEventSchemaTB } from "@/lib/zod/schemas/clicks";
-import { prisma } from "@dub/prisma";
-import { nanoid } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { nanoid } from "@traaaction/utils";
 import "dotenv-flow/config";
 import { SaleEvent } from "dub/models/components";
 import * as fs from "fs";

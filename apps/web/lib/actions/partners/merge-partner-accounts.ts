@@ -4,10 +4,10 @@ import { generateOTP } from "@/lib/auth/utils";
 import { qstash } from "@/lib/cron";
 import { ratelimit, redis } from "@/lib/upstash";
 import { emailSchema } from "@/lib/zod/schemas/auth";
-import { sendBatchEmail } from "@dub/email";
-import VerifyEmailForAccountMerge from "@dub/email/templates/verify-email-for-account-merge";
-import { prisma } from "@dub/prisma";
-import { APP_DOMAIN_WITH_NGROK } from "@dub/utils";
+import { sendBatchEmail } from "@traaaction/email";
+import VerifyEmailForAccountMerge from "@traaaction/email/templates/verify-email-for-account-merge";
+import { prisma } from "@traaaction/prisma";
+import { APP_DOMAIN_WITH_NGROK } from "@traaaction/utils";
 import { z } from "zod";
 import { authPartnerActionClient } from "../safe-action";
 

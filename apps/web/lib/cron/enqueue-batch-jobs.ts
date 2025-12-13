@@ -1,4 +1,4 @@
-import { log } from "@dub/utils";
+import { log } from "@traaaction/utils";
 import { qstash } from ".";
 
 interface BatchJob<T> {

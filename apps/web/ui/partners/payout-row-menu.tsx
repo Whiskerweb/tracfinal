@@ -1,9 +1,9 @@
 import { retryFailedPaypalPayoutsAction } from "@/lib/actions/partners/retry-failed-paypal-payouts";
 import { PartnerPayoutResponse } from "@/lib/types";
 import { useConfirmModal } from "@/ui/modals/confirm-modal";
-import { Button, Icon, Popover } from "@dub/ui";
-import { Dots, Refresh2 } from "@dub/ui/icons";
-import { cn } from "@dub/utils";
+import { Button, Icon, Popover } from "@traaaction/ui";
+import { Dots, Refresh2 } from "@traaaction/ui/icons";
+import { cn } from "@traaaction/utils";
 import { Row } from "@tanstack/react-table";
 import { Command } from "cmdk";
 import { useAction } from "next-safe-action/hooks";

@@ -1,4 +1,4 @@
-import { extractUtmParams } from "@/lib/api/utm/extract-utm-params";
+﻿import { extractUtmParams } from "@/lib/api/utm/extract-utm-params";
 import useGroup from "@/lib/swr/use-group";
 import useProgram from "@/lib/swr/use-program";
 import useWorkspace from "@/lib/swr/use-workspace";
@@ -12,14 +12,14 @@ import {
   Modal,
   useCopyToClipboard,
   useMediaQuery,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import {
   cn,
   constructURLFromUTMParams,
   getPathnameFromUrl,
   linkConstructor,
   punycode,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { UtmTemplate } from "@prisma/client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -180,7 +180,7 @@ const AddPartnerLinkModal = ({
                     Short Link
                   </label>
 
-                  <InfoTooltip content="This is the short link that will redirect to your destination URL. [Learn more.](https://dub.co/help/article/how-to-create-link)" />
+                  <InfoTooltip content="This is the short link that will redirect to your destination URL. [Learn more.](https://traaaction.com/help/article/how-to-create-link)" />
                 </div>
               </div>
 
@@ -218,7 +218,7 @@ const AddPartnerLinkModal = ({
                     Destination URL
                   </label>
 
-                  <InfoTooltip content="The URL your users will get redirected to when they visit your short link. [Learn more.](https://dub.co/help/article/how-to-create-link)" />
+                  <InfoTooltip content="The URL your users will get redirected to when they visit your short link. [Learn more.](https://traaaction.com/help/article/how-to-create-link)" />
                 </div>
 
                 <div className="relative flex rounded-md shadow-sm">

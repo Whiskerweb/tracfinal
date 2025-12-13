@@ -1,7 +1,7 @@
 import useLinksCount from "@/lib/swr/use-links-count";
-import { Button, Tooltip } from "@dub/ui";
-import { BoxArchive } from "@dub/ui/icons";
-import { pluralize } from "@dub/utils";
+import { Button, Tooltip } from "@traaaction/ui";
+import { BoxArchive } from "@traaaction/ui/icons";
+import { pluralize } from "@traaaction/utils";
 import { useSearchParams } from "next/navigation";
 import { useContext } from "react";
 import { LinksDisplayContext } from "./links-display-provider";

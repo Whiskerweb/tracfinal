@@ -1,4 +1,4 @@
-import { CursorRays, InvoiceDollar, UserPlus } from "@dub/ui/icons";
+import { CursorRays, InvoiceDollar, UserPlus } from "@traaaction/ui/icons";
 
 export const REWARD_EVENTS = {
   click: {

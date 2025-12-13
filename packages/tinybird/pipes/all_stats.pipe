@@ -4,8 +4,8 @@ NODE endpoint
 SQL >
 
     SELECT 
-        (SELECT COUNT(timestamp) FROM dub_click_events_mv) AS clicks,
-        (SELECT COUNT(timestamp) + 42036155 FROM dub_links_metadata) AS links,
-        (SELECT SUM(amount) FROM dub_sale_events_mv) AS sales
+        (SELECT COUNT(timestamp) FROM traaaction_click_events_mv) AS clicks,
+        (SELECT COUNT(timestamp) + 42036155 FROM traaaction_links_metadata) AS links,
+        (SELECT SUM(amount) FROM traaaction_sale_events_mv) AS sales
 
 

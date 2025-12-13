@@ -1,4 +1,4 @@
-export const E2E_USER_ID = "clxz1q7c7000hbqx5ckv4r82h";
+﻿export const E2E_USER_ID = "clxz1q7c7000hbqx5ckv4r82h";
 export const E2E_USER_ID_MEMBER = "user_1KAERYAJ10MDM56EB9XPX4ZZ8"; // for member user tests
 export const E2E_WORKSPACE_ID = "ws_clrei1gld0002vs9mzn93p8ik";
 
@@ -9,7 +9,7 @@ export const E2E_LINK = {
 };
 
 export const E2E_TRACK_CLICK_HEADERS = {
-  referer: "https://dub.co",
+  referer: "https://traaaction.com",
   "User-Agent":
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
 };
@@ -166,7 +166,7 @@ export const E2E_PROGRAM = {
 
 export const E2E_PARTNER = {
   id: "pn_H4TB2V5hDIjpqB7PwrxESoY3",
-  email: "steven@dub.co",
+  email: "steven@traaaction.com",
   tenantId: "4149092f-7265-4002-98d9-da9f8e67e1fb",
 };
 
@@ -209,7 +209,7 @@ export const E2E_CUSTOMERS = [
 
 export const E2E_FRAUD_PARTNER = {
   id: "pn_1K8ND11BZ4XPEX39QX3YMBGY0",
-  email: "kiran+e2e+1@dub.co",
+  email: "kiran+e2e+1@traaaction.com",
   links: {
     customerEmailMatch: {
       domain: "getacme.link",

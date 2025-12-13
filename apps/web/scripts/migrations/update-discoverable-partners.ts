@@ -1,6 +1,6 @@
 import { LARGE_PROGRAM_IDS } from "@/lib/constants/program";
-import { prisma } from "@dub/prisma";
-import { ACME_PROGRAM_ID } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { ACME_PROGRAM_ID } from "@traaaction/utils";
 import "dotenv-flow/config";
 
 async function main() {

@@ -1,9 +1,9 @@
-import { handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { qstash } from "@/lib/cron";
-import { sendBatchEmail } from "@dub/email";
-import DubWrapped from "@dub/email/templates/dub-wrapped";
-import { prisma } from "@dub/prisma";
-import { APP_DOMAIN_WITH_NGROK } from "@dub/utils";
+import { sendBatchEmail } from "@traaaction/email";
+import TraaactionWrapped from "@traaaction/email/templates/dub-wrapped";
+import { prisma } from "@traaaction/prisma";
+import { APP_DOMAIN_WITH_NGROK } from "@traaaction/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -64,12 +64,12 @@ export async function POST() {
             return {
               workspaceId: workspace.id,
               email: {
-                from: "Steven from Dub <steven@ship.dub.co>",
+                from: "Steven from Traaaction <steven@ship.traaaction.com>",
                 to: user.email,
-                reply_to: "steven.tey@dub.co",
-                subject: "Dub Year in Review 🎊",
-                text: "Thank you for your support and here's to another year of your activity on Dub! Here's a look back at your activity in 2024.",
-                react: DubWrapped({
+                reply_to: "steven.tey@traaaction.com",
+                subject: "Traaaction Year in Review 🎊",
+                text: "Thank you for your support and here's to another year of your activity on Traaaction! Here's a look back at your activity in 2024.",
+                react: TraaactionWrapped({
                   email: user.email,
                   workspace: {
                     logo: workspace.logo,

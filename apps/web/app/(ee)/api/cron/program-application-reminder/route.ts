@@ -1,10 +1,10 @@
 import { handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { qstash } from "@/lib/cron";
 import { verifyQstashSignature } from "@/lib/cron/verify-qstash";
-import { sendEmail } from "@dub/email";
-import ProgramApplicationReminder from "@dub/email/templates/program-application-reminder";
-import { prisma } from "@dub/prisma";
-import { APP_DOMAIN_WITH_NGROK } from "@dub/utils/src/constants";
+import { sendEmail } from "@traaaction/email";
+import ProgramApplicationReminder from "@traaaction/email/templates/program-application-reminder";
+import { prisma } from "@traaaction/prisma";
+import { APP_DOMAIN_WITH_NGROK } from "@traaaction/utils/src/constants";
 
 // POST - /api/cron/program-application-reminder
 // Sends an email if a program application hasn't received an associated partner

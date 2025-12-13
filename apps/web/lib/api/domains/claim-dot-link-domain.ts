@@ -1,11 +1,11 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { createLink } from "@/lib/api/links";
 import { registerDomain } from "@/lib/dynadot/register-domain";
 import { WorkspaceWithUsers } from "@/lib/types";
-import { sendBatchEmail } from "@dub/email";
-import DomainClaimed from "@dub/email/templates/domain-claimed";
-import { prisma } from "@dub/prisma";
-import { DEFAULT_LINK_PROPS } from "@dub/utils";
+import { sendBatchEmail } from "@traaaction/email";
+import DomainClaimed from "@traaaction/email/templates/domain-claimed";
+import { prisma } from "@traaaction/prisma";
+import { DEFAULT_LINK_PROPS } from "@traaaction/utils";
 import { get } from "@vercel/edge-config";
 import { waitUntil } from "@vercel/functions";
 import { addDomainToVercel } from "./add-domain-vercel";
@@ -25,20 +25,20 @@ export async function claimDotLinkDomain({
 }) {
   if (!skipWorkspaceChecks) {
     if (workspace.plan === "free")
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
         message: "Free workspaces cannot register .link domains.",
       });
 
     if (!workspace.stripeId) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
         message: "You cannot register a .link domain on a free trial.",
       });
     }
 
     if (workspace.dotLinkClaimed) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
         message: "You are limited to one free .link domain per workspace.",
       });
@@ -55,7 +55,7 @@ export async function claimDotLinkDomain({
     );
 
     if (customDomainTermsRegex.test(domain)) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
         message: "Domain is not allowed.",
       });

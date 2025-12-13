@@ -1,8 +1,8 @@
-"use client";
+﻿"use client";
 
 import { sendInviteReferralEmail } from "@/lib/actions/send-invite-referral-email";
 import useWorkspace from "@/lib/swr/use-workspace";
-import { Button, Logo, Modal, useMediaQuery } from "@dub/ui";
+import { Button, Logo, Modal, useMediaQuery } from "@traaaction/ui";
 import { useAction } from "next-safe-action/hooks";
 import {
   Dispatch,
@@ -43,7 +43,7 @@ function InviteReferralModal({
         <Logo />
         <h3 className="text-lg font-medium">Invite via Email</h3>
         <p className="text-center text-sm text-neutral-500">
-          Invite a friend or colleague to use Dub with your referral link.
+          Invite a friend or colleague to use Traaaction with your referral link.
         </p>
       </div>
       <form

@@ -22,7 +22,7 @@ import {
   rewardConditionsSchema,
 } from "@/lib/zod/schemas/rewards";
 import { X } from "@/ui/shared/icons";
-import { EventType, RewardStructure } from "@dub/prisma/client";
+import { EventType, RewardStructure } from "@traaaction/prisma/client";
 import {
   Button,
   Gift,
@@ -32,8 +32,8 @@ import {
   Tooltip,
   TooltipContent,
   useRouterStuff,
-} from "@dub/ui";
-import { capitalize, cn, pluralize } from "@dub/utils";
+} from "@traaaction/ui";
+import { capitalize, cn, pluralize } from "@traaaction/utils";
 import { motion } from "motion/react";
 import { useAction } from "next-safe-action/hooks";
 import {

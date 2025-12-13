@@ -1,14 +1,14 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { extractUtmParams } from "@/lib/api/utm/extract-utm-params";
 import { withWorkspace } from "@/lib/auth";
 import { qstash } from "@/lib/cron";
 import { updateUTMTemplateBodySchema } from "@/lib/zod/schemas/utm";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import {
   APP_DOMAIN_WITH_NGROK,
   constructURLFromUTMParams,
   deepEqual,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
@@ -34,7 +34,7 @@ export const PATCH = withWorkspace(
     });
 
     if (!template) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: "Template not found.",
       });
@@ -112,7 +112,7 @@ export const PATCH = withWorkspace(
       return NextResponse.json(updatedTemplate);
     } catch (error) {
       if (error.code === "P2002") {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "conflict",
           message: "A template with that name already exists.",
         });
@@ -142,14 +142,14 @@ export const DELETE = withWorkspace(
     });
 
     if (!template) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: "UTM template not found.",
       });
     }
 
     if (template.partnerGroup) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "conflict",
         message: `This template is linked to the partner group "${template.partnerGroup.name}" and cannot be deleted.`,
       });

@@ -1,5 +1,5 @@
 import { includeProgramEnrollment } from "@/lib/api/links/include-program-enrollment";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import "dotenv-flow/config";
 import { includeTags } from "../../lib/api/links/include-tags";
 import { backfillLinkCommissions } from "../../lib/api/partners/backfill-link-commissions";

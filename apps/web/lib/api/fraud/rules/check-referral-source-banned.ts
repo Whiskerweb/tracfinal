@@ -1,5 +1,5 @@
 import { FraudEventContext } from "@/lib/types";
-import { getDomainWithoutWWW } from "@dub/utils";
+import { getDomainWithoutWWW } from "@traaaction/utils";
 import { minimatch } from "minimatch";
 import { z } from "zod";
 import { defineFraudRule } from "../define-fraud-rule";

@@ -1060,7 +1060,7 @@ Monitoring:
 **OUI** - Le système est complet et fonctionnel !
 
 Il suffit de :
-1. Fixer l'erreur `@dub/utils` (build workspace)
+1. Fixer l'erreur `@traaaction/utils` (build workspace)
 2. Tester le parcours end-to-end
 3. Configurer les variables d'environnement
 4. Déployer

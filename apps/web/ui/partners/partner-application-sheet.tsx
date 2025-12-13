@@ -15,7 +15,7 @@ import {
   Sheet,
   useKeyboardShortcut,
   useRouterStuff,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import { useAction } from "next-safe-action/hooks";
 import Link from "next/link";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";

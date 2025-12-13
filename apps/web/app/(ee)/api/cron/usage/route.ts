@@ -1,7 +1,7 @@
 import { handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { verifyQstashSignature } from "@/lib/cron/verify-qstash";
 import { verifyVercelSignature } from "@/lib/cron/verify-vercel";
-import { log } from "@dub/utils";
+import { log } from "@traaaction/utils";
 import { NextResponse } from "next/server";
 import { updateUsage } from "./utils";
 

@@ -1,4 +1,4 @@
-import { DubApiError, ErrorCodes } from "@/lib/api/errors";
+﻿import { TraaactionApiError, ErrorCodes } from "@/lib/api/errors";
 import { createLink, getLinksForWorkspace, processLink } from "@/lib/api/links";
 import { throwIfLinksUsageExceeded } from "@/lib/api/links/usage-checks";
 import { validateLinksQueryFilters } from "@/lib/api/links/validate-links-query-filters";
@@ -12,7 +12,7 @@ import {
   getLinksQuerySchemaExtended,
   linkEventSchema,
 } from "@/lib/zod/schemas/links";
-import { LOCALHOST_IP } from "@dub/utils";
+import { LOCALHOST_IP } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
@@ -60,7 +60,7 @@ export const POST = withWorkspace(
       const { success } = await ratelimit(10, "1 d").limit(ip);
 
       if (!success) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "rate_limit_exceeded",
           message:
             "Rate limited – you can only create up to 10 links per day without an account.",
@@ -75,7 +75,7 @@ export const POST = withWorkspace(
     });
 
     if (error != null) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: code as ErrorCodes,
         message: error,
       });
@@ -98,7 +98,7 @@ export const POST = withWorkspace(
         headers,
       });
     } catch (error) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "unprocessable_entity",
         message: error.message,
       });

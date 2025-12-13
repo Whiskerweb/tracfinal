@@ -1,11 +1,11 @@
-import { BubbleIcon } from "@/ui/placeholders/bubble-icon";
+﻿import { BubbleIcon } from "@/ui/placeholders/bubble-icon";
 import { ButtonLink } from "@/ui/placeholders/button-link";
 import { CTA } from "@/ui/placeholders/cta";
 import { FeaturesSection } from "@/ui/placeholders/features-section";
 import { Hero } from "@/ui/placeholders/hero";
-import { prisma } from "@dub/prisma";
-import { CircleHalfDottedClock, Footer, Nav, NavMobile } from "@dub/ui";
-import { cn, constructMetadata, createHref } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { CircleHalfDottedClock, Footer, Nav, NavMobile } from "@traaaction/ui";
+import { cn, constructMetadata, createHref } from "@traaaction/utils";
 import { redirect } from "next/navigation";
 
 export const revalidate = false; // cache indefinitely
@@ -71,8 +71,8 @@ export default async function ExpiredLinkPage(props: {
               "animate-slide-up-fade motion-reduce:animate-fade-in [--offset:5px] [animation-delay:300ms] [animation-duration:1s] [animation-fill-mode:both]",
             )}
           >
-            <ButtonLink variant="primary" href="https://app.dub.co/register">
-              Try Dub today
+            <ButtonLink variant="primary" href="https://app.traaaction.com/register">
+              Try Traaaction today
             </ButtonLink>
             <ButtonLink
               variant="secondary"

@@ -1,7 +1,7 @@
-import { sendEmail } from "@dub/email";
-import PartnerPayoutWithdrawalCompleted from "@dub/email/templates/partner-payout-withdrawal-completed";
-import { prisma } from "@dub/prisma";
-import { currencyFormatter } from "@dub/utils";
+﻿import { sendEmail } from "@traaaction/email";
+import PartnerPayoutWithdrawalCompleted from "@traaaction/email/templates/partner-payout-withdrawal-completed";
+import { prisma } from "@traaaction/prisma";
+import { currencyFormatter } from "@traaaction/utils";
 import Stripe from "stripe";
 
 export async function payoutPaid(event: Stripe.Event) {
@@ -39,7 +39,7 @@ export async function payoutPaid(event: Stripe.Event) {
   if (partner.email) {
     const sentEmail = await sendEmail({
       variant: "notifications",
-      subject: `Your ${currencyFormatter(stripePayout.amount, { currency: stripePayout.currency })} auto-withdrawal from Dub has been transferred to your bank`,
+      subject: `Your ${currencyFormatter(stripePayout.amount, { currency: stripePayout.currency })} auto-withdrawal from Traaaction has been transferred to your bank`,
       to: partner.email,
       react: PartnerPayoutWithdrawalCompleted({
         email: partner.email,

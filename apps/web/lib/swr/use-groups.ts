@@ -1,4 +1,4 @@
-import { fetcher } from "@dub/utils";
+import { fetcher } from "@traaaction/utils";
 import useSWR from "swr";
 import { z } from "zod";
 import { GroupProps } from "../types";

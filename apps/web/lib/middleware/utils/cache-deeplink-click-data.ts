@@ -1,5 +1,5 @@
 import { redis } from "@/lib/upstash";
-import { LOCALHOST_IP } from "@dub/utils";
+import { LOCALHOST_IP } from "@traaaction/utils";
 import { ipAddress } from "@vercel/functions";
 
 export type DeepLinkClickData = {

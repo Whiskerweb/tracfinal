@@ -1,5 +1,5 @@
-import { Button, Popover } from "@dub/ui";
-import { FaceSmile } from "@dub/ui/icons";
+import { Button, Popover } from "@traaaction/ui";
+import { FaceSmile } from "@traaaction/ui/icons";
 import { EmojiPicker as EmojiPickerBase } from "frimousse";
 import { PropsWithChildren, useState } from "react";
 

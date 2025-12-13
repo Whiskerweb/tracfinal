@@ -1,4 +1,4 @@
-import { currencyFormatter } from "@dub/utils";
+import { currencyFormatter } from "@traaaction/utils";
 import { BountyProps } from "../types";
 
 export function getBountyRewardDescription(

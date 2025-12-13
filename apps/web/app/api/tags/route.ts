@@ -1,5 +1,5 @@
-import { createId } from "@/lib/api/create-id";
-import { DubApiError } from "@/lib/api/errors";
+﻿import { createId } from "@/lib/api/create-id";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { withWorkspace } from "@/lib/auth";
 import { exceededLimitError } from "@/lib/exceeded-limit-error";
 import {
@@ -8,7 +8,7 @@ import {
   getTagsQuerySchemaExtended,
 } from "@/lib/zod/schemas/tags";
 import { randomBadgeColor } from "@/ui/links/tag-badge";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { NextResponse } from "next/server";
 
 // GET /api/tags - get all tags for a workspace
@@ -74,7 +74,7 @@ export const POST = withWorkspace(
     });
 
     if (tagsCount >= workspace.tagsLimit) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "exceeded_limit",
         message: exceededLimitError({
           plan: workspace.plan,
@@ -94,7 +94,7 @@ export const POST = withWorkspace(
     });
 
     if (existingTag) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "conflict",
         message: "A tag with that name already exists.",
       });

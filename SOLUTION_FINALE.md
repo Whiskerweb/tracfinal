@@ -11,8 +11,8 @@
 ### Ce qui fonctionne
 - ✅ Code source a bien `publishableKey` dans `tracker.ts`
 - ✅ Code source a bien `Authorization` header
-- ✅ `@dub/utils` rebuilt  
-- ✅ `@dub/ui` rebuilt
+- ✅ `@traaaction/utils` rebuilt  
+- ✅ `@traaaction/ui` rebuilt
 
 ### Ce qui ne fonctionne PAS
 - ❌ `script.js` ne contient pas "Authorization"
@@ -144,8 +144,8 @@ vercel
 
 ### Avant Vercel
 - [x] SDK rebuilt (@traaaction/analytics)
-- [x] @dub/utils rebuilt
-- [x] @dub/ui rebuilt  
+- [x] @traaaction/utils rebuilt
+- [x] @traaaction/ui rebuilt  
 - [x] analytics.js dans public/
 - [ ] Next.js démarre en local
 - [ ] Test trackLead() en local

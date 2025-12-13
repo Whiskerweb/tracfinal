@@ -1,5 +1,5 @@
 import { InstalledIntegrationProps } from "@/lib/types";
-import { fetcher } from "@dub/utils";
+import { fetcher } from "@traaaction/utils";
 import useSWR, { SWRConfiguration } from "swr";
 import useWorkspace from "./use-workspace";
 

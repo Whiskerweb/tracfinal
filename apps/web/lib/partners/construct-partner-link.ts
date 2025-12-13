@@ -1,4 +1,4 @@
-import { getUrlObjFromString } from "@dub/utils";
+import { getUrlObjFromString } from "@traaaction/utils";
 import { GroupProps, PartnerProfileLinkProps } from "../types";
 
 export function constructPartnerLink({

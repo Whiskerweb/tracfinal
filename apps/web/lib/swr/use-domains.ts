@@ -1,11 +1,11 @@
 import { DomainProps } from "@/lib/types";
-import { useRouterStuff } from "@dub/ui";
+import { useRouterStuff } from "@traaaction/ui";
 import {
   DUB_DOMAINS,
   DUB_WORKSPACE_ID,
   SHORT_DOMAIN,
   fetcher,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { useMemo } from "react";
 import useSWR from "swr";
 import { prefixWorkspaceId } from "../api/workspaces/workspace-id";

@@ -1,8 +1,8 @@
-import useWorkspace from "@/lib/swr/use-workspace";
+﻿import useWorkspace from "@/lib/swr/use-workspace";
 import { Invite } from "@/lib/zod/schemas/invites";
-import { Modal } from "@dub/ui";
-import { LoadingSpinner } from "@dub/ui/icons";
-import { fetcher } from "@dub/utils";
+import { Modal } from "@traaaction/ui";
+import { LoadingSpinner } from "@traaaction/ui/icons";
+import { fetcher } from "@traaaction/utils";
 import {
   Dispatch,
   SetStateAction,
@@ -46,7 +46,7 @@ function InviteWorkspaceUserModal({
         <p className="text-sm text-neutral-500">
           Invite teammates with{" "}
           <a
-            href="https://dub.co/help/article/workspace-roles"
+            href="https://traaaction.com/help/article/workspace-roles"
             target="_blank"
             className="underline hover:text-neutral-900"
           >

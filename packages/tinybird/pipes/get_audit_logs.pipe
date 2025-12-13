@@ -14,7 +14,7 @@ SQL >
                 ip_address,
                 user_agent,
                 metadata
-            FROM dub_audit_logs
+            FROM traaaction_audit_logs
             WHERE
                 true
                 {% if defined(start) and defined(end) %}

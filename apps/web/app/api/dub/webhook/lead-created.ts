@@ -1,6 +1,6 @@
-import { sendEmail } from "@dub/email";
-import NewReferralSignup from "@dub/email/templates/new-referral-signup";
-import { prisma } from "@dub/prisma";
+﻿import { sendEmail } from "@traaaction/email";
+import NewReferralSignup from "@traaaction/email/templates/new-referral-signup";
+import { prisma } from "@traaaction/prisma";
 import { LeadCreatedEvent } from "dub/models/components";
 
 const REFERRAL_SIGNUPS_MAX = 32;
@@ -56,7 +56,7 @@ export async function leadCreated(data: LeadCreatedEvent["data"]) {
         owner.email &&
         sendEmail({
           to: owner.email,
-          subject: "Someone signed up for Dub via your referral link!",
+          subject: "Someone signed up for Traaaction via your referral link!",
           react: NewReferralSignup({
             email: owner.email,
             workspace,

@@ -1,10 +1,10 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { withWorkspace } from "@/lib/auth";
 import { slackOAuthProvider } from "@/lib/integrations/slack/oauth";
 import { webhookCache } from "@/lib/webhook/cache";
 import { isLinkLevelWebhook } from "@/lib/webhook/utils";
-import { prisma } from "@dub/prisma";
-import { SLACK_INTEGRATION_ID } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { SLACK_INTEGRATION_ID } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
@@ -21,14 +21,14 @@ export const DELETE = withWorkspace(
     });
 
     if (!installation) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: "Integration not found",
       });
     }
 
     if (installation.userId !== session.user.id) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "unauthorized",
         message:
           "You are not authorized to uninstall this integration. Only the user who installed it can uninstall it.",

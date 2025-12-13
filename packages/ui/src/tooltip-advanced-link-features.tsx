@@ -1,30 +1,30 @@
-import { Earth, Incognito, InputPasswordPointer, Timer2, Views } from "./icons";
+﻿import { Earth, Incognito, InputPasswordPointer, Timer2, Views } from "./icons";
 
 const advancedLinkFeatures = [
   {
     icon: Views,
     text: "Custom link previews",
-    href: "https://dub.co/help/article/custom-link-previews",
+    href: "https://traaaction.com/help/article/custom-link-previews",
   },
   {
     icon: Earth,
     text: "Geo/device targeting",
-    href: "https://dub.co/help/article/geo-targeting",
+    href: "https://traaaction.com/help/article/geo-targeting",
   },
   {
     icon: InputPasswordPointer,
     text: "Password protection",
-    href: "https://dub.co/help/article/password-protected-links",
+    href: "https://traaaction.com/help/article/password-protected-links",
   },
   {
     icon: Timer2,
     text: "Link expiration",
-    href: "https://dub.co/help/article/link-expiration",
+    href: "https://traaaction.com/help/article/link-expiration",
   },
   {
     icon: Incognito,
     text: "Link cloaking",
-    href: "https://dub.co/help/article/link-cloaking",
+    href: "https://traaaction.com/help/article/link-cloaking",
   },
 ];
 

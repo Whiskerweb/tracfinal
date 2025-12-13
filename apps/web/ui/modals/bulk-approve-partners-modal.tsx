@@ -4,8 +4,8 @@ import useProgram from "@/lib/swr/use-program";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { EnrolledPartnerProps } from "@/lib/types";
 import { GroupSelector } from "@/ui/partners/groups/group-selector";
-import { Button, Modal } from "@dub/ui";
-import { cn, OG_AVATAR_URL, pluralize } from "@dub/utils";
+import { Button, Modal } from "@traaaction/ui";
+import { cn, OG_AVATAR_URL, pluralize } from "@traaaction/utils";
 import { useAction } from "next-safe-action/hooks";
 import {
   Dispatch,

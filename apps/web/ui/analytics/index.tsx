@@ -1,9 +1,9 @@
-"use client";
-import { cn } from "@dub/utils";
+﻿"use client";
+import { cn } from "@traaaction/utils";
 /* 
   This Analytics component lives in several different places:
-  1. Workspace analytics page, e.g. app.dub.co/dub/analytics
-  2. Public stats page, e.g. app.dub.co/share/dash_6NSA6vNm017MZwfzt8SubNSZ
+  1. Workspace analytics page, e.g. app.traaaction.com/dub/analytics
+  2. Public stats page, e.g. app.traaaction.com/share/dash_6NSA6vNm017MZwfzt8SubNSZ
   3. Student program links page, e.g. partners.traaaction.com/programs/dub/analytics
 */
 

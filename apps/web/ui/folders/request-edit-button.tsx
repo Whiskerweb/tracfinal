@@ -4,8 +4,8 @@ import { requestFolderEditAccessAction } from "@/lib/actions/folders/request-fol
 import { getPlanCapabilities } from "@/lib/plan-capabilities";
 import { useFolderAccessRequests } from "@/lib/swr/use-folder-access-requests";
 import useWorkspace from "@/lib/swr/use-workspace";
-import { Button } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Button } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
 import { toast } from "sonner";

@@ -1,4 +1,4 @@
-import { Customer, fraudEventGroupProps, TrackLeadResponse } from "@/lib/types";
+﻿import { Customer, fraudEventGroupProps, TrackLeadResponse } from "@/lib/types";
 import { FraudRuleType } from "@prisma/client";
 import { randomCustomer, retry } from "tests/utils/helpers";
 import { HttpClient } from "tests/utils/http";
@@ -147,7 +147,7 @@ describe.concurrent("/fraud/**", async () => {
       body: {
         domain: clickLink.domain,
         key: clickLink.key,
-        url: "https://dub.co/paid-traffic?gclid=1234567890&gad_source=1",
+        url: "https://traaaction.com/paid-traffic?gclid=1234567890&gad_source=1",
       },
     });
 

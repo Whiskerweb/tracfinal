@@ -1,4 +1,4 @@
-import { mutatePrefix } from "@/lib/swr/mutate";
+﻿import { mutatePrefix } from "@/lib/swr/mutate";
 import useWorkspace from "@/lib/swr/use-workspace";
 import {
   AnimatedSizeContainer,
@@ -6,9 +6,9 @@ import {
   buttonVariants,
   TooltipContent,
   useMediaQuery,
-} from "@dub/ui";
-import { LoadingSpinner } from "@dub/ui/icons";
-import { cn, truncate } from "@dub/utils";
+} from "@traaaction/ui";
+import { LoadingSpinner } from "@traaaction/ui/icons";
+import { cn, truncate } from "@traaaction/utils";
 import { CircleCheck, Star } from "lucide-react";
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
@@ -152,7 +152,7 @@ export function RegisterDomainForm({
             </p>
 
             {workspace.plan === "free" && variant === "modal" && (
-              <ProBadgeTooltip content="Search for a free .link domain to use for your short links. [Learn more.](https://dub.co/help/article/free-dot-link-domain)" />
+              <ProBadgeTooltip content="Search for a free .link domain to use for your short links. [Learn more.](https://traaaction.com/help/article/free-dot-link-domain)" />
             )}
           </div>
 
@@ -294,7 +294,7 @@ export function RegisterDomainForm({
           <p className="-my-2 text-pretty text-center text-xs text-neutral-500">
             By claiming your .link domain, you agree to our{" "}
             <a
-              href="https://dub.co/help/article/free-dot-link-domain#terms-and-conditions"
+              href="https://traaaction.com/help/article/free-dot-link-domain#terms-and-conditions"
               target="_blank"
               className="underline transition-colors hover:text-neutral-700"
             >
@@ -369,7 +369,7 @@ function DomainSavedToast() {
       <p className="text-[13px] font-medium text-neutral-900">
         Domain saved. You'll need a pro plan to complete the registration.{" "}
         <a
-          href="https://dub.co/help/article/free-dot-link-domain"
+          href="https://traaaction.com/help/article/free-dot-link-domain"
           target="_blank"
           className="text-neutral-500 underline transition-colors hover:text-neutral-800"
         >

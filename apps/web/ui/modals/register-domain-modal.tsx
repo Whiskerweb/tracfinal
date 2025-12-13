@@ -1,4 +1,4 @@
-import { Modal, useRouterStuff } from "@dub/ui";
+import { Modal, useRouterStuff } from "@traaaction/ui";
 import { useCallback, useMemo, useState } from "react";
 import { RegisterDomainForm } from "../domains/register-domain-form";
 

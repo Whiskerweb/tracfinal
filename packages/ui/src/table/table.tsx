@@ -1,4 +1,4 @@
-import { cn, deepEqual, isClickOnInteractiveChild } from "@dub/utils";
+import { cn, deepEqual, isClickOnInteractiveChild } from "@traaaction/utils";
 import {
   Column,
   flexRender,

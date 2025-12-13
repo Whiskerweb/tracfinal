@@ -1,5 +1,5 @@
 import { qstash } from "@/lib/cron";
-import { APP_DOMAIN_WITH_NGROK } from "@dub/utils";
+import { APP_DOMAIN_WITH_NGROK } from "@traaaction/utils";
 import { z } from "zod";
 
 export const linkDomainUpdateSchema = z.object({

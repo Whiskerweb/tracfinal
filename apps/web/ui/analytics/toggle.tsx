@@ -1,5 +1,5 @@
-import {
-  DUB_LINKS_ANALYTICS_INTERVAL,
+﻿import {
+  Traaaction_LINKS_ANALYTICS_INTERVAL,
   INTERVAL_DISPLAYS,
 } from "@/lib/analytics/constants";
 import { validDateRangeForPlan } from "@/lib/analytics/utils";
@@ -17,17 +17,17 @@ import {
   useMediaQuery,
   useRouterStuff,
   useScroll,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import {
   APP_DOMAIN,
   cn,
-  DUB_DEMO_LINKS,
-  DUB_LOGO,
+  Traaaction_DEMO_LINKS,
+  Traaaction_LOGO,
   getApexDomain,
   getNextPlan,
   GOOGLE_FAVICON_URL,
   linkConstructor,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useContext } from "react";
@@ -98,7 +98,7 @@ export function AnalyticsToggle({
           : undefined
       }
       presetId={
-        start && end ? undefined : interval ?? DUB_LINKS_ANALYTICS_INTERVAL
+        start && end ? undefined : interval ?? Traaaction_LINKS_ANALYTICS_INTERVAL
       }
       onChange={(range, preset) => {
         if (preset) {
@@ -128,7 +128,7 @@ export function AnalyticsToggle({
       presets={INTERVAL_DISPLAYS.map(({ display, value, shortcut }) => {
         const requiresUpgrade =
           partnerPage ||
-          DUB_DEMO_LINKS.find((l) => l.domain === domain && l.key === key)
+          Traaaction_DEMO_LINKS.find((l) => l.domain === domain && l.key === key)
             ? false
             : !validDateRangeForPlan({
                 plan: plan || dashboardProps?.workspacePlan,
@@ -198,11 +198,11 @@ export function AnalyticsToggle({
                 rel="noreferrer"
               >
                 <BlurImage
-                  alt={url || "Dub"}
+                  alt={url || "Traaaction"}
                   src={
                     url
                       ? `${GOOGLE_FAVICON_URL}${getApexDomain(url)}`
-                      : DUB_LOGO
+                      : Traaaction_LOGO
                   }
                   className="mr-2 h-6 w-6 flex-shrink-0 overflow-hidden rounded-full"
                   width={48}

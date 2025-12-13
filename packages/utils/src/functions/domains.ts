@@ -1,4 +1,4 @@
-import slugify from "@sindresorhus/slugify";
+﻿import slugify from "@sindresorhus/slugify";
 import {
   DUB_DOMAINS,
   SECOND_LEVEL_DOMAINS,
@@ -65,7 +65,7 @@ export const getApexDomain = (url: string) => {
     // otherwise, it's a subdomain (e.g. dub.vercel.app), so we return the last 2 parts
     return parts.slice(-2).join(".");
   }
-  // if it's a normal domain (e.g. dub.co), we return the domain
+  // if it's a normal domain (e.g. traaaction.com), we return the domain
   return domain;
 };
 

@@ -1,4 +1,4 @@
-import { Prisma } from "@dub/prisma/client";
+import { Prisma } from "@traaaction/prisma/client";
 
 const DEFAULT_CONFIG = {
   maxRetries: 3,

@@ -5,8 +5,8 @@ import {
   Icon,
   Tooltip,
   Trash,
-} from "@dub/ui";
-import { cn } from "@dub/utils";
+} from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { PropsWithChildren } from "react";
 
 export function OnlinePresenceCard({

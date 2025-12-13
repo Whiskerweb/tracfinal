@@ -1,10 +1,10 @@
-import { getConfigResponse } from "@/lib/api/domains/get-config-response";
+﻿import { getConfigResponse } from "@/lib/api/domains/get-config-response";
 import { getDomainOrThrow } from "@/lib/api/domains/get-domain-or-throw";
 import { getDomainResponse } from "@/lib/api/domains/get-domain-response";
 import { verifyDomain } from "@/lib/api/domains/verify-domain";
 import { withWorkspace } from "@/lib/auth";
 import { DomainVerificationStatusProps } from "@/lib/types";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { NextResponse } from "next/server";
 
 export const maxDuration = 30;
@@ -15,7 +15,7 @@ export const GET = withWorkspace(
     const { slug: domain } = await getDomainOrThrow({
       workspace,
       domain: params.domain,
-      dubDomainChecks: true,
+      TraaactionDomainChecks: true,
     });
 
     let status: DomainVerificationStatusProps = "Valid Configuration";

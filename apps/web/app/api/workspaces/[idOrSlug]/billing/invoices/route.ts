@@ -1,8 +1,8 @@
-import { withWorkspace } from "@/lib/auth";
+﻿import { withWorkspace } from "@/lib/auth";
 import { stripe } from "@/lib/stripe";
 import { InvoiceSchema } from "@/lib/zod/schemas/invoices";
-import { prisma } from "@dub/prisma";
-import { APP_DOMAIN } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { APP_DOMAIN } from "@traaaction/utils";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -44,7 +44,7 @@ const subscriptionInvoices = async (stripeId: string) => {
         id: invoice.id,
         total: invoice.amount_paid,
         createdAt: new Date(invoice.created * 1000),
-        description: "Dub subscription",
+        description: "Traaaction subscription",
         pdfUrl: invoice.invoice_pdf,
       };
     });
@@ -83,7 +83,7 @@ const otherInvoices = async ({
     return {
       ...invoice,
       description:
-        type === "partnerPayout" ? "Dub Partner payout" : "Dub Domain renewal",
+        type === "partnerPayout" ? "Traaaction Partner payout" : "Traaaction Domain renewal",
       pdfUrl: `${APP_DOMAIN}/invoices/${invoice.id}`,
     };
   });

@@ -1,13 +1,13 @@
-import { getCommissions } from "@/lib/api/commissions/get-commissions";
+﻿import { getCommissions } from "@/lib/api/commissions/get-commissions";
 import { transformCustomerForCommission } from "@/lib/api/customers/transform-customer";
-import { DubApiError } from "@/lib/api/errors";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { withWorkspace } from "@/lib/auth";
 import {
   CommissionEnrichedSchema,
   getCommissionsQuerySchema,
 } from "@/lib/zod/schemas/commissions";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -32,7 +32,7 @@ export const GET = withWorkspace(async ({ workspace, searchParams }) => {
     });
 
     if (!partner) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: `Partner with specified tenantId ${tenantId} not found.`,
       });

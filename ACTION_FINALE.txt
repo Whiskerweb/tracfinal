@@ -191,7 +191,7 @@ PUIS:
 → Ouvrir GUIDE_SETUP_COMPLET.md (guide pratique)
 
 ENSUITE (quand prêt):
-→ Fixer @dub/utils pour lancer Next.js
+→ Fixer @traaaction/utils pour lancer Next.js
 → Tester le parcours end-to-end
 → Déployer en production
 

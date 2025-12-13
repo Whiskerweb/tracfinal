@@ -1,7 +1,7 @@
 import { withWorkspace } from "@/lib/auth";
 import { getCustomersCountQuerySchema } from "@/lib/zod/schemas/customers";
-import { prisma, sanitizeFullTextSearch } from "@dub/prisma";
-import { Prisma } from "@dub/prisma/client";
+import { prisma, sanitizeFullTextSearch } from "@traaaction/prisma";
+import { Prisma } from "@traaaction/prisma/client";
 import { NextResponse } from "next/server";
 
 // GET /api/customers/count

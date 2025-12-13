@@ -1,4 +1,4 @@
-import { currencyFormatter, DUB_WORDMARK, OG_AVATAR_URL } from "@dub/utils";
+import { currencyFormatter, DUB_WORDMARK, OG_AVATAR_URL } from "@traaaction/utils";
 import {
   Body,
   Column,

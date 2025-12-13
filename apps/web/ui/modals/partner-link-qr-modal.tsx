@@ -1,4 +1,4 @@
-import { getQRAsCanvas, getQRAsSVGDataUri, getQRData } from "@/lib/qr";
+﻿import { getQRAsCanvas, getQRAsSVGDataUri, getQRData } from "@/lib/qr";
 import useProgramEnrollment from "@/lib/swr/use-program-enrollment";
 import { QRLinkProps } from "@/lib/types";
 import { QRCode } from "@/ui/shared/qr-code";
@@ -14,9 +14,9 @@ import {
   useCopyToClipboard,
   useLocalStorage,
   useMediaQuery,
-} from "@dub/ui";
-import { Check, Copy, Download, Hyperlink, Photo } from "@dub/ui/icons";
-import { API_DOMAIN, linkConstructor } from "@dub/utils";
+} from "@traaaction/ui";
+import { Check, Copy, Download, Hyperlink, Photo } from "@traaaction/ui/icons";
+import { API_DOMAIN, linkConstructor } from "@traaaction/utils";
 import { AnimatePresence, motion } from "motion/react";
 import {
   Dispatch,
@@ -127,7 +127,7 @@ function PartnerLinkQRModalInner({
     >
       <div className="flex items-center gap-2">
         <h3 className="text-lg font-medium">QR Code</h3>
-        <InfoTooltip content="Set a custom QR code design to improve click-through rates. [Learn more.](https://dub.co/help/article/custom-qr-codes)" />
+        <InfoTooltip content="Set a custom QR code design to improve click-through rates. [Learn more.](https://traaaction.com/help/article/custom-qr-codes)" />
       </div>
 
       <div>
@@ -136,7 +136,7 @@ function PartnerLinkQRModalInner({
             <span className="text-sm font-medium text-neutral-700">
               QR Code Preview
             </span>
-            <InfoTooltip content="Customize your QR code to fit your brand. [Learn more.](https://dub.co/help/article/custom-qr-codes)" />
+            <InfoTooltip content="Customize your QR code to fit your brand. [Learn more.](https://traaaction.com/help/article/custom-qr-codes)" />
           </div>
           {url && qrData && (
             <div className="flex items-center gap-2">

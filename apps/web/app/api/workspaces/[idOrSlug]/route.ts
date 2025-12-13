@@ -1,5 +1,5 @@
-import { allowedHostnamesCache } from "@/lib/analytics/allowed-hostnames-cache";
-import { DubApiError } from "@/lib/api/errors";
+﻿import { allowedHostnamesCache } from "@/lib/analytics/allowed-hostnames-cache";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { parseRequestBody } from "@/lib/api/utils";
 import { validateAllowedHostnames } from "@/lib/api/validate-allowed-hostnames";
 import { deleteWorkspace } from "@/lib/api/workspaces/delete-workspace";
@@ -13,8 +13,8 @@ import {
   WorkspaceSchema,
   WorkspaceSchemaExtended,
 } from "@/lib/zod/schemas/workspaces";
-import { prisma } from "@dub/prisma";
-import { nanoid, R2_URL } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { nanoid, R2_URL } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 import { z } from "zod";
@@ -27,7 +27,7 @@ const updateWorkspaceSchema = createWorkspaceSchema
         z
           .string()
           .regex(
-            /^dub_pk_[A-Za-z0-9_-]{16,64}$/,
+            /^traaaction_pk_[A-Za-z0-9_-]{16,64}$/,
             "Invalid publishable key format",
           ),
         z.null(),
@@ -89,7 +89,7 @@ export const PATCH = withWorkspace(
     } = await updateWorkspaceSchema.parseAsync(await parseRequestBody(req));
 
     if (["free", "pro"].includes(workspace.plan) && conversionEnabled) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
         message: "Conversion tracking is not available on free or pro plans.",
       });
@@ -108,7 +108,7 @@ export const PATCH = withWorkspace(
 
     if (enforceSAML) {
       if (workspace.plan !== "enterprise") {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "forbidden",
           message: "SAML SSO is only available on enterprise plans.",
         });
@@ -118,11 +118,11 @@ export const PATCH = withWorkspace(
 
       const connections = await apiController.getConnections({
         tenant: workspace.id,
-        product: "Dub",
+        product: "Traaaction",
       });
 
       if (connections.length === 0) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "forbidden",
           message: "SAML SSO is not configured for this workspace.",
         });
@@ -213,12 +213,12 @@ export const PATCH = withWorkspace(
       );
     } catch (error) {
       if (error.code === "P2002") {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "conflict",
           message: `The slug "${slug}" is already in use.`,
         });
       } else {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "internal_server_error",
           message: error.message,
         });
@@ -236,7 +236,7 @@ export const PUT = PATCH;
 export const DELETE = withWorkspace(
   async ({ workspace }) => {
     if (workspace.defaultProgramId) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message:
           "You cannot delete a workspace with an active partner program.",

@@ -1,10 +1,10 @@
 import { queueBatchEmail } from "@/lib/email/queue-batch-email";
 import { sendWorkspaceWebhook } from "@/lib/webhook/publish";
 import { payoutWebhookEventSchema } from "@/lib/zod/schemas/payouts";
-import type PartnerPayoutConfirmed from "@dub/email/templates/partner-payout-confirmed";
-import { prisma } from "@dub/prisma";
-import { Invoice } from "@dub/prisma/client";
-import { currencyFormatter } from "@dub/utils";
+import type PartnerPayoutConfirmed from "@traaaction/email/templates/partner-payout-confirmed";
+import { prisma } from "@traaaction/prisma";
+import { Invoice } from "@traaaction/prisma/client";
+import { currencyFormatter } from "@traaaction/utils";
 
 export async function queueExternalPayouts(
   invoice: Pick<

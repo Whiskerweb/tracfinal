@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { DubApiError } from "../errors";
+﻿import { prisma } from "@traaaction/prisma";
+import { TraaactionApiError } from "../errors";
 
 export const getEmailDomainOrThrow = async ({
   programId,
@@ -15,14 +15,14 @@ export const getEmailDomainOrThrow = async ({
   });
 
   if (!emailDomain) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message: `Email domain (${domain}) not found.`,
     });
   }
 
   if (emailDomain.programId !== programId) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "forbidden",
       message: `Email domain (${domain}) is not associated with the program.`,
     });

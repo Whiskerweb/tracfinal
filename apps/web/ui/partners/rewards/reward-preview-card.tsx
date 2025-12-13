@@ -1,6 +1,6 @@
 import { EnrolledPartnerProps } from "@/lib/types";
-import { Button, Table, useTable } from "@dub/ui";
-import { cn, nFormatter, OG_AVATAR_URL, pluralize } from "@dub/utils";
+import { Button, Table, useTable } from "@traaaction/ui";
+import { cn, nFormatter, OG_AVATAR_URL, pluralize } from "@traaaction/utils";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useWatch } from "react-hook-form";

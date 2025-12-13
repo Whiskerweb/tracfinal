@@ -1,7 +1,7 @@
 import { getSession } from "@/lib/auth";
 import { paypalOAuthProvider } from "@/lib/paypal/oauth";
-import { prisma } from "@dub/prisma";
-import { PARTNERS_DOMAIN } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { PARTNERS_DOMAIN } from "@traaaction/utils";
 import { redirect } from "next/navigation";
 
 // GET /api/paypal/callback - callback from PayPal

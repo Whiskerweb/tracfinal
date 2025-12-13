@@ -3,8 +3,8 @@
 import { createId } from "@/lib/api/create-id";
 import { getPlanCapabilities } from "@/lib/plan-capabilities";
 import { onboardProgramSchema } from "@/lib/zod/schemas/program-onboarding";
-import { prisma } from "@dub/prisma";
-import { isLegacyBusinessPlan } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { isLegacyBusinessPlan } from "@traaaction/utils";
 import { Project } from "@prisma/client";
 import { redirect } from "next/navigation";
 import { z } from "zod";

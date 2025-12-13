@@ -1,5 +1,5 @@
 import { DiscountProps } from "@/lib/types";
-import { currencyFormatter } from "@dub/utils";
+import { currencyFormatter } from "@traaaction/utils";
 
 export const constructDiscountAmount = (
   discount: Pick<DiscountProps, "amount" | "type">,

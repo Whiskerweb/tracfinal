@@ -1,4 +1,4 @@
-import { DUB_CONTAINER_ID } from "./constants";
+﻿import { DUB_CONTAINER_ID } from "./constants";
 import { EmbedError } from "./error";
 import { DubEmbedOptions, DubInitResult, IframeMessage } from "./types";
 
@@ -50,9 +50,9 @@ class DubEmbed {
     const embedUrlHost =
       host === "localhost" && port === "8888"
         ? "http://localhost:8888"
-        : host === "preview.dub.co"
-          ? "https://preview.dub.co"
-          : "https://app.dub.co";
+        : host === "preview.traaaction.com"
+          ? "https://preview.traaaction.com"
+          : "https://app.traaaction.com";
 
     const iframeUrl =
       data === "referrals" ? `${embedUrlHost}/embed/referrals` : "";

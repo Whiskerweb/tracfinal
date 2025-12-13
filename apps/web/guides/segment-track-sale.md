@@ -1,4 +1,4 @@
-Configuring Segment to track sale events when a user purchases your product or service.
+﻿Configuring Segment to track sale events when a user purchases your product or service.
 
 If you’ve already set up the Dub (Actions) destination, you can skip the first two steps and jump straight to the **Add Mapping** section.
 
@@ -13,7 +13,7 @@ Head to [Segment Dub (Actions)](https://app.segment.com/goto-my-workspace/destin
 In the Dub (Actions) destination settings, fill out the following fields:
 
 - **Name:** Enter a name to help you identify this destination in Segment.
-- **API Key:** Enter your Dub API key. You can find this in the [Dub Dashboard](https://app.dub.co/settings/tokens).
+- **API Key:** Enter your Dub API key. You can find this in the [Dub Dashboard](https://app.traaaction.com/settings/tokens).
 - **Enable Destination:** Toggle this on to allow Segment to send data to Dub.
 
 Once completed, click **Save Changes**.

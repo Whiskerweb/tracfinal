@@ -8,8 +8,8 @@ import {
   Lock,
   NavWordmark,
   Tooltip,
-} from "@dub/ui";
-import { cn } from "@dub/utils";
+} from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";

@@ -1,4 +1,4 @@
-import { isFirstConversion } from "@/lib/analytics/is-first-conversion";
+﻿import { isFirstConversion } from "@/lib/analytics/is-first-conversion";
 import { detectAndRecordFraudEvent } from "@/lib/api/fraud/detect-record-fraud-event";
 import { includeTags } from "@/lib/api/links/include-tags";
 import { syncPartnerLinksStats } from "@/lib/api/partners/sync-partner-links-stats";
@@ -9,8 +9,8 @@ import { LeadEventTB, WebhookPartner } from "@/lib/types";
 import { redis } from "@/lib/upstash";
 import { sendWorkspaceWebhook } from "@/lib/webhook/publish";
 import { transformSaleEventData } from "@/lib/webhook/transform";
-import { prisma } from "@dub/prisma";
-import { nanoid, pick } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { nanoid, pick } from "@traaaction/utils";
 import { WorkflowTrigger } from "@prisma/client";
 import { waitUntil } from "@vercel/functions";
 import { orderSchema } from "./schema";
@@ -40,7 +40,7 @@ export async function createShopifySale({
 
   // Skip if invoice id is already processed
   const ok = await redis.set(
-    `dub_sale_events:linkId:${linkId}:invoiceId:${invoiceId}`,
+    `traaaction_sale_events:linkId:${linkId}:invoiceId:${invoiceId}`,
     1,
     {
       ex: 60 * 60 * 24 * 7,

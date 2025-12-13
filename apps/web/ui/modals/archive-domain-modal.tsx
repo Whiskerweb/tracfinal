@@ -1,7 +1,7 @@
-import { mutatePrefix } from "@/lib/swr/mutate";
+﻿import { mutatePrefix } from "@/lib/swr/mutate";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { DomainProps } from "@/lib/types";
-import { Button, LinkLogo, Modal, useToastWithUndo } from "@dub/ui";
+import { Button, LinkLogo, Modal, useToastWithUndo } from "@traaaction/ui";
 import {
   Dispatch,
   MouseEvent,
@@ -106,7 +106,7 @@ function ArchiveDomainModal({
             ? "By unarchiving this domain, it will show up in the link builder. "
             : "Archiving a domain will hide it from the link builder. "}
           <a
-            href="https://dub.co/help/article/archiving-domains"
+            href="https://traaaction.com/help/article/archiving-domains"
             target="_blank"
             className="text-sm text-neutral-500 underline"
           >

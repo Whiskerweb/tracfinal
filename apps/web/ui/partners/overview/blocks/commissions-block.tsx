@@ -1,8 +1,8 @@
 import useWorkspace from "@/lib/swr/use-workspace";
 import { CommissionResponse } from "@/lib/types";
 import { AnalyticsContext } from "@/ui/analytics/analytics-provider";
-import { LoadingSpinner, StatusBadge } from "@dub/ui";
-import { currencyFormatter, fetcher, OG_AVATAR_URL } from "@dub/utils";
+import { LoadingSpinner, StatusBadge } from "@traaaction/ui";
+import { currencyFormatter, fetcher, OG_AVATAR_URL } from "@traaaction/utils";
 import { useContext } from "react";
 import useSWR from "swr";
 import { CommissionStatusBadges } from "../../commission-status-badges";

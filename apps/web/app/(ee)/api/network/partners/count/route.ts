@@ -1,9 +1,9 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { withWorkspace } from "@/lib/auth";
 import { getNetworkPartnersCountQuerySchema } from "@/lib/zod/schemas/partner-network";
-import { prisma } from "@dub/prisma";
-import { Prisma } from "@dub/prisma/client";
+import { prisma } from "@traaaction/prisma";
+import { Prisma } from "@traaaction/prisma/client";
 import { NextResponse } from "next/server";
 
 // GET /api/network/partners/count - get the number of available partners in the network
@@ -21,7 +21,7 @@ export const GET = withWorkspace(
     });
 
     if (!partnerNetworkEnabledAt) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
         message: "Partner network is not enabled for this program.",
       });

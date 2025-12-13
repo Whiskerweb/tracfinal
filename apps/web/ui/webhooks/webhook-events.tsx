@@ -8,8 +8,8 @@ import {
   Tooltip,
   useCopyToClipboard,
   useMediaQuery,
-} from "@dub/ui";
-import { CircleCheck, CircleHalfDottedClock, Copy } from "@dub/ui/icons";
+} from "@traaaction/ui";
+import { CircleCheck, CircleHalfDottedClock, Copy } from "@traaaction/ui/icons";
 import { PropsWithChildren, useEffect, useState } from "react";
 import { Highlighter } from "shiki";
 import { toast } from "sonner";

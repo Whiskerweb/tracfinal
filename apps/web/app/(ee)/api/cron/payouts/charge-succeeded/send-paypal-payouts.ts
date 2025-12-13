@@ -1,9 +1,9 @@
 import { queueBatchEmail } from "@/lib/email/queue-batch-email";
 import { createPayPalBatchPayout } from "@/lib/paypal/create-batch-payout";
-import PartnerPayoutProcessed from "@dub/email/templates/partner-payout-processed";
-import { prisma } from "@dub/prisma";
-import { Invoice } from "@dub/prisma/client";
-import { currencyFormatter } from "@dub/utils";
+import PartnerPayoutProcessed from "@traaaction/email/templates/partner-payout-processed";
+import { prisma } from "@traaaction/prisma";
+import { Invoice } from "@traaaction/prisma/client";
+import { currencyFormatter } from "@traaaction/utils";
 
 export async function sendPaypalPayouts(invoice: Pick<Invoice, "id">) {
   const payouts = await prisma.payout.findMany({

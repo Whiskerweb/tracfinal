@@ -1,4 +1,4 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { isBlacklistedKey, isReservedUsername } from "@/lib/edge-config";
 import { checkIfKeyExists } from "@/lib/planetscale";
 import {
@@ -6,7 +6,7 @@ import {
   isDubDomain,
   isReservedKeyGlobal,
   RESERVED_SLUGS,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { Project } from "@prisma/client";
 
 export async function keyChecks({
@@ -17,7 +17,7 @@ export async function keyChecks({
   domain: string;
   key: string;
   workspace?: Pick<Project, "plan">;
-}): Promise<{ error: string | null; code?: DubApiError["code"] }> {
+}): Promise<{ error: string | null; code?: TraaactionApiError["code"] }> {
   if ((key.length === 0 || key === "_root") && workspace?.plan === "free") {
     return {
       error:

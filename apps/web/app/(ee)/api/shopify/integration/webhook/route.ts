@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { log } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { log } from "@traaaction/utils";
 import crypto from "crypto";
 import { appUninstalled } from "./app-uninstalled";
 import { customersDataRequest } from "./customers-data-request";

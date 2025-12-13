@@ -1,4 +1,4 @@
-import { Button, Modal, useKeyboardShortcut } from "@dub/ui";
+import { Button, Modal, useKeyboardShortcut } from "@traaaction/ui";
 import { Dispatch, ReactNode, SetStateAction, useState } from "react";
 
 type PromptModelProps = {

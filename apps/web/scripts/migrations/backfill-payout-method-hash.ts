@@ -1,6 +1,6 @@
 // @ts-nocheck - payoutMethodHash no longer unique
 
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import "dotenv-flow/config";
 import { stripeConnectClient } from "../stripe/connect-client";
 

@@ -7,7 +7,7 @@ SQL >
 
     %
         SELECT link_id, program_id
-        FROM dub_links_metadata_latest FINAL
+        FROM traaaction_links_metadata_latest FINAL
         WHERE deleted == 0 AND program_id != ''
 
 
@@ -17,7 +17,7 @@ SQL >
 
     %
             SELECT pl.program_id as programId, COUNT(*) AS clicks
-            FROM dub_click_events_mv AS ce
+            FROM traaaction_click_events_mv AS ce
             JOIN program_links AS pl ON ce.link_id = pl.link_id
             WHERE 1
                 {% if defined(continent) %} AND ce.continent = {{ continent }} {% end %}
@@ -61,7 +61,7 @@ SQL >
 
     %
             SELECT pl.program_id as programId, COUNT(*) AS leads
-            FROM dub_lead_events AS le
+            FROM traaaction_lead_events AS le
             JOIN program_links AS pl ON le.link_id = pl.link_id
             WHERE
                 1
@@ -109,7 +109,7 @@ SQL >
 
     %
             SELECT pl.program_id as programId, COUNT(*) AS sales, sum(amount) as saleAmount
-            FROM dub_sale_events_mv AS se
+            FROM traaaction_sale_events_mv AS se
             JOIN program_links AS pl ON se.link_id = pl.link_id
             WHERE
                 1

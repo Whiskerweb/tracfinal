@@ -1,8 +1,8 @@
-import { DubApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { TraaactionApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { verifyQstashSignature } from "@/lib/cron/verify-qstash";
-import { resend } from "@dub/email/resend/client";
-import { prisma } from "@dub/prisma";
-import { log } from "@dub/utils";
+import { resend } from "@traaaction/email/resend/client";
+import { prisma } from "@traaaction/prisma";
+import { log } from "@traaaction/utils";
 import { z } from "zod";
 import { logAndRespond } from "../../utils";
 
@@ -55,7 +55,7 @@ export async function POST(req: Request) {
 
     // This will be retried by QStash if it fails.
     if (error) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: error.message,
       });

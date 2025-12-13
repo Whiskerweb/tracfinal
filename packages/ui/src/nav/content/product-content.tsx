@@ -1,4 +1,4 @@
-import { cn, createHref } from "@dub/utils";
+import { cn, createHref } from "@traaaction/utils";
 import { Link as NavigationMenuLink } from "@radix-ui/react-navigation-menu";
 import Image from "next/image";
 import Link from "next/link";

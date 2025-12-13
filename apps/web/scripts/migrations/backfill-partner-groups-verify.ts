@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { deepEqual } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { deepEqual } from "@traaaction/utils";
 import "dotenv-flow/config";
 
 // verify that the rewards and discount are the same for all enrollments in a group

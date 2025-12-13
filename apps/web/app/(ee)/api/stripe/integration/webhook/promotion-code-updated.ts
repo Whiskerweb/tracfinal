@@ -1,4 +1,4 @@
-import { prisma } from "@dub/prisma";
+﻿import { prisma } from "@traaaction/prisma";
 import type Stripe from "stripe";
 
 // Handle event "promotion_code.updated"
@@ -30,7 +30,7 @@ export async function promotionCodeUpdated(event: Stripe.Event) {
     return `Promotion code ${promotionCode.id} is active.`;
   }
 
-  // If the promotion code is not active, we need to remove them from Dub
+  // If the promotion code is not active, we need to remove them from Traaaction
   const discountCode = await prisma.discountCode.findUnique({
     where: {
       programId_code: {

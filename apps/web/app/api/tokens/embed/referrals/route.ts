@@ -1,4 +1,4 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { createAndEnrollPartner } from "@/lib/api/partners/create-and-enroll-partner";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { parseRequestBody } from "@/lib/api/utils";
@@ -8,7 +8,7 @@ import {
   createReferralsEmbedTokenSchema,
   ReferralsEmbedTokenSchema,
 } from "@/lib/zod/schemas/token";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { ProgramEnrollment } from "@prisma/client";
 import { NextResponse } from "next/server";
 
@@ -100,7 +100,7 @@ export const POST = withWorkspace(
     }
 
     if (!programEnrollment) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         message: "The partner is not enrolled in this program.",
         code: "not_found",
       });

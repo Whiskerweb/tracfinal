@@ -3,9 +3,9 @@ import {
   MIN_WITHDRAWAL_AMOUNT_CENTS,
 } from "@/lib/constants/payouts";
 import { stripe } from "@/lib/stripe";
-import { prisma } from "@dub/prisma";
-import { Partner, Payout } from "@dub/prisma/client";
-import { currencyFormatter, pluralize } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { Partner, Payout } from "@traaaction/prisma/client";
+import { currencyFormatter, pluralize } from "@traaaction/utils";
 
 type PayoutWithProgramName = Pick<Payout, "id" | "amount" | "invoiceId"> & {
   program: {

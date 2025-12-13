@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { addEditIntegration } from "@/lib/actions/add-edit-integration";
 import { normalizeWorkspaceId } from "@/lib/api/workspaces/workspace-id";
@@ -14,8 +14,8 @@ import {
   RichTextProvider,
   RichTextToolbar,
   useEnterSubmit,
-} from "@dub/ui";
-import { cn } from "@dub/utils";
+} from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import slugify from "@sindresorhus/slugify";
 import { Paperclip, Trash2 } from "lucide-react";
 import { Reorder } from "motion/react";
@@ -186,7 +186,7 @@ export default function AddEditIntegrationForm({
             <h2 className="text-sm font-medium text-neutral-900">
               Application slug
             </h2>
-            <InfoTooltip content="Unique slug for this application on Dub" />
+            <InfoTooltip content="Unique slug for this application on Traaaction" />
           </label>
           <div className="relative mt-2 rounded-md shadow-sm">
             <input

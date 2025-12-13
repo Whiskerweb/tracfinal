@@ -1,5 +1,5 @@
 import useWorkspace from "@/lib/swr/use-workspace";
-import { BadgeTooltip, InfoTooltip, type TooltipProps } from "@dub/ui";
+import { BadgeTooltip, InfoTooltip, type TooltipProps } from "@traaaction/ui";
 import { Crown } from "lucide-react";
 
 /**

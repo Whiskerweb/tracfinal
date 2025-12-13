@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { LEGAL_WORKSPACE_ID } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { LEGAL_WORKSPACE_ID } from "@traaaction/utils";
 import "dotenv-flow/config";
 import { linkCache } from "../lib/api/links/cache";
 

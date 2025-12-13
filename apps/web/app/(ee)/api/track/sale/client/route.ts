@@ -3,12 +3,12 @@ import {
   verifyAnalyticsAllowedHostnames,
 } from "@/lib/analytics/verify-analytics-allowed-hostnames";
 import { trackSale } from "@/lib/api/conversions/track-sale";
-import { COMMON_CORS_HEADERS } from "@/lib/api/cors";
-import { DubApiError } from "@/lib/api/errors";
+import { getCorsHeaders } from "@/lib/api/cors";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { parseRequestBody } from "@/lib/api/utils";
 import { withPublishableKey } from "@/lib/auth/publishable-key";
 import { trackSaleRequestSchema } from "@/lib/zod/schemas/sales";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
 // POST /api/track/sale/client – Track a sale conversion event on the client side
 export const POST = withPublishableKey(
@@ -21,7 +21,7 @@ export const POST = withPublishableKey(
     });
 
     if (!allowRequest) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
         message: `Request origin '${getHostnameFromRequest(req)}' is not included in the allowed hostnames for this workspace. Update your allowed hostnames in workspace settings.`,
       });
@@ -43,7 +43,7 @@ export const POST = withPublishableKey(
     } = trackSaleRequestSchema.parse(body);
 
     if (!customerExternalId) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: "customerExternalId is required",
       });
@@ -77,7 +77,7 @@ export const POST = withPublishableKey(
       rawBody: body,
     });
 
-    return NextResponse.json(response, { headers: COMMON_CORS_HEADERS });
+    return NextResponse.json(response, { headers: getCorsHeaders(req) });
   },
   {
     requiredPlan: [
@@ -91,9 +91,9 @@ export const POST = withPublishableKey(
   },
 );
 
-export const OPTIONS = () => {
+export const OPTIONS = (req: NextRequest) => {
   return new Response(null, {
     status: 204,
-    headers: COMMON_CORS_HEADERS,
+    headers: getCorsHeaders(req),
   });
 };

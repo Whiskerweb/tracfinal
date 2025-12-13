@@ -1,7 +1,7 @@
 import useCustomers from "@/lib/swr/use-customers";
 import { CUSTOMERS_MAX_PAGE_SIZE } from "@/lib/zod/schemas/customers";
-import { Combobox } from "@dub/ui";
-import { cn, OG_AVATAR_URL } from "@dub/utils";
+import { Combobox } from "@traaaction/ui";
+import { cn, OG_AVATAR_URL } from "@traaaction/utils";
 import { useEffect, useMemo, useState } from "react";
 import { useDebounce } from "use-debounce";
 import { AddCustomerModal } from "../modals/add-customer-modal";

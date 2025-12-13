@@ -1,6 +1,6 @@
-import { prisma } from "@dub/prisma";
-import { PartnerGroup, Program } from "@dub/prisma/client";
-import { COUNTRIES, COUNTRY_CODES } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { PartnerGroup, Program } from "@traaaction/prisma/client";
+import { COUNTRIES, COUNTRY_CODES } from "@traaaction/utils";
 import { createId } from "../api/create-id";
 import { logImportError } from "../tinybird/log-import-error";
 import { redis } from "../upstash";

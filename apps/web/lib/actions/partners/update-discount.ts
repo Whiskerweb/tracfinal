@@ -1,4 +1,4 @@
-"use server";
+﻿"use server";
 
 import { recordAuditLog } from "@/lib/api/audit-logs/record-audit-log";
 import { getDiscountOrThrow } from "@/lib/api/partners/get-discount-or-throw";
@@ -6,8 +6,8 @@ import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-progr
 import { qstash } from "@/lib/cron";
 import { updateDiscountSchema } from "@/lib/zod/schemas/discount";
 import { DEFAULT_PARTNER_GROUP } from "@/lib/zod/schemas/groups";
-import { prisma } from "@dub/prisma";
-import { APP_DOMAIN_WITH_NGROK } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { APP_DOMAIN_WITH_NGROK } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { revalidatePath } from "next/cache";
 import { authActionClient } from "../safe-action";
@@ -57,8 +57,8 @@ export const updateDiscountAction = authActionClient
                 // we only cache default group pages for now so we need to invalidate them
                 ...(partnerGroup?.slug === DEFAULT_PARTNER_GROUP.slug
                   ? [
-                      revalidatePath(`/partners.dub.co/${program.slug}`),
-                      revalidatePath(`/partners.dub.co/${program.slug}/apply`),
+                      revalidatePath(`/partners.traaaction.com/${program.slug}`),
+                      revalidatePath(`/partners.traaaction.com/${program.slug}/apply`),
                     ]
                   : []),
               ]

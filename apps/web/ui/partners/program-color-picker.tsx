@@ -1,8 +1,8 @@
 "use client";
 
 import { RAINBOW_CONIC_GRADIENT } from "@/ui/colors";
-import { Popover, Tooltip } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Popover, Tooltip } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { CSSProperties, useState } from "react";
 import { HexColorInput } from "react-colorful";
 

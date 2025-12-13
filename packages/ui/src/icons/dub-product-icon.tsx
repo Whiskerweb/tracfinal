@@ -1,4 +1,4 @@
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { DubAnalyticsIcon } from "./dub-analytics";
 import { DubApiIcon } from "./dub-api";
 import { DubLinksIcon } from "./dub-links";

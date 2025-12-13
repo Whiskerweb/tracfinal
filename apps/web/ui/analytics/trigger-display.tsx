@@ -1,4 +1,4 @@
-import { CursorRays, MarketingTarget, Page2, QRCode } from "@dub/ui";
+import { CursorRays, MarketingTarget, Page2, QRCode } from "@traaaction/ui";
 
 export const TRIGGER_DISPLAY = {
   qr: {

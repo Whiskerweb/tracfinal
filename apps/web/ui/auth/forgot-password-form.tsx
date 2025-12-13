@@ -1,7 +1,7 @@
 "use client";
 
 import { requestPasswordResetAction } from "@/lib/actions/request-password-reset";
-import { Button, Input, useMediaQuery } from "@dub/ui";
+import { Button, Input, useMediaQuery } from "@traaaction/ui";
 import { useAction } from "next-safe-action/hooks";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";

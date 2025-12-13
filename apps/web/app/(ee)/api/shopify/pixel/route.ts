@@ -1,9 +1,9 @@
-import { COMMON_CORS_HEADERS } from "@/lib/api/cors";
-import { DubApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { COMMON_CORS_HEADERS } from "@/lib/api/cors";
+import { TraaactionApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { parseRequestBody } from "@/lib/api/utils";
 import { getClickEvent } from "@/lib/tinybird";
 import { ratelimit, redis } from "@/lib/upstash";
-import { LOCALHOST_IP } from "@dub/utils";
+import { LOCALHOST_IP } from "@traaaction/utils";
 import { ipAddress, waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
@@ -15,7 +15,7 @@ export const POST = async (req: Request) => {
     let { clickId, checkoutToken } = await parseRequestBody(req);
 
     if (!checkoutToken) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: "checkoutToken is required.",
       });
@@ -26,7 +26,7 @@ export const POST = async (req: Request) => {
     const { success } = await ratelimit().limit(`shopify-track-pixel:${ip}`);
 
     if (!success) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "rate_limit_exceeded",
         message: "Don't DDoS me pls 🥺",
       });

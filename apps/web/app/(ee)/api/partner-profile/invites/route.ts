@@ -1,4 +1,4 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { invitePartnerUser } from "@/lib/api/partners/invite-partner-user";
 import { parseRequestBody } from "@/lib/api/utils";
 import { withPartnerProfile } from "@/lib/auth/partner";
@@ -11,9 +11,9 @@ import {
   invitePartnerUserSchema,
   partnerUserSchema,
 } from "@/lib/zod/schemas/partner-profile";
-import { prisma } from "@dub/prisma";
-import { PartnerRole } from "@dub/prisma/client";
-import { isRejected, pluralize } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { PartnerRole } from "@traaaction/prisma/client";
+import { isRejected, pluralize } from "@traaaction/utils";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -50,7 +50,7 @@ export const POST = withPartnerProfile(
       .parse(await parseRequestBody(req));
 
     if (invites.length > MAX_INVITES_PER_REQUEST) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: "You can only invite up to 5 members at a time.",
       });
@@ -105,7 +105,7 @@ export const POST = withPartnerProfile(
     );
 
     if (existingPartnerUsersEmails.length > 0) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: `${pluralize("User", existingPartnerUsersEmails.length)} ${existingPartnerUsersEmails.join(", ")} already ${existingPartnerUsersEmails.length > 1 ? "have" : "has"} associated partner profiles.`,
       });
@@ -117,7 +117,7 @@ export const POST = withPartnerProfile(
     );
 
     if (existingInviteEmails.length > 0) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "conflict",
         message: `${pluralize("User", existingInviteEmails.length)} ${existingInviteEmails.join(", ")} ${pluralize("has", existingInviteEmails.length, { plural: "have" })} already been invited to this partner profile.`,
       });
@@ -127,7 +127,7 @@ export const POST = withPartnerProfile(
       partnerInvitesCount + partnerUsersCount + invites.length >
       MAX_PARTNER_USERS
     ) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "exceeded_limit",
         message: `You can only have ${MAX_PARTNER_USERS} members in this partner profile.`,
       });
@@ -147,7 +147,7 @@ export const POST = withPartnerProfile(
     const rejectedResults = results.filter(isRejected);
 
     if (rejectedResults.length > 0) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: "Some invitations could not be sent.",
       });
@@ -182,7 +182,7 @@ export const PATCH = withPartnerProfile(
     });
 
     if (!invite) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: "The invitation you're trying to update was not found.",
       });

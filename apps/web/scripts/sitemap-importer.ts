@@ -1,5 +1,5 @@
-import { createId } from "@/lib/api/create-id";
-import { prisma } from "@dub/prisma";
+﻿import { createId } from "@/lib/api/create-id";
+import { prisma } from "@traaaction/prisma";
 import "dotenv-flow/config";
 import { XMLParser } from "fast-xml-parser";
 import { bulkCreateLinks } from "../lib/api/links";
@@ -12,8 +12,8 @@ async function fetchSitemap(url: string) {
   return result.urlset.url.map((entry: { loc: string }) => entry.loc);
 }
 
-const sitemapUrl = "https://dub.co/sitemap.xml";
-const domain = "site.dub.co";
+const sitemapUrl = "https://traaaction.com/sitemap.xml";
+const domain = "site.traaaction.com";
 const projectId = "xxx";
 const userId = "xxx";
 const folderId = "xxx";

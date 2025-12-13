@@ -1,8 +1,8 @@
 // @ts-nocheck - old migration script
 
 import { ProgramProps } from "@/lib/types";
-import { prisma } from "@dub/prisma";
-import { Prisma, ProgramApplication } from "@dub/prisma/client";
+import { prisma } from "@traaaction/prisma";
+import { Prisma, ProgramApplication } from "@traaaction/prisma/client";
 import "dotenv-flow/config";
 import { v4 as uuid } from "uuid";
 

@@ -1,5 +1,5 @@
-import { CopyButton, LinkLogo } from "@dub/ui";
-import { getApexDomain, linkConstructor } from "@dub/utils";
+﻿import { CopyButton, LinkLogo } from "@traaaction/ui";
+import { getApexDomain, linkConstructor } from "@traaaction/utils";
 import { Flag } from "lucide-react";
 import Link from "next/link";
 
@@ -41,7 +41,7 @@ export default function LinkInspectorCard({
         </div>
       </div>
       <Link
-        href={`https://dub.co/legal/abuse?link=${linkConstructor({
+        href={`https://traaaction.com/legal/abuse?link=${linkConstructor({
           domain,
           key,
         })}`}

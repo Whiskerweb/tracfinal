@@ -4,7 +4,7 @@ import { mergePartnerAccountsAction } from "@/lib/actions/partners/merge-partner
 import usePartnerProfile from "@/lib/swr/use-partner-profile";
 import { AccountInputGroup } from "@/ui/partners/merge-accounts/account-input-group";
 import { useMergePartnerAccountsForm } from "@/ui/partners/merge-accounts/form-context";
-import { Button } from "@dub/ui";
+import { Button } from "@traaaction/ui";
 import { ArrowDown } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import { useEffect } from "react";

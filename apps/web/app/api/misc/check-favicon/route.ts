@@ -1,5 +1,5 @@
-import { withSession } from "@/lib/auth";
-import { GOOGLE_FAVICON_URL } from "@dub/utils";
+﻿import { withSession } from "@/lib/auth";
+import { GOOGLE_FAVICON_URL } from "@traaaction/utils";
 import { NextResponse } from "next/server";
 
 export const GET = withSession(async ({ searchParams }) => {
@@ -18,7 +18,7 @@ export const GET = withSession(async ({ searchParams }) => {
     const response = await fetch(faviconUrl, {
       method: "HEAD",
       headers: {
-        "User-Agent": "Mozilla/5.0 (compatible; Dub/1.0)",
+        "User-Agent": "Mozilla/5.0 (compatible; Traaaction/1.0)",
       },
     });
 

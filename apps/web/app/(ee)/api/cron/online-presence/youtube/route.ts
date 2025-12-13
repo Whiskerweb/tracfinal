@@ -1,7 +1,7 @@
 import { handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { verifyQstashSignature } from "@/lib/cron/verify-qstash";
-import { prisma } from "@dub/prisma";
-import { chunk, deepEqual } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { chunk, deepEqual } from "@traaaction/utils";
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";

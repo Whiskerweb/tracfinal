@@ -1,7 +1,7 @@
-import { sendEmail } from "@dub/email";
-import LinksImportErrors from "@dub/email/templates/links-import-errors";
-import LinksImported from "@dub/email/templates/links-imported";
-import { prisma } from "@dub/prisma";
+import { sendEmail } from "@traaaction/email";
+import LinksImportErrors from "@traaaction/email/templates/links-import-errors";
+import LinksImported from "@traaaction/email/templates/links-imported";
+import { prisma } from "@traaaction/prisma";
 
 export async function sendCsvImportEmails({
   workspaceId,

@@ -1,5 +1,5 @@
-import { DynamicTooltipWrapper, Icon } from "@dub/ui";
-import { cn, currencyFormatter, nFormatter } from "@dub/utils";
+import { DynamicTooltipWrapper, Icon } from "@traaaction/ui";
+import { cn, currencyFormatter, nFormatter } from "@traaaction/utils";
 import Link from "next/link";
 
 export function ProgramStatsFilter({

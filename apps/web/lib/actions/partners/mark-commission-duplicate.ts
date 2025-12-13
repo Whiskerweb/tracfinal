@@ -1,10 +1,10 @@
-"use server";
+﻿"use server";
 
 import { recordAuditLog } from "@/lib/api/audit-logs/record-audit-log";
-import { DubApiError } from "@/lib/api/errors";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { syncTotalCommissions } from "@/lib/api/partners/sync-total-commissions";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { waitUntil } from "@vercel/functions";
 import { z } from "zod";
 import { authActionClient } from "../safe-action";
@@ -33,7 +33,7 @@ export const markCommissionDuplicateAction = authActionClient
     });
 
     if (commission.programId !== programId) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: "Commission not found.",
       });

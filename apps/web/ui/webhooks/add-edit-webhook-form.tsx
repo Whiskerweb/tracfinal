@@ -10,8 +10,8 @@ import {
   WEBHOOK_TRIGGER_DESCRIPTIONS,
   WORKSPACE_LEVEL_WEBHOOK_TRIGGERS,
 } from "@/lib/webhook/constants";
-import { Button, Checkbox, CopyButton, InfoTooltip } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Button, Checkbox, CopyButton, InfoTooltip } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { useRouter } from "next/navigation";
 import { FormEvent, useMemo, useState } from "react";
 import { toast } from "sonner";

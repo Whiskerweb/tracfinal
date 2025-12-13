@@ -1,4 +1,4 @@
-import { getLinkViaEdge } from "@/lib/planetscale";
+﻿import { getLinkViaEdge } from "@/lib/planetscale";
 import {
   Background,
   Footer,
@@ -6,12 +6,12 @@ import {
   LinkPreviewPlaceholder,
   Nav,
   NavMobile,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import {
   GOOGLE_FAVICON_URL,
   constructMetadata,
   getApexDomain,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { unescape } from "html-escaper";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -67,7 +67,7 @@ export default async function InspectPage(props: {
             Link Inspector
           </h1>
           <h2 className="text-lg text-neutral-600 sm:text-xl">
-            Inspect a short link on Dub to make sure it's safe to click on. If
+            Inspect a short link on Traaaction to make sure it's safe to click on. If
             you think this link is malicious, please report it.
           </h2>
 
@@ -76,7 +76,7 @@ export default async function InspectPage(props: {
             <LinkPreview defaultUrl={data.url} />
           </Suspense>
           <a
-            href="https://dub.co/tools/inspector"
+            href="https://traaaction.com/tools/inspector"
             rel="noreferrer"
             target="_blank"
             className="mx-auto mt-2 flex items-center justify-center space-x-2 text-sm text-neutral-500 transition-all hover:text-black"

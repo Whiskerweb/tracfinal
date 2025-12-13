@@ -1,13 +1,13 @@
-"use server";
+﻿"use server";
 
 import { createId } from "@/lib/api/create-id";
-import { DubApiError } from "@/lib/api/errors";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { getNetworkInvitesUsage } from "@/lib/api/partners/get-network-invites-usage";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { qstash } from "@/lib/cron";
 import { getPlanCapabilities } from "@/lib/plan-capabilities";
-import { prisma } from "@dub/prisma";
-import { APP_DOMAIN_WITH_NGROK } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { APP_DOMAIN_WITH_NGROK } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { z } from "zod";
 import {
@@ -29,7 +29,7 @@ export const messagePartnerAction = authActionClient
 
     const programId = getDefaultProgramIdOrThrow(workspace);
     if (!getPlanCapabilities(workspace.plan).canMessagePartners) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
         message:
           "Messaging is only available on Advanced and Enterprise plans. Upgrade to get access.",
@@ -86,7 +86,7 @@ export const messagePartnerAction = authActionClient
       const networkInvitesUsage = await getNetworkInvitesUsage(workspace);
 
       if (networkInvitesUsage >= workspace.networkInvitesLimit) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "forbidden",
           message: "You have reached your partner network invitations limit.",
         });

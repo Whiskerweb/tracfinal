@@ -4,9 +4,9 @@ import { createId } from "@/lib/api/create-id";
 import { completeProgramApplications } from "@/lib/partners/complete-program-applications";
 import { storage } from "@/lib/storage";
 import { onboardPartnerSchema } from "@/lib/zod/schemas/partners";
-import { prisma } from "@dub/prisma";
-import { Prisma } from "@dub/prisma/client";
-import { nanoid } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { Prisma } from "@traaaction/prisma/client";
+import { nanoid } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { authUserActionClient } from "../safe-action";
 

@@ -1,9 +1,9 @@
-import { mutatePrefix } from "@/lib/swr/mutate";
+﻿import { mutatePrefix } from "@/lib/swr/mutate";
 import { useApiMutation } from "@/lib/swr/use-api-mutation";
 import { createEmailDomainBodySchema } from "@/lib/zod/schemas/email-domains";
 import { AlertCircleFill } from "@/ui/shared/icons";
-import { AnimatedSizeContainer, Button, Modal } from "@dub/ui";
-import { cn, getApexDomain } from "@dub/utils";
+import { AnimatedSizeContainer, Button, Modal } from "@traaaction/ui";
+import { cn, getApexDomain } from "@traaaction/utils";
 import { Dispatch, SetStateAction, useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -75,7 +75,7 @@ function AddEditEmailDomainModalContent({
   const onSubmit = async (data: FormData) => {
     if (isApexDomain) {
       toast.error(
-        "Please use a subdomain instead of an apex domain (e.g., mail.dub.co)",
+        "Please use a subdomain instead of an apex domain (e.g., mail.traaaction.com)",
       );
       return;
     }
@@ -162,7 +162,7 @@ function AddEditEmailDomainModalContent({
                         return true;
                       },
                     })}
-                    placeholder="mail.dub.co"
+                    placeholder="mail.traaaction.com"
                   />
                 </div>
 
@@ -182,7 +182,7 @@ function AddEditEmailDomainModalContent({
                         </span>
                         ) to maintain domain reputation.{" "}
                         <a
-                          href="https://dub.co/help/article/email-campaigns#email-domain-setup"
+                          href="https://traaaction.com/help/article/email-campaigns#email-domain-setup"
                           target="_blank"
                           className="cursor-help font-semibold underline decoration-dotted underline-offset-2"
                         >

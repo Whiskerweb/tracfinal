@@ -1,4 +1,4 @@
-import { openApiErrorResponses } from "@/lib/openapi/responses";
+﻿import { openApiErrorResponses } from "@/lib/openapi/responses";
 import { DomainSchema } from "@/lib/zod/schemas/domains";
 import { LinkErrorSchema, LinkSchema } from "@/lib/zod/schemas/links";
 import { LinkTagSchema } from "@/lib/zod/schemas/tags";
@@ -29,8 +29,8 @@ export const document = createDocument({
     version: "0.0.1",
     contact: {
       name: "Dub Support",
-      email: "support@dub.co",
-      url: "https://dub.co/api",
+      email: "support@traaaction.com",
+      url: "https://api.traaaction.com",
     },
     license: {
       name: "AGPL-3.0 license",
@@ -39,7 +39,7 @@ export const document = createDocument({
   },
   servers: [
     {
-      url: "https://api.dub.co",
+      url: "https://api.traaaction.com",
       description: "Production API",
     },
   ],
@@ -81,3 +81,4 @@ export const document = createDocument({
     },
   },
 });
+

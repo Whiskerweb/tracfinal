@@ -2,8 +2,8 @@ import { mutatePrefix } from "@/lib/swr/mutate";
 import { useApiMutation } from "@/lib/swr/use-api-mutation";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { EnrolledPartnerProps } from "@/lib/types";
-import { Button, Modal } from "@dub/ui";
-import { cn, OG_AVATAR_URL } from "@dub/utils";
+import { Button, Modal } from "@traaaction/ui";
+import { cn, OG_AVATAR_URL } from "@traaaction/utils";
 import {
   Dispatch,
   SetStateAction,

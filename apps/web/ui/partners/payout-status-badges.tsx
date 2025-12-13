@@ -5,7 +5,7 @@ import {
   CircleWarning,
   CircleXmark,
   PaperPlane,
-} from "@dub/ui/icons";
+} from "@traaaction/ui/icons";
 
 export const PayoutStatusBadges = {
   pending: {

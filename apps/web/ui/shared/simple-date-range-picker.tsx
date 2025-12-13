@@ -3,7 +3,7 @@ import {
   INTERVAL_DISPLAYS,
 } from "@/lib/analytics/constants";
 import { getIntervalData } from "@/lib/analytics/utils";
-import { DateRangePicker, useRouterStuff } from "@dub/ui";
+import { DateRangePicker, useRouterStuff } from "@traaaction/ui";
 
 type Values = {
   start?: string;

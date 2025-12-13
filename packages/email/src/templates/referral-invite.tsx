@@ -1,5 +1,5 @@
 // Traaaction: rebranded referral invite email from Dub → Traaaction
-import { DUB_WORDMARK } from "@dub/utils";
+import { DUB_WORDMARK } from "@traaaction/utils";
 import {
   Body,
   Container,

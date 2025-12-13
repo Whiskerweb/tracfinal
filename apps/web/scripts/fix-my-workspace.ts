@@ -4,7 +4,7 @@
  */
 
 import "dotenv-flow/config";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 
 async function fixWorkspace(userEmail: string) {
   console.log(`🔍 Recherche de l'utilisateur: ${userEmail}\n`);

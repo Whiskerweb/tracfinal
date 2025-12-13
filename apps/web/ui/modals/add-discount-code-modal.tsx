@@ -9,8 +9,8 @@ import {
   ComboboxOption,
   Modal,
   useCopyToClipboard,
-} from "@dub/ui";
-import { cn, getPrettyUrl } from "@dub/utils";
+} from "@traaaction/ui";
+import { cn, getPrettyUrl } from "@traaaction/utils";
 import { Tag } from "lucide-react";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";

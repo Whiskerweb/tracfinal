@@ -11,8 +11,8 @@ import {
   PartnerBannedReason,
   ProgramEnrollmentStatus,
   ProgramPayoutMode,
-} from "@dub/prisma/client";
-import { COUNTRY_CODES } from "@dub/utils";
+} from "@traaaction/prisma/client";
+import { COUNTRY_CODES } from "@traaaction/utils";
 import { z } from "zod";
 import { DiscountSchema } from "./discount";
 import { GroupSchema } from "./groups";

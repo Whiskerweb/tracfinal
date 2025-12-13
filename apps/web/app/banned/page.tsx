@@ -1,10 +1,10 @@
-import { BubbleIcon } from "@/ui/placeholders/bubble-icon";
+﻿import { BubbleIcon } from "@/ui/placeholders/bubble-icon";
 import { ButtonLink } from "@/ui/placeholders/button-link";
 import { CTA } from "@/ui/placeholders/cta";
 import { FeaturesSection } from "@/ui/placeholders/features-section";
 import { Hero } from "@/ui/placeholders/hero";
-import { Footer, Nav, NavMobile, ShieldSlash } from "@dub/ui";
-import { cn, constructMetadata, createHref } from "@dub/utils";
+import { Footer, Nav, NavMobile, ShieldSlash } from "@traaaction/ui";
+import { cn, constructMetadata, createHref } from "@traaaction/utils";
 
 export const revalidate = false; // cache indefinitely
 
@@ -57,8 +57,8 @@ export default async function BannedPage(props: {
               "animate-slide-up-fade motion-reduce:animate-fade-in [--offset:5px] [animation-delay:300ms] [animation-duration:1s] [animation-fill-mode:both]",
             )}
           >
-            <ButtonLink variant="primary" href="https://app.dub.co/register">
-              Try Dub today
+            <ButtonLink variant="primary" href="https://app.traaaction.com/register">
+              Try Traaaction today
             </ButtonLink>
             <ButtonLink
               variant="secondary"

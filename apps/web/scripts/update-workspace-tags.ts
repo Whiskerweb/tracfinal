@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { INFINITY_NUMBER } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { INFINITY_NUMBER } from "@traaaction/utils";
 import "dotenv-flow/config";
 
 async function main() {

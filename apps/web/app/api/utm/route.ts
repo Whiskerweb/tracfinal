@@ -1,8 +1,8 @@
-import { createId } from "@/lib/api/create-id";
-import { DubApiError } from "@/lib/api/errors";
+﻿import { createId } from "@/lib/api/create-id";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { withWorkspace } from "@/lib/auth";
 import { createUTMTemplateBodySchema } from "@/lib/zod/schemas/utm";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { NextResponse } from "next/server";
 
 // GET /api/utm - get all UTM templates for a workspace
@@ -41,7 +41,7 @@ export const POST = withWorkspace(
     });
 
     if (existingTemplate) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "conflict",
         message: "A template with that name already exists.",
       });

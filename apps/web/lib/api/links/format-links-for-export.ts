@@ -1,5 +1,5 @@
 import { exportLinksColumns } from "@/lib/zod/schemas/links";
-import { linkConstructor } from "@dub/utils";
+import { linkConstructor } from "@traaaction/utils";
 import { transformLink } from "./utils";
 
 const columnMap = exportLinksColumns.reduce(

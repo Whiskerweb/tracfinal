@@ -1,4 +1,4 @@
-import { Metadata } from "next";
+﻿import { Metadata } from "next";
 
 export function constructMetadata({
   title,
@@ -70,7 +70,7 @@ export function constructMetadata({
       creator: "@dubdotco",
     },
     icons,
-    metadataBase: new URL("https://dub.co"),
+    metadataBase: new URL("https://traaaction.com"),
     ...((url || canonicalUrl) && {
       alternates: {
         canonical: url || canonicalUrl,

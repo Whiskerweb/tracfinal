@@ -1,5 +1,5 @@
-import { CardList } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { CardList } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { useContext } from "react";
 
 export default function LinkCardPlaceholder() {

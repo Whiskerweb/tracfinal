@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, InfoTooltip, useMediaQuery } from "@dub/ui";
+import { Button, InfoTooltip, useMediaQuery } from "@traaaction/ui";
 import { Lock } from "lucide-react";
 import { signIn } from "next-auth/react";
 import { useContext } from "react";

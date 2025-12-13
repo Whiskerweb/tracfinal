@@ -1,7 +1,7 @@
 "use client";
 
-import { Badge, buttonVariants } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Badge, buttonVariants } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import Link from "next/link";
 import { ReactNode } from "react";
 

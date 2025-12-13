@@ -1,6 +1,6 @@
-import { log } from "@dub/utils";
+﻿import { log } from "@traaaction/utils";
 import { Receiver } from "@upstash/qstash";
-import { DubApiError } from "../api/errors";
+import { TraaactionApiError } from "../api/errors";
 
 // we're using Upstash's Receiver to verify the request signature
 const receiver = new Receiver({
@@ -23,7 +23,7 @@ export const verifyQstashSignature = async ({
   const signature = req.headers.get("Upstash-Signature");
 
   if (!signature) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message: "Upstash-Signature header not found.",
     });
@@ -44,7 +44,7 @@ export const verifyQstashSignature = async ({
       mention: true,
     });
 
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "unauthorized",
       message: "Invalid QStash request signature.",
     });

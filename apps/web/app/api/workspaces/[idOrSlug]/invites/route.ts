@@ -1,4 +1,4 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { inviteUser } from "@/lib/api/users";
 import { withWorkspace } from "@/lib/auth";
 import { exceededLimitError } from "@/lib/exceeded-limit-error";
@@ -8,8 +8,8 @@ import {
   getWorkspaceUsersQuerySchema,
   workspaceUserSchema,
 } from "@/lib/zod/schemas/workspaces";
-import { prisma } from "@dub/prisma";
-import { pluralize } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { pluralize } from "@traaaction/utils";
 import { PartnerRole } from "@prisma/client";
 import { NextResponse } from "next/server";
 import { z } from "zod";
@@ -54,7 +54,7 @@ export const POST = withWorkspace(
     );
 
     if (!success) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "rate_limit_exceeded",
         message:
           "You've reached the rate limit for inviting teammates. Please try again later after few seconds.",
@@ -62,7 +62,7 @@ export const POST = withWorkspace(
     }
 
     if (teammates.length > 10) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: "You can only invite up to 10 teammates at a time.",
       });
@@ -110,7 +110,7 @@ export const POST = withWorkspace(
         (user) => user.user.email,
       );
 
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: `${pluralize("User", emailsInWorkspace.length)} ${emailsInWorkspace.join(", ")} already exists in this workspace.`,
       });
@@ -120,7 +120,7 @@ export const POST = withWorkspace(
       workspaceUserCount + workspaceInviteCount + teammates.length >
       workspace.usersLimit
     ) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "exceeded_limit",
         message: exceededLimitError({
           plan: workspace.plan,
@@ -150,7 +150,7 @@ export const POST = withWorkspace(
         (result): result is PromiseRejectedResult =>
           result.status === "rejected",
       );
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: `Failed to send ${pluralize("invitation", failedInvites.length)}: ${failedInvites.map((result) => result.reason.message).join(", ")}`,
       });
@@ -183,7 +183,7 @@ export const PATCH = withWorkspace(
     });
 
     if (!invite) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: "The invitation you're trying to update was not found.",
       });

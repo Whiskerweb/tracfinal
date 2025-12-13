@@ -1,22 +1,22 @@
-The Dub.co Commercial License (the “Commercial License”)
+﻿The traaaction.com Commercial License (the “Commercial License”)
 Copyright (c) 2024-present Dub Technologies, Inc
 
-With regard to the Dub.co Software:
+With regard to the traaaction.com Software:
 
 This software and associated documentation files (the "Software") may only be
 used in production, if you (and any entity that you represent) have agreed to,
-and are in compliance with, the Dub.co Subscription Terms available
-at https://dub.co/legal/terms, or other agreements governing
-the use of the Software, as mutually agreed by you and Dub.co, Inc ("Dub.co"),
-and otherwise have a valid Dub.co Enterprise Edition subscription ("Commercial Subscription")
+and are in compliance with, the traaaction.com Subscription Terms available
+at https://traaaction.com/legal/terms, or other agreements governing
+the use of the Software, as mutually agreed by you and traaaction.com, Inc ("traaaction.com"),
+and otherwise have a valid traaaction.com Enterprise Edition subscription ("Commercial Subscription")
 for the correct number of hosts as defined in the "Commercial Terms ("Hosts"). Subject to the foregoing sentence,
 you are free to modify this Software and publish patches to the Software. You agree
-that Dub.co and/or its licensors (as applicable) retain all right, title and interest in
+that traaaction.com and/or its licensors (as applicable) retain all right, title and interest in
 and to all such modifications and/or patches, and all such modifications and/or
 patches may only be used, copied, modified, displayed, distributed, or otherwise
 exploited with a valid Commercial Subscription for the correct number of hosts.
 Notwithstanding the foregoing, you may copy and modify the Software for development
-and testing purposes, without requiring a subscription. You agree that Dub.co and/or
+and testing purposes, without requiring a subscription. You agree that traaaction.com and/or
 its licensors (as applicable) retain all right, title and interest in and to all such
 modifications. You are not granted any other rights beyond what is expressly stated herein.
 Subject to the foregoing, it is forbidden to copy, merge, publish, distribute, sublicense,
@@ -37,6 +37,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-For all third party components incorporated into the Dub.co Software, those
+For all third party components incorporated into the traaaction.com Software, those
 components are licensed under the original license provided by the owner of the
 applicable component.

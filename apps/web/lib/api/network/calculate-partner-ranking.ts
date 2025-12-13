@@ -1,6 +1,6 @@
-import { prisma } from "@dub/prisma";
-import { Prisma } from "@dub/prisma/client";
-import { ACME_PROGRAM_ID } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { Prisma } from "@traaaction/prisma/client";
+import { ACME_PROGRAM_ID } from "@traaaction/utils";
 
 export interface PartnerRankingFilters {
   partnerIds?: string[];

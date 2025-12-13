@@ -1,4 +1,4 @@
-import { LinkFormData } from "@/ui/links/link-builder/link-builder-provider";
+﻿import { LinkFormData } from "@/ui/links/link-builder/link-builder-provider";
 import { useLinkBuilderKeyboardShortcut } from "@/ui/links/link-builder/use-link-builder-keyboard-shortcut";
 import {
   Button,
@@ -8,13 +8,13 @@ import {
   Tooltip,
   UTM_PARAMETERS,
   UTMBuilder,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import {
   cn,
   constructURLFromUTMParams,
   getParamsFromURL,
   isValidUrl,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import {
   Dispatch,
   SetStateAction,
@@ -171,7 +171,7 @@ function UTMModalInner({ setShowUTMModal }: UTMModalProps) {
           <h3 className="text-lg font-medium">UTM Builder</h3>
           <InfoTooltip
             content={
-              "Add UTM parameters to your short links for conversion tracking. [Learn more.](https://dub.co/help/article/utm-builder)"
+              "Add UTM parameters to your short links for conversion tracking. [Learn more.](https://traaaction.com/help/article/utm-builder)"
             }
           />
         </div>

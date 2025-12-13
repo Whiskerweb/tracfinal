@@ -8,9 +8,9 @@ import {
   buttonVariants,
   Envelope,
   StatusBadge,
-} from "@dub/ui";
-import { formatDateSmart, OG_AVATAR_URL } from "@dub/utils";
-import { cn } from "@dub/utils/src";
+} from "@traaaction/ui";
+import { formatDateSmart, OG_AVATAR_URL } from "@traaaction/utils";
+import { cn } from "@traaaction/utils/src";
 import { useAction } from "next-safe-action/hooks";
 import Link from "next/link";
 import { useRouter } from "next/navigation";

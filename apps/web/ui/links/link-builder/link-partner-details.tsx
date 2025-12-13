@@ -1,8 +1,8 @@
 import useWorkspace from "@/lib/swr/use-workspace";
 import { EnrolledPartnerProps, LinkProps } from "@/lib/types";
 import { PartnerStatusBadgeWithTooltip } from "@/ui/partners/partner-status-badge-with-tooltip";
-import { ArrowUpRight } from "@dub/ui/icons";
-import { currencyFormatter, OG_AVATAR_URL } from "@dub/utils";
+import { ArrowUpRight } from "@traaaction/ui/icons";
+import { currencyFormatter, OG_AVATAR_URL } from "@traaaction/utils";
 import Link from "next/link";
 
 export function LinkPartnerDetails({

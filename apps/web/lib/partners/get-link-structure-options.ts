@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
-import { PartnerLinkStructure } from "@dub/prisma/client";
-import { getDomainWithoutWWW } from "@dub/utils";
+import { PartnerLinkStructure } from "@traaaction/prisma/client";
+import { getDomainWithoutWWW } from "@traaaction/utils";
 
 export const getLinkStructureOptions = ({
   domain,
@@ -10,8 +10,8 @@ export const getLinkStructureOptions = ({
   domain?: string | null;
   url?: string | null;
 }) => {
-  const shortDomain = domain || "refer.dub.co";
-  const websiteDomain = (url && getDomainWithoutWWW(url)) || "dub.co";
+  const shortDomain = domain || "refer.traaaction.com";
+  const websiteDomain = (url && getDomainWithoutWWW(url)) || "traaaction.com";
 
   return [
     {

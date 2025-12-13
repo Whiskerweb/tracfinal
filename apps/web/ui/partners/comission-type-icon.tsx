@@ -4,8 +4,8 @@ import {
   InvoiceDollar,
   MoneyBills2,
   UserCheck,
-} from "@dub/ui/icons";
-import { cn } from "@dub/utils";
+} from "@traaaction/ui/icons";
+import { cn } from "@traaaction/utils";
 import { z } from "zod";
 
 const ICONS_MAP = {

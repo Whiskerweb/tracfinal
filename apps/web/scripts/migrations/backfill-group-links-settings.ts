@@ -2,8 +2,8 @@
 
 import { createId } from "@/lib/api/create-id";
 import { PartnerGroupAdditionalLink } from "@/lib/types";
-import { prisma } from "@dub/prisma";
-import { getDomainWithoutWWW } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { getDomainWithoutWWW } from "@traaaction/utils";
 import "dotenv-flow/config";
 
 // Step 1 of 2: Backfill partner groups with link settings

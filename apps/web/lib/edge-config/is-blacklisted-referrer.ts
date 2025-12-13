@@ -1,4 +1,4 @@
-import { getDomainWithoutWWW } from "@dub/utils";
+import { getDomainWithoutWWW } from "@traaaction/utils";
 import { get } from "@vercel/edge-config";
 
 export const isBlacklistedReferrer = async (referrer: string | null) => {

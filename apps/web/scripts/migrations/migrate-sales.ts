@@ -1,6 +1,6 @@
 import { createId } from "@/lib/api/create-id";
-import { prisma } from "@dub/prisma";
-import { EventType } from "@dub/prisma/client";
+import { prisma } from "@traaaction/prisma";
+import { EventType } from "@traaaction/prisma/client";
 import "dotenv-flow/config";
 
 async function main() {

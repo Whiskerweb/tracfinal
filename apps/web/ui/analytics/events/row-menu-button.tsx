@@ -1,6 +1,6 @@
-import { Button, Icon, Popover, useCopyToClipboard } from "@dub/ui";
-import { Copy, Dots } from "@dub/ui/icons";
-import { cn } from "@dub/utils";
+import { Button, Icon, Popover, useCopyToClipboard } from "@traaaction/ui";
+import { Copy, Dots } from "@traaaction/ui/icons";
+import { cn } from "@traaaction/utils";
 import { Row } from "@tanstack/react-table";
 import { Command } from "cmdk";
 import { useState } from "react";

@@ -3,7 +3,7 @@
  * Usage: npx tsx scripts/get-workspace-url.ts [email]
  */
 
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 
 async function getWorkspaceUrl(userEmail?: string) {
   if (!userEmail) {

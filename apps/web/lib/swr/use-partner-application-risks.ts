@@ -1,6 +1,6 @@
 import { FRAUD_RULES } from "@/lib/api/fraud/constants";
 import { ExtendedFraudRuleType, FraudSeverity } from "@/lib/types";
-import { fetcher } from "@dub/utils";
+import { fetcher } from "@traaaction/utils";
 import { useMemo } from "react";
 import useSWR from "swr";
 import useWorkspace from "./use-workspace";

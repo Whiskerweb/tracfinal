@@ -1,4 +1,4 @@
-import { constructMetadata } from "@dub/utils";
+import { constructMetadata } from "@traaaction/utils";
 import PlaceholderContent from "./placeholder";
 
 export const revalidate = false; // cache indefinitely

@@ -1,4 +1,4 @@
-import { getSearchParams, nanoid } from "@dub/utils";
+import { getSearchParams, nanoid } from "@traaaction/utils";
 import { z } from "zod";
 import { redis } from "../upstash";
 

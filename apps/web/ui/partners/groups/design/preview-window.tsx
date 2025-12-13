@@ -1,5 +1,5 @@
-import { buttonVariants, Copy, useCopyToClipboard } from "@dub/ui";
-import { cn, getPrettyUrl } from "@dub/utils";
+import { buttonVariants, Copy, useCopyToClipboard } from "@traaaction/ui";
+import { cn, getPrettyUrl } from "@traaaction/utils";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { PropsWithChildren, ReactNode, RefObject } from "react";

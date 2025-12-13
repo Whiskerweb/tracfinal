@@ -1,8 +1,8 @@
 import {
   LOCALHOST_IP,
   REDIRECTION_QUERY_PARAM,
-} from "@dub/utils/src/constants";
-import { getUrlFromStringIfValid } from "@dub/utils/src/functions";
+} from "@traaaction/utils/src/constants";
+import { getUrlFromStringIfValid } from "@traaaction/utils/src/functions";
 import { ipAddress } from "@vercel/functions";
 import { NextRequest, userAgent } from "next/server";
 import { isGooglePlayStoreUrl } from "./is-google-play-store-url";

@@ -13,8 +13,8 @@ import {
   Grid,
   Link4,
   Sheet,
-} from "@dub/ui";
-import { cn, OG_AVATAR_URL } from "@dub/utils";
+} from "@traaaction/ui";
+import { cn, OG_AVATAR_URL } from "@traaaction/utils";
 import { useAction } from "next-safe-action/hooks";
 import Link from "next/link";
 import { Dispatch, SetStateAction, useState } from "react";

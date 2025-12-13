@@ -18,8 +18,8 @@ import {
   usePagination,
   useRouterStuff,
   useTable,
-} from "@dub/ui";
-import { Globe, Magnifier } from "@dub/ui/icons";
+} from "@traaaction/ui";
+import { Globe, Magnifier } from "@traaaction/ui/icons";
 import {
   CONTINENTS,
   COUNTRIES,
@@ -31,7 +31,7 @@ import {
   formatDateTimeSmart,
   getApexDomain,
   getPrettyUrl,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { Cell, ColumnDef } from "@tanstack/react-table";
 import { Link2 } from "lucide-react";
 import Link from "next/link";

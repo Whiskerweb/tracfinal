@@ -1,5 +1,5 @@
-{
-  "id": "dub.co",
+﻿{
+  "id": "traaaction.com",
   "version": "0.0.18",
   "name": "Dub Partners",
   "icon": "./stripe-icon.png",
@@ -67,10 +67,10 @@
     ],
     "content_security_policy": {
       "connect-src": [
-        "https://api.dub.co/oauth/",
-        "https://api-staging.dub.co/oauth/",
-        "https://api.dub.co/stripe/integration",
-        "https://api-staging.dub.co/stripe/integration"
+        "https://api.traaaction.com/oauth/",
+        "https://api-staging.traaaction.com/oauth/",
+        "https://api.traaaction.com/stripe/integration",
+        "https://api-staging.traaaction.com/stripe/integration"
       ],
       "image-src": null,
       "purpose": ""
@@ -80,8 +80,8 @@
     "type": "settings"
   },
   "allowed_redirect_uris": [
-    "https://app.dub.co/api/stripe/integration/callback",
-    "https://preview.dub.co/api/stripe/integration/callback"
+    "https://app.traaaction.com/api/stripe/integration/callback",
+    "https://preview.traaaction.com/api/stripe/integration/callback"
   ],
   "stripe_api_access_type": "oauth",
   "distribution_type": "public",

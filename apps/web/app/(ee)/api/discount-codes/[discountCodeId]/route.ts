@@ -1,9 +1,9 @@
-import { recordAuditLog } from "@/lib/api/audit-logs/record-audit-log";
+﻿import { recordAuditLog } from "@/lib/api/audit-logs/record-audit-log";
 import { queueDiscountCodeDeletion } from "@/lib/api/discounts/queue-discount-code-deletion";
-import { DubApiError } from "@/lib/api/errors";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { withWorkspace } from "@/lib/auth";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
@@ -20,14 +20,14 @@ export const DELETE = withWorkspace(
     });
 
     if (!discountCode || !discountCode.discountId) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         message: `Discount code (${discountCodeId}) not found.`,
         code: "bad_request",
       });
     }
 
     if (discountCode.programId !== programId) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         message: `Discount code (${discountCodeId}) is not associated with the program.`,
         code: "bad_request",
       });

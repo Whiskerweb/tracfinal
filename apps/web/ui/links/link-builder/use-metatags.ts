@@ -2,7 +2,7 @@ import {
   LinkFormData,
   useLinkBuilderContext,
 } from "@/ui/links/link-builder/link-builder-provider";
-import { getUrlWithoutUTMParams, truncate } from "@dub/utils";
+import { getUrlWithoutUTMParams, truncate } from "@traaaction/utils";
 import { useEffect } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 import { useDebounce } from "use-debounce";

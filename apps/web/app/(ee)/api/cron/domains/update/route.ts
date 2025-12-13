@@ -8,9 +8,9 @@ import { includeProgramEnrollment } from "@/lib/api/links/include-program-enroll
 import { includeTags } from "@/lib/api/links/include-tags";
 import { verifyQstashSignature } from "@/lib/cron/verify-qstash";
 import { recordLink } from "@/lib/tinybird";
-import { prisma } from "@dub/prisma";
-import { Link } from "@dub/prisma/client";
-import { linkConstructorSimple } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { Link } from "@traaaction/prisma/client";
+import { linkConstructorSimple } from "@traaaction/utils";
 import { logAndRespond } from "../../utils";
 
 export const dynamic = "force-dynamic";
@@ -95,7 +95,7 @@ export async function POST(req: Request) {
     await Promise.allSettled([
       // update the `shortLink` field for each of the short links
       updateShortLinks(updatedLinks),
-      // record new link values in Tinybird (dub_links_metadata)
+      // record new link values in Tinybird (traaaction_links_metadata)
       recordLink(updatedLinks),
       // expire the redis cache for the old links
       linkCache.expireMany(linksToUpdate),

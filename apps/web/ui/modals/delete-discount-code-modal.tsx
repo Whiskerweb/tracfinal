@@ -1,8 +1,8 @@
 import { mutatePrefix } from "@/lib/swr/mutate";
 import { useApiMutation } from "@/lib/swr/use-api-mutation";
 import { DiscountCodeProps } from "@/lib/types";
-import { Button, Modal, useMediaQuery } from "@dub/ui";
-import { Tag } from "@dub/ui/icons";
+import { Button, Modal, useMediaQuery } from "@traaaction/ui";
+import { Tag } from "@traaaction/ui/icons";
 import { FormEvent } from "react";
 import { toast } from "sonner";
 

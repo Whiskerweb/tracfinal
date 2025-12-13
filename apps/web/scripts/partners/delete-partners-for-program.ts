@@ -1,4 +1,4 @@
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import "dotenv-flow/config";
 import { bulkDeleteLinks } from "../../lib/api/links/bulk-delete-links";
 

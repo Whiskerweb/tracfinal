@@ -1,5 +1,5 @@
-import { Tooltip } from "@dub/ui";
-import { DUB_TRUSTED_BADGE } from "@dub/utils";
+﻿import { Tooltip } from "@traaaction/ui";
+import { Traaaction_TRUSTED_BADGE } from "@traaaction/utils";
 
 export function TrustedPartnerBadge() {
   return (
@@ -16,7 +16,7 @@ export function TrustedPartnerBadge() {
               Trusted Student {/* Traaaction: Changed "Partner" to "Student" */}
             </span>
             <span className="text-sm font-normal text-neutral-600">
-              This student is a top-performer and trusted on Traaaction. {/* Traaaction: Changed "partner" and "Dub Partner Network" */}
+              This student is a top-performer and trusted on Traaaction. {/* Traaaction: Changed "partner" and "Traaaction Partner Network" */}
             </span>
           </div>
         </div>

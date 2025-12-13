@@ -1,7 +1,7 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { withWorkspace } from "@/lib/auth";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { NextResponse } from "next/server";
 
 export const GET = withWorkspace(async ({ workspace, params }) => {
@@ -17,7 +17,7 @@ export const GET = withWorkspace(async ({ workspace, params }) => {
   });
 
   if (!application || application.programId !== programId) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message: `Application ${params.applicationId} not found.`,
     });

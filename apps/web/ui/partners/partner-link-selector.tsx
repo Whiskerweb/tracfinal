@@ -2,9 +2,9 @@ import useLink from "@/lib/swr/use-link";
 import useLinks from "@/lib/swr/use-links";
 import useProgram from "@/lib/swr/use-program";
 import { LinkProps } from "@/lib/types";
-import { Combobox, LinkLogo, Tooltip } from "@dub/ui";
-import { ArrowTurnRight2 } from "@dub/ui/icons";
-import { cn, getApexDomain, linkConstructor } from "@dub/utils";
+import { Combobox, LinkLogo, Tooltip } from "@traaaction/ui";
+import { ArrowTurnRight2 } from "@traaaction/ui/icons";
+import { cn, getApexDomain, linkConstructor } from "@traaaction/utils";
 import { ReactNode, useMemo, useState } from "react";
 import { useDebounce } from "use-debounce";
 

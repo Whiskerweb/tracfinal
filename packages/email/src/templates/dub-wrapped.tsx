@@ -1,5 +1,5 @@
-import { COUNTRIES, DUB_WORDMARK, smartTruncate } from "@dub/utils";
-import { nFormatter } from "@dub/utils/src/functions";
+import { COUNTRIES, DUB_WORDMARK, smartTruncate } from "@traaaction/utils";
+import { nFormatter } from "@traaaction/utils/src/functions";
 import {
   Body,
   Column,

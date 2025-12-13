@@ -1,5 +1,5 @@
 {
-  "name": "@dub/ui",
+  "name": "@traaaction/ui",
   "description": "UI components for Dub",
   "version": "0.2.67",
   "sideEffects": false,
@@ -38,8 +38,8 @@
     "react-dom": "19.1.1"
   },
   "devDependencies": {
-    "@dub/tailwind-config": "workspace:*",
-    "@dub/utils": "workspace:*",
+    "@traaaction/tailwind-config": "workspace:*",
+    "@traaaction/utils": "workspace:*",
     "@types/d3-array": "^3.2.1",
     "@types/js-cookie": "^3.0.6",
     "@types/react": "^19.1.14",
@@ -111,7 +111,7 @@
     "vaul": "^1.1.2"
   },
   "author": "Steven Tey <stevensteel97@gmail.com>",
-  "homepage": "https://dub.co",
+  "homepage": "https://traaaction.com",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/dubinc/dub.git"
@@ -121,7 +121,7 @@
   },
   "keywords": [
     "dub",
-    "dub.co",
+    "traaaction.com",
     "ui"
   ],
   "publishConfig": {

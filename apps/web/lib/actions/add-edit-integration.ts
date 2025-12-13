@@ -1,7 +1,7 @@
 "use server";
 
-import { prisma } from "@dub/prisma";
-import { DUB_WORKSPACE_ID, nanoid, R2_URL } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { DUB_WORKSPACE_ID, nanoid, R2_URL } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { createId } from "../api/create-id";
 import { deleteScreenshots } from "../integrations/utils";

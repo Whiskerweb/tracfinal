@@ -1,5 +1,5 @@
-import { getAnalytics } from "@/lib/analytics/get-analytics";
-import { DubApiError } from "@/lib/api/errors";
+﻿import { getAnalytics } from "@/lib/analytics/get-analytics";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { getProgramEnrollmentOrThrow } from "@/lib/api/programs/get-program-enrollment-or-throw";
 import { withPartnerProfile } from "@/lib/auth/partner";
 import { MAX_PARTNER_LINKS_FOR_LOCAL_FILTERING } from "@/lib/constants/partner-profile";
@@ -28,7 +28,7 @@ export const GET = withPartnerProfile(
 
     if (linkId) {
       if (!links.some((link) => link.id === linkId)) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "not_found",
           message: "Link not found",
         });
@@ -38,7 +38,7 @@ export const GET = withPartnerProfile(
         (link) => link.domain === domain && link.key === key,
       );
       if (!foundLink) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "not_found",
           message: "Link not found",
         });

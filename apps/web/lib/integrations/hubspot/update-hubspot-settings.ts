@@ -1,8 +1,8 @@
 "use server";
 
 import { authActionClient } from "@/lib/actions/safe-action";
-import { prisma } from "@dub/prisma";
-import { HUBSPOT_INTEGRATION_ID } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { HUBSPOT_INTEGRATION_ID } from "@traaaction/utils";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { hubSpotSettingsSchema } from "./schema";

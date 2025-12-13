@@ -1,6 +1,6 @@
-import { prisma } from "@dub/prisma";
-import { Program } from "@dub/prisma/client";
-import { nanoid } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { Program } from "@traaaction/prisma/client";
+import { nanoid } from "@traaaction/utils";
 import { createId } from "../api/create-id";
 import { bulkCreateLinks } from "../api/links";
 import { logImportError } from "../tinybird/log-import-error";

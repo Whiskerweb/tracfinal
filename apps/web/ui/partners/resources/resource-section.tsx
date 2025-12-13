@@ -1,7 +1,7 @@
 "use client";
 
-import { AnimatedSizeContainer, Button, LoadingSpinner } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { AnimatedSizeContainer, Button, LoadingSpinner } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { PropsWithChildren } from "react";
 
 export function ResourceSection({

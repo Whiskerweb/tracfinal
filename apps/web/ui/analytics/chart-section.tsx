@@ -1,12 +1,12 @@
-import { EventType } from "@/lib/analytics/types";
+﻿import { EventType } from "@/lib/analytics/types";
 import useWorkspace from "@/lib/swr/use-workspace";
 import {
   BlurImage,
   buttonVariants,
   ToggleGroup,
   useRouterStuff,
-} from "@dub/ui";
-import { cn } from "@dub/utils";
+} from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { Play } from "lucide-react";
 import Link from "next/link";
 import { useContext, useMemo } from "react";
@@ -172,7 +172,7 @@ function ConversionTrackingPaywall() {
         </h2>
         <p className="mt-4 max-w-sm text-center text-sm text-neutral-500">
           Want to see how your clicks are converting to revenue? Upgrade to our
-          Business Plan and start tracking conversion events with Dub.{" "}
+          Business Plan and start tracking conversion events with Traaaction.{" "}
           <Link
             href="https://d.to/conversions"
             target="_blank"

@@ -1,4 +1,4 @@
-import { Footer, Nav, NavMobile } from "@dub/ui";
+import { Footer, Nav, NavMobile } from "@traaaction/ui";
 
 export default function CustomDomainLayout({
   children,

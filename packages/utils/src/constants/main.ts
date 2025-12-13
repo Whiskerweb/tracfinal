@@ -1,4 +1,4 @@
-// Traaaction: support for Traaaction domains with Dub fallbacks
+﻿// Traaaction: support for Traaaction domains with Dub fallbacks
 export const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || "Traaaction";
 
 export const SHORT_DOMAIN =
@@ -11,8 +11,8 @@ export const APP_HOSTNAMES = new Set([
   "app.traaaction.com",
   "traaaction.com",
   // Dub legacy domains
-  "app.dub.co",
-  "dub.co",
+  "app.traaaction.com",
+  "traaaction.com",
   "localhost:8888",
   "localhost",
 ]);
@@ -60,7 +60,7 @@ export const PARTNERS_HOSTNAMES = new Set([
   // Explicit Traaaction domain support
   process.env.NEXT_PUBLIC_PARTNERS_APP_DOMAIN || "partners.traaaction.com",
   // Dub legacy domain
-  "partners.dub.co",
+  "partners.traaaction.com",
   "partners.localhost:8888",
   "partners.localhost",
 ]);

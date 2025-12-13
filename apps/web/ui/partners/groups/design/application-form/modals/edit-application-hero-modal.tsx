@@ -7,7 +7,7 @@ import {
   Modal,
   useEnterSubmit,
   useMediaQuery,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import {
   Dispatch,
   SetStateAction,

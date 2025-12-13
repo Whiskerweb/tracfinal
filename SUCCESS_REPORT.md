@@ -243,7 +243,7 @@ apiHost: "https://api.traaaction.com"
    - Vérifier les logs dans la console
    - Inspecter les cookies créés
 
-2. **Avec Next.js** (quand @dub/utils fixé) :
+2. **Avec Next.js** (quand @traaaction/utils fixé) :
    - Lancer `pnpm dev`
    - Vérifier intégration React
    - Tester avec vraie API
@@ -395,7 +395,7 @@ Créer un SDK analytics **indépendant de Dub.co** pour Traaaction.
 ### Prochaines Étapes
 
 1. ⏳ Tester tous les boutons de l'interface
-2. ⏳ Fixer @dub/utils (optionnel)
+2. ⏳ Fixer @traaaction/utils (optionnel)
 3. ⏳ Déployer en production
 4. ⏳ Intégration Shopify App
 

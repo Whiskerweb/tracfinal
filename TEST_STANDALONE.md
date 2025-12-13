@@ -11,7 +11,7 @@
 ### Problème
 
 - ❌ Next.js trop lourd (charge à l'infini)
-- ❌ Erreur `@dub/utils` bloque la compilation
+- ❌ Erreur `@traaaction/utils` bloque la compilation
 - ❌ Monorepo complexe à débugger en local
 
 ### Solution
@@ -299,7 +299,7 @@ serve -p 3000
 
 **Next steps** :
 1. Intégrer dans React (apps/web/app/providers.tsx) ✅ Déjà fait
-2. Fixer l'erreur @dub/utils (optionnel pour prod)
+2. Fixer l'erreur @traaaction/utils (optionnel pour prod)
 3. Déployer en production
 
 ### Si le test standalone échoue ❌

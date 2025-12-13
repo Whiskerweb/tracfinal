@@ -7,7 +7,7 @@ import {
   FraudEventsCountByPartner,
 } from "@/lib/types";
 import { ButtonLink } from "@/ui/placeholders/button-link";
-import { ShieldKeyhole } from "@dub/ui";
+import { ShieldKeyhole } from "@traaaction/ui";
 import { useParams } from "next/navigation";
 
 export function PartnerApplicationFraudBanner({

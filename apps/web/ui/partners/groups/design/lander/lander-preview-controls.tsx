@@ -3,8 +3,8 @@
 import { generateLanderAction } from "@/lib/actions/partners/generate-lander";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { programLanderSchema } from "@/lib/zod/schemas/program-lander";
-import { Button, LoadingSpinner, Sparkle3 } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Button, LoadingSpinner, Sparkle3 } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
 import { useWatch } from "react-hook-form";

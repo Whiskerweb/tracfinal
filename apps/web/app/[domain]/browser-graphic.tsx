@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 
 export function BrowserGraphic({ domain }: { domain: string }) {
   return (

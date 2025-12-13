@@ -1,4 +1,4 @@
-import { DubApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { TraaactionApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { withAxiom } from "@/lib/axiom/server";
 import { hubSpotOAuthProvider } from "@/lib/integrations/hubspot/oauth";
 import {
@@ -7,7 +7,7 @@ import {
 } from "@/lib/integrations/hubspot/schema";
 import { trackHubSpotLeadEvent } from "@/lib/integrations/hubspot/track-lead";
 import { trackHubSpotSaleEvent } from "@/lib/integrations/hubspot/track-sale";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import crypto from "crypto";
 import { NextResponse } from "next/server";
 
@@ -21,14 +21,14 @@ export const POST = withAxiom(async (req) => {
 
     // Verify webhook signature
     if (!signature) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: "Missing X-HubSpot-Signature header.",
       });
     }
 
     if (!HUBSPOT_CLIENT_SECRET) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "internal_server_error",
         message: "Missing HUBSPOT_CLIENT_SECRET environment variable.",
       });
@@ -43,7 +43,7 @@ export const POST = withAxiom(async (req) => {
 
     // Compare with provided signature
     if (signature !== expectedHash) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "unauthorized",
         message: "Invalid webhook signature.",
       });

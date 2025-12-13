@@ -1,7 +1,7 @@
-import { PartnerGroupAdditionalLink } from "@/lib/types";
-import { getUrlObjFromString } from "@dub/utils";
+﻿import { PartnerGroupAdditionalLink } from "@/lib/types";
+import { getUrlObjFromString } from "@traaaction/utils";
 import { PartnerGroup } from "@prisma/client";
-import { DubApiError } from "../errors";
+import { TraaactionApiError } from "../errors";
 
 export const validatePartnerLinkUrl = ({
   group,
@@ -17,7 +17,7 @@ export const validatePartnerLinkUrl = ({
   const additionalLinks = group.additionalLinks as PartnerGroupAdditionalLink[];
 
   if (!additionalLinks) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message: "You cannot create additional links for this program.",
     });
@@ -35,7 +35,7 @@ export const validatePartnerLinkUrl = ({
   });
 
   if (!additionalLink) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message: `The provided URL's domain (${urlHostname}) does not match the program's link domains.`,
     });
@@ -48,7 +48,7 @@ export const validatePartnerLinkUrl = ({
 
   // else, for exact mode, we need to check if the path matches too
   if (additionalLink.path !== `${urlPathname}${urlSearch}`) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message: `The provided URL does not match the URL configured for this program.`,
     });

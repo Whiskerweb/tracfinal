@@ -16,7 +16,7 @@ import {
   Tooltip,
   TooltipContent,
   useInViewport,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import {
   AppleLogo,
   ArrowRight,
@@ -30,7 +30,7 @@ import {
   InputPassword,
   Robot,
   SquareChart,
-} from "@dub/ui/icons";
+} from "@traaaction/ui/icons";
 import {
   cn,
   getApexDomain,
@@ -38,7 +38,7 @@ import {
   isDubDomain,
   linkConstructor,
   timeAgo,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import * as HoverCard from "@radix-ui/react-hover-card";
 import { Mail } from "lucide-react";
 import Link from "next/link";

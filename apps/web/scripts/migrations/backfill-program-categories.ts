@@ -1,6 +1,6 @@
 import { anthropic } from "@ai-sdk/anthropic";
-import { prisma } from "@dub/prisma";
-import { Category } from "@dub/prisma/client";
+import { prisma } from "@traaaction/prisma";
+import { Category } from "@traaaction/prisma/client";
 import FireCrawlApp from "@mendable/firecrawl-js";
 import { generateObject } from "ai";
 import "dotenv-flow/config";

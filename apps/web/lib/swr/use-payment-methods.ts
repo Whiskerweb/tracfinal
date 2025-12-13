@@ -1,4 +1,4 @@
-import { fetcher } from "@dub/utils";
+import { fetcher } from "@traaaction/utils";
 import Stripe from "stripe";
 import useSWR from "swr";
 import useWorkspace from "./use-workspace";

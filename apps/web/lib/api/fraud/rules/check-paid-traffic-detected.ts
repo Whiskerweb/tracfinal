@@ -1,5 +1,5 @@
 import { FraudEventContext, PaidTrafficPlatform } from "@/lib/types";
-import { getSearchParams } from "@dub/utils";
+import { getSearchParams } from "@traaaction/utils";
 import { z } from "zod";
 import {
   PAID_TRAFFIC_PLATFORMS,

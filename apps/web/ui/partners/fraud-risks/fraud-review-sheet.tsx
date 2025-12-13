@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { FRAUD_RULES_BY_TYPE } from "@/lib/api/fraud/constants";
 import { fraudEventGroupProps } from "@/lib/types";
@@ -15,9 +15,9 @@ import {
   buttonVariants,
   useKeyboardShortcut,
   useRouterStuff,
-} from "@dub/ui";
-import { OG_AVATAR_URL, cn, formatDateTime } from "@dub/utils";
-import { useResolveFraudEventsModal } from "app/app.dub.co/(dashboard)/[slug]/(ee)/program/fraud/resolve-fraud-events-modal";
+} from "@traaaction/ui";
+import { OG_AVATAR_URL, cn, formatDateTime } from "@traaaction/utils";
+import { useResolveFraudEventsModal } from "app/app.traaaction.com/(dashboard)/[slug]/(ee)/program/fraud/resolve-fraud-events-modal";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Dispatch, SetStateAction, useState } from "react";

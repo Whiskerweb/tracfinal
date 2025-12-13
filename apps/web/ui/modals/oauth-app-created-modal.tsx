@@ -1,6 +1,6 @@
 import useWorkspace from "@/lib/swr/use-workspace";
 import { OAuthAppWithClientSecret } from "@/lib/types";
-import { Button, Copy, Modal, Tick, useCopyToClipboard } from "@dub/ui";
+import { Button, Copy, Modal, Tick, useCopyToClipboard } from "@traaaction/ui";
 import { useRouter } from "next/navigation";
 import {
   Dispatch,

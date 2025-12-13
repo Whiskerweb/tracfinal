@@ -8,7 +8,7 @@ import {
   ProgramSheetAccordionItem,
   ProgramSheetAccordionTrigger,
 } from "@/ui/partners/program-sheet-accordion";
-import { Button, useRouterStuff } from "@dub/ui";
+import { Button, useRouterStuff } from "@traaaction/ui";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {

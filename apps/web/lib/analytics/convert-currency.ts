@@ -1,4 +1,4 @@
-import { isZeroDecimalCurrency } from "@dub/utils";
+import { isZeroDecimalCurrency } from "@traaaction/utils";
 import { redis } from "../upstash/redis";
 
 export const convertCurrency = async ({

@@ -1,8 +1,8 @@
-import { VALID_ANALYTICS_ENDPOINTS } from "@/lib/analytics/constants";
+﻿import { VALID_ANALYTICS_ENDPOINTS } from "@/lib/analytics/constants";
 import { getAnalytics } from "@/lib/analytics/get-analytics";
 import { getFolderIdsToFilter } from "@/lib/analytics/get-folder-ids-to-filter";
 import { getDomainOrThrow } from "@/lib/api/domains/get-domain-or-throw";
-import { DubApiError } from "@/lib/api/errors";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { getLinkOrThrow } from "@/lib/api/links/get-link-or-throw";
 import { throwIfClicksUsageExceeded } from "@/lib/api/links/usage-checks";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
@@ -15,7 +15,7 @@ import {
   analyticsPathParamsSchema,
   analyticsQuerySchema,
 } from "@/lib/zod/schemas/analytics";
-import { Link } from "@dub/prisma/client";
+import { Link } from "@traaaction/prisma/client";
 import { NextResponse } from "next/server";
 
 // GET /api/analytics – get analytics
@@ -57,7 +57,7 @@ export const GET = withWorkspace(
     if (programId) {
       const workspaceProgramId = getDefaultProgramIdOrThrow(workspace);
       if (programId !== workspaceProgramId) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "forbidden",
           message: `Program ${programId} does not belong to workspace ${prefixWorkspaceId(workspace.id)}.`,
         });

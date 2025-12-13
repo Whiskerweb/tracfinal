@@ -1,7 +1,7 @@
-import { prisma } from "@dub/prisma";
-import { DUB_WORKSPACE_ID, isDubDomain } from "@dub/utils";
+﻿import { prisma } from "@traaaction/prisma";
+import { DUB_WORKSPACE_ID, isDubDomain } from "@traaaction/utils";
 import { Project } from "@prisma/client";
-import { DubApiError } from "../errors";
+import { TraaactionApiError } from "../errors";
 import { prefixWorkspaceId } from "../workspaces/workspace-id";
 
 export const getDomainOrThrow = async ({
@@ -21,7 +21,7 @@ export const getDomainOrThrow = async ({
   });
 
   if (!domainRecord) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message: `Domain ${domain} not found.`,
     });
@@ -36,13 +36,13 @@ export const getDomainOrThrow = async ({
   */
   if (isDubDomain(domain)) {
     if (dubDomainChecks && workspace.id !== DUB_WORKSPACE_ID) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
         message: `Domain ${domain} does not belong to workspace ${prefixWorkspaceId(workspace.id)}.`,
       });
     }
   } else if (domainRecord.projectId !== workspace.id) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "forbidden",
       message: `Domain ${domain} does not belong to workspace ${prefixWorkspaceId(workspace.id)}.`,
     });

@@ -22,9 +22,9 @@ import {
   TikTok,
   Twitter,
   YouTube,
-} from "@dub/ui";
-import { getPrettyUrl, nFormatter } from "@dub/utils";
-import { cn } from "@dub/utils/src/functions";
+} from "@traaaction/ui";
+import { getPrettyUrl, nFormatter } from "@traaaction/utils";
+import { cn } from "@traaaction/utils/src/functions";
 import { useAction } from "next-safe-action/hooks";
 import { useRouter } from "next/navigation";
 import { forwardRef, ReactNode, useCallback, useMemo, useState } from "react";

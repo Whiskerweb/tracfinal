@@ -1,4 +1,4 @@
-import { textFetcher } from "@dub/utils";
+import { textFetcher } from "@traaaction/utils";
 import useSWR, { SWRConfiguration } from "swr";
 
 export default function useGuide(guideKey: string, swrOpts?: SWRConfiguration) {

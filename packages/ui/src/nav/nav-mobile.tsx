@@ -1,6 +1,6 @@
-"use client";
+﻿"use client";
 
-import { APP_DOMAIN, cn, createHref, fetcher } from "@dub/utils";
+import { APP_DOMAIN, cn, createHref, fetcher } from "@traaaction/utils";
 import { ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -47,7 +47,7 @@ export function NavMobile({
   theme?: NavTheme;
   staticDomain?: string;
 }) {
-  let { domain = "dub.co" } = useParams() as { domain: string };
+  let { domain = "traaaction.com" } = useParams() as { domain: string };
   if (staticDomain) {
     domain = staticDomain;
   }
@@ -63,7 +63,7 @@ export function NavMobile({
   }, [open]);
 
   const { data: session, isLoading } = useSWR(
-    domain.endsWith("dub.co") && "/api/auth/session",
+    domain.endsWith("traaaction.com") && "/api/auth/session",
     fetcher,
     {
       dedupingInterval: 60000,
@@ -167,7 +167,7 @@ const MobileNavItem = ({
   childItems?: NavItemChildren;
   setOpen: (open: boolean) => void;
 }) => {
-  const { domain = "dub.co" } = useParams() as { domain: string };
+  const { domain = "traaaction.com" } = useParams() as { domain: string };
   const [expanded, setExpanded] = useState(false);
 
   if (childItems) {
@@ -245,7 +245,7 @@ const ChildItem = ({
   setOpen: (open: boolean) => void;
   size?: "normal" | "small";
 }) => {
-  const { domain = "dub.co" } = useParams() as { domain: string };
+  const { domain = "traaaction.com" } = useParams() as { domain: string };
 
   const SpecialIcon = specialIcons?.[title];
 

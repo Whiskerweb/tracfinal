@@ -1,8 +1,8 @@
-import { DubApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { TraaactionApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { withAxiom } from "@/lib/axiom/server";
 import { ratelimit } from "@/lib/upstash";
-import { prisma } from "@dub/prisma";
-import { getSearchParams } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { getSearchParams } from "@traaaction/utils";
 import { Project } from "@prisma/client";
 import { headers } from "next/headers";
 import { COMMON_CORS_HEADERS } from "../api/cors";
@@ -49,15 +49,15 @@ export const withPublishableKey = (
         const authorizationHeader = requestHeaders.get("Authorization");
         if (authorizationHeader) {
           if (!authorizationHeader.includes("Bearer ")) {
-            throw new DubApiError({
+            throw new TraaactionApiError({
               code: "bad_request",
               message: "Invalid or missing publishable key.",
             });
           }
 
           const publishableKey = authorizationHeader.replace("Bearer ", "");
-          if (!publishableKey.startsWith("dub_pk_")) {
-            throw new DubApiError({
+          if (!publishableKey.startsWith("traaaction_pk_")) {
+            throw new TraaactionApiError({
               code: "bad_request",
               message: "Invalid or missing publishable key.",
             });
@@ -74,7 +74,7 @@ export const withPublishableKey = (
           responseHeaders.set("X-RateLimit-Reset", reset.toString());
 
           if (!success) {
-            throw new DubApiError({
+            throw new TraaactionApiError({
               code: "rate_limit_exceeded",
               message: "Too many requests.",
             });
@@ -87,14 +87,14 @@ export const withPublishableKey = (
           });
 
           if (!workspace) {
-            throw new DubApiError({
+            throw new TraaactionApiError({
               code: "unauthorized",
               message: "Invalid publishable key.",
             });
           }
 
           if (!requiredPlan.includes(workspace.plan)) {
-            throw new DubApiError({
+            throw new TraaactionApiError({
               code: "forbidden",
               message: "Unauthorized: Need higher plan.",
             });
@@ -103,7 +103,7 @@ export const withPublishableKey = (
           const searchParams = getSearchParams(req.url);
           return await handler({ req, params, searchParams, workspace });
         } else {
-          throw new DubApiError({
+          throw new TraaactionApiError({
             code: "unauthorized",
             message: "Missing publishable key.",
           });

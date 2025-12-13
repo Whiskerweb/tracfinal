@@ -1,5 +1,5 @@
 import { createPlainThread } from "@/lib/plain";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { waitUntil } from "@vercel/functions";
 import { z } from "zod";
 

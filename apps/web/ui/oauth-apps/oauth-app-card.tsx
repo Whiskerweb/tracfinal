@@ -1,7 +1,7 @@
 import useWorkspace from "@/lib/swr/use-workspace";
 import { OAuthAppProps } from "@/lib/types";
-import { BlurImage, TokenAvatar } from "@dub/ui";
-import { formatDate } from "@dub/utils";
+import { BlurImage, TokenAvatar } from "@traaaction/ui";
+import { formatDate } from "@traaaction/utils";
 import Link from "next/link";
 
 export default function OAuthAppCard(oAuthApp: OAuthAppProps) {

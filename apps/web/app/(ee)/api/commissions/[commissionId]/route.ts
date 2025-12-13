@@ -1,7 +1,7 @@
-import { convertCurrency } from "@/lib/analytics/convert-currency";
+﻿import { convertCurrency } from "@/lib/analytics/convert-currency";
 import { recordAuditLog } from "@/lib/api/audit-logs/record-audit-log";
 import { transformCustomerForCommission } from "@/lib/api/customers/transform-customer";
-import { DubApiError } from "@/lib/api/errors";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { syncTotalCommissions } from "@/lib/api/partners/sync-total-commissions";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { getProgramEnrollmentOrThrow } from "@/lib/api/programs/get-program-enrollment-or-throw";
@@ -13,7 +13,7 @@ import {
   CommissionEnrichedSchema,
   updateCommissionSchema,
 } from "@/lib/zod/schemas/commissions";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
@@ -35,14 +35,14 @@ export const PATCH = withWorkspace(
     });
 
     if (!commission) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: `Commission ${commissionId} not found.`,
       });
     }
 
     if (commission.status === "paid") {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: `Cannot update amount: Commission ${commissionId} has already been paid.`,
       });
@@ -58,7 +58,7 @@ export const PATCH = withWorkspace(
 
     if (amount || modifyAmount) {
       if (commission.type !== "sale") {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "bad_request",
           message: `Cannot update amount: Commission ${commissionId} is not a sale commission.`,
         });
@@ -102,7 +102,7 @@ export const PATCH = withWorkspace(
       });
 
       if (!reward) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "not_found",
           message: `No reward found for partner ${partner.id} in program ${programId}.`,
         });

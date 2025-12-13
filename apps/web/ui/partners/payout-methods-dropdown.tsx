@@ -4,13 +4,13 @@ import { generatePaypalOAuthUrl } from "@/lib/actions/partners/generate-paypal-o
 import { generateStripeAccountLink } from "@/lib/actions/partners/generate-stripe-account-link";
 import usePartnerProfile from "@/lib/swr/use-partner-profile";
 import { PartnerProps } from "@/lib/types";
-import { Button, MatrixLines, Paypal, Popover, StripeIcon } from "@dub/ui";
+import { Button, MatrixLines, Paypal, Popover, StripeIcon } from "@traaaction/ui";
 import {
   cn,
   CONNECT_SUPPORTED_COUNTRIES,
   fetcher,
   PAYPAL_SUPPORTED_COUNTRIES,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { ChevronsUpDown } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import { useRouter } from "next/navigation";

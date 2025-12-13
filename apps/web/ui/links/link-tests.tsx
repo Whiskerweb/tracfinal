@@ -1,6 +1,6 @@
 import useWorkspace from "@/lib/swr/use-workspace";
 import { ABTestVariantsSchema } from "@/lib/zod/schemas/links";
-import { fetcher } from "@dub/utils";
+import { fetcher } from "@traaaction/utils";
 import { motion } from "motion/react";
 import { memo, useMemo } from "react";
 import useSWR from "swr";

@@ -1,5 +1,5 @@
-import { validDateRangeForPlan } from "@/lib/analytics/utils";
-import { DubApiError } from "../../api/errors";
+﻿import { validDateRangeForPlan } from "@/lib/analytics/utils";
+import { TraaactionApiError } from "../../api/errors";
 
 export const assertValidDateRangeForPlan = (params: {
   plan?: string | null;
@@ -11,7 +11,7 @@ export const assertValidDateRangeForPlan = (params: {
   const result = validDateRangeForPlan(params);
 
   if (!result.valid) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "forbidden",
       message: result.message,
     });

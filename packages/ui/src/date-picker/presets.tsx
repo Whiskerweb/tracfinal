@@ -1,4 +1,4 @@
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { Command } from "cmdk";
 import { Lock } from "lucide-react";
 import { Tooltip } from "../tooltip";

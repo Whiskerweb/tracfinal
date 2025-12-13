@@ -1,4 +1,4 @@
-import { ClientOnly } from "@dub/ui";
+﻿import { ClientOnly } from "@traaaction/ui";
 import { PropsWithChildren, Suspense } from "react";
 
 export const AuthLayout = ({
@@ -19,9 +19,9 @@ export const AuthLayout = ({
       <div className="flex grow basis-0 flex-col justify-end">
         {showTerms && (
           <p className="px-20 py-8 text-center text-xs font-medium text-neutral-500 md:px-0">
-            By continuing, you agree to Dub&rsquo;s{" "}
+            By continuing, you agree to Traaaction&rsquo;s{" "}
             <a
-              href={`https://dub.co/legal/${showTerms === "app" ? "terms" : "partners"}`}
+              href={`https://traaaction.com/legal/${showTerms === "app" ? "terms" : "partners"}`}
               target="_blank"
               className="font-semibold text-neutral-600 hover:text-neutral-800"
             >
@@ -29,7 +29,7 @@ export const AuthLayout = ({
             </a>{" "}
             and{" "}
             <a
-              href="https://dub.co/legal/privacy"
+              href="https://traaaction.com/legal/privacy"
               target="_blank"
               className="font-semibold text-neutral-600 hover:text-neutral-800"
             >

@@ -1,12 +1,12 @@
-import { Session, hashToken } from "@/lib/auth";
+﻿import { Session, hashToken } from "@/lib/auth";
 import { PartnerProps } from "@/lib/types";
-import { sendEmail } from "@dub/email";
-import PartnerUserInvited from "@dub/email/templates/partner-user-invited";
-import { prisma } from "@dub/prisma";
-import { PARTNERS_DOMAIN, TWO_WEEKS_IN_SECONDS } from "@dub/utils";
+import { sendEmail } from "@traaaction/email";
+import PartnerUserInvited from "@traaaction/email/templates/partner-user-invited";
+import { prisma } from "@traaaction/prisma";
+import { PARTNERS_DOMAIN, TWO_WEEKS_IN_SECONDS } from "@traaaction/utils";
 import { PartnerRole } from "@prisma/client";
 import { randomBytes } from "crypto";
-import { DubApiError } from "../errors";
+import { TraaactionApiError } from "../errors";
 
 export async function invitePartnerUser({
   email,
@@ -33,7 +33,7 @@ export async function invitePartnerUser({
     });
   } catch (error) {
     if (error.code === "P2002") {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "conflict",
         message: "User has already been invited to this partner profile.",
       });

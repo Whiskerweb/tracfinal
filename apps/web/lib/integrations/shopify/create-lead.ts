@@ -1,13 +1,13 @@
-import { createId } from "@/lib/api/create-id";
-import { DubApiError } from "@/lib/api/errors";
+﻿import { createId } from "@/lib/api/create-id";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { includeTags } from "@/lib/api/links/include-tags";
 import { generateRandomName } from "@/lib/names";
 import { getClickEvent, recordLead } from "@/lib/tinybird";
 import { sendWorkspaceWebhook } from "@/lib/webhook/publish";
 import { transformLeadEventData } from "@/lib/webhook/transform";
 import { leadEventSchemaTB } from "@/lib/zod/schemas/leads";
-import { prisma } from "@dub/prisma";
-import { nanoid } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { nanoid } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { orderSchema } from "./schema";
 
@@ -38,7 +38,7 @@ export async function createShopifyLead({
   const clickData = await getClickEvent({ clickId });
 
   if (!clickData) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message: `Click event not found for clickId: ${clickId}`,
     });

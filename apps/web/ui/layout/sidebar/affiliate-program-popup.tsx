@@ -1,6 +1,6 @@
 "use client";
 
-import { BlurImage, Button } from "@dub/ui";
+import { BlurImage, Button } from "@traaaction/ui";
 import {
   arrow,
   autoUpdate,

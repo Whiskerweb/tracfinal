@@ -1,5 +1,5 @@
-import { InfoTooltip } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { InfoTooltip } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import { ReactNode } from "react";

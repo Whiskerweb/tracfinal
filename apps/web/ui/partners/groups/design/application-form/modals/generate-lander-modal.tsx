@@ -1,6 +1,6 @@
-import useProgram from "@/lib/swr/use-program";
+﻿import useProgram from "@/lib/swr/use-program";
 import { ProgramApplicationFormData } from "@/lib/types";
-import { Button, Modal, useEnterSubmit, useMediaQuery } from "@dub/ui";
+import { Button, Modal, useEnterSubmit, useMediaQuery } from "@traaaction/ui";
 import { Dispatch, SetStateAction } from "react";
 import { useForm } from "react-hook-form";
 
@@ -82,7 +82,7 @@ function GenerateLanderModalInner({
             <div className="mt-2 rounded-md shadow-sm">
               <input
                 type="text"
-                placeholder="https://dub.co"
+                placeholder="https://traaaction.com"
                 autoFocus={!isMobile}
                 className="block w-full rounded-md border-neutral-300 text-neutral-900 placeholder-neutral-400 focus:border-neutral-500 focus:outline-none focus:ring-neutral-500 sm:text-sm"
                 {...register("websiteUrl")}

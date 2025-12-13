@@ -1,5 +1,5 @@
-import { Button } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Button } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 
 export function ToggleSidePanelButton({
   side = "right",

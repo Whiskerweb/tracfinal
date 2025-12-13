@@ -1,8 +1,8 @@
 import { createId } from "@/lib/api/create-id";
 import { addDomainToVercel } from "@/lib/api/domains/add-domain-vercel";
 import { configureVercelNameservers } from "@/lib/api/domains/configure-vercel-nameservers";
-import { prisma } from "@dub/prisma";
-import { linkConstructorSimple } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { linkConstructorSimple } from "@traaaction/utils";
 import "dotenv-flow/config";
 
 async function main() {

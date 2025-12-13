@@ -1,6 +1,6 @@
-import { prisma } from "@dub/prisma";
-import { InstalledIntegration } from "@dub/prisma/client";
-import { APP_DOMAIN_WITH_NGROK } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { InstalledIntegration } from "@traaaction/prisma/client";
+import { APP_DOMAIN_WITH_NGROK } from "@traaaction/utils";
 import { OAuthProvider, OAuthProviderConfig } from "../oauth-provider";
 import { HubSpotAuthToken } from "../types";
 import { hubSpotAuthTokenSchema } from "./schema";

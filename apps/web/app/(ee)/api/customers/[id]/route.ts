@@ -1,6 +1,6 @@
-import { getCustomerOrThrow } from "@/lib/api/customers/get-customer-or-throw";
+﻿import { getCustomerOrThrow } from "@/lib/api/customers/get-customer-or-throw";
 import { transformCustomer } from "@/lib/api/customers/transform-customer";
-import { DubApiError } from "@/lib/api/errors";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { parseRequestBody } from "@/lib/api/utils";
 import { withWorkspace } from "@/lib/auth";
 import { isStored, storage } from "@/lib/storage";
@@ -10,8 +10,8 @@ import {
   getCustomersQuerySchema,
   updateCustomerBodySchema,
 } from "@/lib/zod/schemas/customers";
-import { prisma } from "@dub/prisma";
-import { nanoid, R2_URL } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { nanoid, R2_URL } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
@@ -137,13 +137,13 @@ export const PATCH = withWorkspace(
       );
     } catch (error) {
       if (error.code === "P2002") {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "conflict",
           message: "A customer with this external ID already exists.",
         });
       }
 
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "unprocessable_entity",
         message: error.message,
       });

@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { ACME_PROGRAM_ID, currencyFormatter } from "@dub/utils";
+﻿import { prisma } from "@traaaction/prisma";
+import { ACME_PROGRAM_ID, currencyFormatter } from "@traaaction/utils";
 import "dotenv-flow/config";
 import { queueBatchEmail } from "../lib/email/queue-batch-email";
 
@@ -13,7 +13,7 @@ async function main() {
   const res = await queueBatchEmail(
     [
       {
-        partner: { email: "steven@dub.co" },
+        partner: { email: "steven@traaaction.com" },
         id: "po_1234567890",
         amount: 10000,
         periodStart: new Date("2025-10-01"),

@@ -7,8 +7,8 @@ import { limiter } from "@/lib/cron/limiter";
 import { verifyQstashSignature } from "@/lib/cron/verify-qstash";
 import { storage } from "@/lib/storage";
 import { recordLink } from "@/lib/tinybird/record-link";
-import { prisma } from "@dub/prisma";
-import { R2_URL } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { R2_URL } from "@traaaction/utils";
 import { z } from "zod";
 
 export const dynamic = "force-dynamic";

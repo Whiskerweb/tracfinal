@@ -1,16 +1,16 @@
-import { linkCache } from "@/lib/api/links/cache";
+﻿import { linkCache } from "@/lib/api/links/cache";
 import { withAdmin } from "@/lib/auth";
 import { updateConfig } from "@/lib/edge-config";
 import { domainKeySchema } from "@/lib/zod/schemas/links";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import {
   LEGAL_USER_ID,
   LEGAL_WORKSPACE_ID,
   getDomainWithoutWWW,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { NextResponse } from "next/server";
 
-// DELETE /api/admin/links/ban – ban a dub.sh link by key
+// DELETE /api/admin/links/ban – ban a Traaaction.sh link by key
 export const DELETE = withAdmin(async ({ searchParams }) => {
   const { domain, key } = domainKeySchema.parse(searchParams);
 

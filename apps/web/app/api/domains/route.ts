@@ -1,8 +1,8 @@
-import { createId } from "@/lib/api/create-id";
+﻿import { createId } from "@/lib/api/create-id";
 import { addDomainToVercel } from "@/lib/api/domains/add-domain-vercel";
 import { transformDomain } from "@/lib/api/domains/transform-domain";
 import { validateDomain } from "@/lib/api/domains/utils";
-import { DubApiError } from "@/lib/api/errors";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { createLink, transformLink } from "@/lib/api/links";
 import { parseRequestBody } from "@/lib/api/utils";
 import { withWorkspace } from "@/lib/auth";
@@ -12,8 +12,8 @@ import {
   createDomainBodySchemaExtended,
   getDomainsQuerySchemaExtended,
 } from "@/lib/zod/schemas/domains";
-import { prisma } from "@dub/prisma";
-import { combineWords, DEFAULT_LINK_PROPS, nanoid } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { combineWords, DEFAULT_LINK_PROPS, nanoid } from "@traaaction/utils";
 import { Link, Prisma } from "@prisma/client";
 import { NextResponse } from "next/server";
 
@@ -121,7 +121,7 @@ export const POST = withWorkspace(
           ].filter(Boolean) as string[],
         );
 
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "forbidden",
           message: `You can only set ${proFeaturesString} on a Pro plan and above. Upgrade to Pro to use these features.`,
         });
@@ -131,7 +131,7 @@ export const POST = withWorkspace(
     const validDomain = await validateDomain(slug);
 
     if (validDomain.error && validDomain.code) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: validDomain.code,
         message: validDomain.error,
       });
@@ -167,7 +167,7 @@ export const POST = withWorkspace(
         });
 
         if (totalDomains >= workspace.domainsLimit) {
-          throw new DubApiError({
+          throw new TraaactionApiError({
             code: "exceeded_limit",
             message: exceededLimitError({
               plan: workspace.plan,

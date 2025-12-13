@@ -12,7 +12,7 @@ SQL >
           latitude,
           longitude,
           device
-        FROM dub_click_events_mv
+        FROM traaaction_click_events_mv
         WHERE 
           timestamp > now() - INTERVAL 5 MINUTE
           AND country != 'Unknown' AND city != 'Unknown' AND city != 'Ashburn'
@@ -33,7 +33,7 @@ SQL >
             latitude,
             longitude,
             device
-        FROM dub_lead_events_mv
+        FROM traaaction_lead_events_mv
         WHERE
             timestamp > now() - INTERVAL 12 HOUR
             AND country != 'Unknown'
@@ -60,7 +60,7 @@ SQL >
             round(
                 amount * arrayElement([0.3, 0.4, 0.5], 1 + (toUnixTimestamp(timestamp) % 3))
             ) as commission
-        FROM dub_sale_events_mv
+        FROM traaaction_sale_events_mv
         WHERE
             timestamp > now() - INTERVAL 12 HOUR
             AND country != 'Unknown'

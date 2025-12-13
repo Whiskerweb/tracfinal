@@ -1,4 +1,4 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import {
   RewardfulAffiliate,
   RewardfulCampaign,
@@ -9,7 +9,7 @@ import {
 
 const PAGE_LIMIT = 100;
 
-class RewardfulApiError extends DubApiError {
+class RewardfulApiError extends TraaactionApiError {
   constructor(message: string) {
     super({
       code: "bad_request",

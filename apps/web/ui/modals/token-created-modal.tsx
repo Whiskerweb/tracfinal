@@ -1,4 +1,4 @@
-import { Button, Copy, Modal, Tick, useCopyToClipboard } from "@dub/ui";
+import { Button, Copy, Modal, Tick, useCopyToClipboard } from "@traaaction/ui";
 import {
   Dispatch,
   SetStateAction,

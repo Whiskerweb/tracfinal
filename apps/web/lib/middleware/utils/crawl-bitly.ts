@@ -1,5 +1,5 @@
 import { redis } from "@/lib/upstash";
-import { DUB_HEADERS } from "@dub/utils";
+import { DUB_HEADERS } from "@traaaction/utils";
 import { NextRequest, NextResponse } from "next/server";
 import { parse } from "./parse";
 

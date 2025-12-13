@@ -1,4 +1,4 @@
-import useWorkspace from "@/lib/swr/use-workspace";
+﻿import useWorkspace from "@/lib/swr/use-workspace";
 import {
   LinkFormData,
   useLinkBuilderContext,
@@ -13,9 +13,9 @@ import {
   Modal,
   Popover,
   Tooltip,
-} from "@dub/ui";
-import { LoadingCircle, Magic, Unsplash } from "@dub/ui/icons";
-import { resizeImage } from "@dub/utils";
+} from "@traaaction/ui";
+import { LoadingCircle, Magic, Unsplash } from "@traaaction/ui/icons";
+import { resizeImage } from "@traaaction/utils";
 import { useCompletion } from "ai/react";
 import posthog from "posthog-js";
 import {
@@ -221,7 +221,7 @@ function OGModalInner({
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <h3 className="text-lg font-medium">Link Preview</h3>
-              <ProBadgeTooltip content="Customize how your links look when shared on social media to improve click-through rates. When enabled, the preview settings below will be shown publicly (instead of the URL's original metatags). [Learn more.](https://dub.co/help/article/custom-link-previews)" />
+              <ProBadgeTooltip content="Customize how your links look when shared on social media to improve click-through rates. When enabled, the preview settings below will be shown publicly (instead of the URL's original metatags). [Learn more.](https://traaaction.com/help/article/custom-link-previews)" />
             </div>
             <div className="max-md:hidden">
               <Tooltip

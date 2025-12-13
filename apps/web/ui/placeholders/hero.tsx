@@ -1,4 +1,4 @@
-import { Grid } from "@dub/ui";
+import { Grid } from "@traaaction/ui";
 import { PropsWithChildren } from "react";
 
 const HERO_GRADIENT = `radial-gradient(77% 116% at 37% 67%, #EEA5BA, rgba(238, 165, 186, 0) 50%),

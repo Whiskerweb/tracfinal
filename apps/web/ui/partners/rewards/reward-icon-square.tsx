@@ -1,4 +1,4 @@
-import { Icon } from "@dub/ui";
+import { Icon } from "@traaaction/ui";
 
 export const RewardIconSquare = ({ icon: Icon }: { icon: Icon }) => (
   <div className="flex size-7 shrink-0 items-center justify-center rounded-md bg-neutral-100">

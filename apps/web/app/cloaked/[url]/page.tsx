@@ -2,7 +2,7 @@ import {
   GOOGLE_FAVICON_URL,
   constructMetadata,
   getApexDomain,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { getMetaTags } from "app/api/links/metatags/utils";
 
 export const runtime = "edge";

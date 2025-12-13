@@ -3,7 +3,7 @@ import {
   supportedWellKnownFiles,
   WellKnownConfig,
 } from "@/lib/well-known";
-import { prismaEdge } from "@dub/prisma/edge";
+import { prismaEdge } from "@traaaction/prisma/edge";
 import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "edge";

@@ -1,10 +1,10 @@
-"use client";
+﻿"use client";
 
 import {
   ANALYTICS_SALE_UNIT,
   ANALYTICS_VIEWS,
-  DUB_LINKS_ANALYTICS_INTERVAL,
-  DUB_PARTNERS_ANALYTICS_INTERVAL,
+  Traaaction_LINKS_ANALYTICS_INTERVAL,
+  Traaaction_PARTNERS_ANALYTICS_INTERVAL,
 } from "@/lib/analytics/constants";
 import {
   AnalyticsResponseOptions,
@@ -17,8 +17,8 @@ import { getPlanCapabilities } from "@/lib/plan-capabilities";
 import usePartnerProfile from "@/lib/swr/use-partner-profile";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { PlanProps } from "@/lib/types";
-import { useLocalStorage } from "@dub/ui";
-import { fetcher } from "@dub/utils";
+import { useLocalStorage } from "@traaaction/ui";
+import { fetcher } from "@traaaction/utils";
 import { useParams, useSearchParams } from "next/navigation";
 import {
   createContext,
@@ -165,7 +165,7 @@ export default function AnalyticsProvider({
         domain: domainSlug,
       };
     } else if (dashboardId) {
-      // Public stats page, e.g. app.dub.co/share/dsh_123
+      // Public stats page, e.g. app.traaaction.com/share/dsh_123
       return {
         basePath: `/share/${dashboardId}`,
         baseApiPath: "/api/analytics/dashboard",
@@ -192,8 +192,8 @@ export default function AnalyticsProvider({
       domain: domain ?? undefined,
       defaultKey: dashboardProps?.key,
       defaultInterval: partnerPage
-        ? DUB_PARTNERS_ANALYTICS_INTERVAL
-        : DUB_LINKS_ANALYTICS_INTERVAL,
+        ? Traaaction_PARTNERS_ANALYTICS_INTERVAL
+        : Traaaction_LINKS_ANALYTICS_INTERVAL,
     });
 
   // Reset requiresUpgrade when query changes
@@ -267,7 +267,7 @@ export default function AnalyticsProvider({
         saleUnit,
         view,
         queryString,
-        domain: domain || undefined, // domain for the link (e.g. dub.sh, stey.me, etc.)
+        domain: domain || undefined, // domain for the link (e.g. Traaaction.sh, stey.me, etc.)
         key: key ? decodeURIComponent(key) : undefined, // link key (e.g. github, weathergpt, etc.)
         url: dashboardProps?.url, // url for the link (only for public stats pages)
         start, // start of time period

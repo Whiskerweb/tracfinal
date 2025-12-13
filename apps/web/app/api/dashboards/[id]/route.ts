@@ -1,10 +1,10 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { withWorkspace } from "@/lib/auth";
 import {
   dashboardSchema,
   updateDashboardBodySchema,
 } from "@/lib/zod/schemas/dashboard";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
@@ -20,7 +20,7 @@ const getDashboardOrThrow = async ({
   });
 
   if (!dashboard) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message: "Dashboard not found",
     });

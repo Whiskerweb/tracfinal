@@ -1,11 +1,11 @@
-"use client";
+﻿"use client";
 
 import useIntegrations from "@/lib/swr/use-integrations";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { InstalledIntegrationProps } from "@/lib/types";
-import { DubCraftedShield, Tooltip } from "@dub/ui";
-import { DUB_WORKSPACE_ID } from "@dub/utils";
-import { cn } from "@dub/utils/src";
+import { TraaactionCraftedShield, Tooltip } from "@traaaction/ui";
+import { Traaaction_WORKSPACE_ID } from "@traaaction/utils";
+import { cn } from "@traaaction/utils/src";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { HTMLProps, PropsWithChildren } from "react";
@@ -18,7 +18,7 @@ export default function IntegrationCard(
 
   const installed = activeIntegrations?.some((i) => i.id === integration.id);
 
-  const dubCrafted = integration.projectId === DUB_WORKSPACE_ID;
+  const TraaactionCrafted = integration.projectId === Traaaction_WORKSPACE_ID;
 
   return (
     <Wrapper integration={integration}>
@@ -38,7 +38,7 @@ export default function IntegrationCard(
       <h3 className="mt-4 flex items-center gap-1.5 text-sm font-semibold text-neutral-800">
         {integration.name}
         {dubCrafted && (
-          <Tooltip content="This is an official integration built and maintained by Dub">
+          <Tooltip content="This is an official integration built and maintained by Traaaction">
             <div>
               <DubCraftedShield className="size-4 -translate-y-px" />
             </div>

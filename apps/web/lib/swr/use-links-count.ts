@@ -1,5 +1,5 @@
-import { useCurrentSubdomain, useRouterStuff } from "@dub/ui";
-import { fetcher } from "@dub/utils";
+import { useCurrentSubdomain, useRouterStuff } from "@traaaction/ui";
+import { fetcher } from "@traaaction/utils";
 import useSWR from "swr";
 import z from "../zod";
 import { getLinksCountQuerySchema } from "../zod/schemas/links";

@@ -1,4 +1,4 @@
-import { z } from "zod";
+﻿import { z } from "zod";
 import { tb } from "./client";
 
 export const recordClickZodSchema = z.object({
@@ -37,7 +37,7 @@ export const recordClickZodSchema = z.object({
 });
 
 export const recordClickZod = tb.buildIngestEndpoint({
-  datasource: "dub_click_events",
+  datasource: "traaaction_click_events",
   event: recordClickZodSchema,
   wait: true,
 });

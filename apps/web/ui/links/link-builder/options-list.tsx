@@ -1,12 +1,12 @@
-import {
+﻿import {
   MOBILE_MORE_ITEMS,
   MORE_ITEMS,
 } from "@/ui/links/link-builder/constants";
 import { LinkFormData } from "@/ui/links/link-builder/link-builder-provider";
 import { AlertCircleFill, CheckCircleFill, X } from "@/ui/shared/icons";
-import { Tooltip, useMediaQuery } from "@dub/ui";
-import { LoadingSpinner } from "@dub/ui/icons";
-import { fetcher, isValidUrl as isValidUrlFn } from "@dub/utils";
+import { Tooltip, useMediaQuery } from "@traaaction/ui";
+import { LoadingSpinner } from "@traaaction/ui/icons";
+import { fetcher, isValidUrl as isValidUrlFn } from "@traaaction/utils";
 import { AnimatePresence, motion } from "motion/react";
 import { ReactNode, useMemo } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
@@ -164,7 +164,7 @@ function LinkCloakingToggleBadge({
             <p>Your link will be successfully cloaked.</p>
           </div>
         ) : (
-          "Your link is not cloakable – make sure you have the right security headers set on your target URL. [Learn more](https://dub.co/help/article/link-cloaking#link-cloaking-with-security-headers)"
+          "Your link is not cloakable – make sure you have the right security headers set on your target URL. [Learn more](https://traaaction.com/help/article/link-cloaking#link-cloaking-with-security-headers)"
         )
       }
     >

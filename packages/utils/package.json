@@ -1,5 +1,5 @@
 {
-  "name": "@dub/utils",
+  "name": "@traaaction/utils",
   "description": "Utility functions and constants for Dub",
   "version": "0.1.45",
   "sideEffects": false,
@@ -41,7 +41,7 @@
     "tailwind-merge": "^2.4.0"
   },
   "author": "Steven Tey <stevensteel97@gmail.com>",
-  "homepage": "https://dub.co",
+  "homepage": "https://traaaction.com",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/dubinc/dub.git"
@@ -51,7 +51,7 @@
   },
   "keywords": [
     "dub",
-    "dub.co",
+    "traaaction.com",
     "utils",
     "utility",
     "functions"

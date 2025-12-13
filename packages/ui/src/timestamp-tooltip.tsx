@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { formatDuration, intervalToDuration } from "date-fns";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";

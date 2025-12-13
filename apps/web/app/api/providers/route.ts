@@ -1,7 +1,7 @@
-import { handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { ratelimitOrThrow } from "@/lib/api/utils";
 import { getUrlQuerySchema } from "@/lib/zod/schemas/links";
-import { fetchWithTimeout } from "@dub/utils";
+import { fetchWithTimeout } from "@traaaction/utils";
 import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "edge";
@@ -64,9 +64,9 @@ export async function GET(req: NextRequest) {
           provider: "short",
         });
       }
-      if (headers.poweredBy?.includes("Dub")) {
+      if (headers.poweredBy?.includes("Traaaction")) {
         return NextResponse.json({
-          provider: "dub",
+          provider: "Traaaction",
         });
       }
     }

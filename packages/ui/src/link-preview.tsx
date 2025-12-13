@@ -1,6 +1,6 @@
 "use client";
 
-import { fetcher, getDomainWithoutWWW, getUrlFromString } from "@dub/utils";
+import { fetcher, getDomainWithoutWWW, getUrlFromString } from "@traaaction/utils";
 import { Link2 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef } from "react";

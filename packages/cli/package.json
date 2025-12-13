@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "dub-cli",
   "version": "0.0.13",
   "description": "A CLI for easily shortening URLs with the Dub API.",
@@ -14,7 +14,7 @@
   },
   "preferGlobal": true,
   "author": "Steven Tey <stevensteel97@gmail.com>",
-  "homepage": "https://dub.co",
+  "homepage": "https://traaaction.com",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/dubinc/dub.git"
@@ -24,7 +24,7 @@
   },
   "keywords": [
     "dub",
-    "dub.co",
+    "traaaction.com",
     "dub cli",
     "cli"
   ],

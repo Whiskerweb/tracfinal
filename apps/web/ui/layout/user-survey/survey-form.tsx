@@ -1,4 +1,4 @@
-import {
+﻿import {
   Button,
   Github,
   Google,
@@ -10,9 +10,9 @@ import {
   Twitter,
   useMediaQuery,
   Wordmark,
-} from "@dub/ui";
-import { Globe } from "@dub/ui/icons";
-import { cn } from "@dub/utils";
+} from "@traaaction/ui";
+import { Globe } from "@traaaction/ui/icons";
+import { cn } from "@traaaction/utils";
 import { ChevronRight } from "lucide-react";
 import { useContext, useState } from "react";
 import { UserSurveyContext } from ".";
@@ -66,7 +66,7 @@ export default function SurveyForm({
     <div className="grid gap-4">
       <Wordmark className="h-8" />
       <p className="text-sm font-medium text-neutral-800">
-        Where did you hear about Dub?
+        Where did you hear about Traaaction?
       </p>
       <form
         onSubmit={(e) => {

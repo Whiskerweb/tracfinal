@@ -1,6 +1,6 @@
 import { plans } from "@/lib/types";
 import z from "@/lib/zod";
-import { GOOGLE_FAVICON_URL, R2_URL } from "@dub/utils";
+import { GOOGLE_FAVICON_URL, R2_URL } from "@traaaction/utils";
 import { WorkspaceRole } from "@prisma/client";
 import { fileTypeFromBuffer } from "file-type";
 

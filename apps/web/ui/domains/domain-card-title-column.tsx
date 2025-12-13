@@ -1,5 +1,5 @@
-import { ArrowTurnRight2, Flag2, Globe } from "@dub/ui/icons";
-import { cn, getPrettyUrl, punycode } from "@dub/utils";
+import { ArrowTurnRight2, Flag2, Globe } from "@traaaction/ui/icons";
+import { cn, getPrettyUrl, punycode } from "@traaaction/utils";
 import { Star } from "lucide-react";
 
 export function DomainCardTitleColumn({

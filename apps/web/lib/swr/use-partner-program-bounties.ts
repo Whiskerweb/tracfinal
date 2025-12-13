@@ -1,4 +1,4 @@
-import { fetcher } from "@dub/utils";
+import { fetcher } from "@traaaction/utils";
 import { useParams } from "next/navigation";
 import { useMemo } from "react";
 import useSWR from "swr";

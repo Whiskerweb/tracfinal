@@ -1,6 +1,6 @@
-import { DiscountSchema } from "@/lib/zod/schemas/discount";
-import { prisma } from "@dub/prisma";
-import { DubApiError } from "../errors";
+﻿import { DiscountSchema } from "@/lib/zod/schemas/discount";
+import { prisma } from "@traaaction/prisma";
+import { TraaactionApiError } from "../errors";
 
 export async function getDiscountOrThrow({
   discountId,
@@ -16,14 +16,14 @@ export async function getDiscountOrThrow({
   });
 
   if (!discount) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message: "Discount not found.",
     });
   }
 
   if (discount.programId !== programId) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message: "Discount does not belong to this program.",
     });

@@ -1,8 +1,8 @@
 import { uploadLanderImageAction } from "@/lib/actions/partners/upload-lander-image";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { programLanderImageBlockSchema } from "@/lib/zod/schemas/program-lander";
-import { Button, FileUpload, Modal } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Button, FileUpload, Modal } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { useAction } from "next-safe-action/hooks";
 import { Dispatch, SetStateAction, useId, useState } from "react";
 import { Controller, useForm } from "react-hook-form";

@@ -1,4 +1,4 @@
-import { getConfig } from "@/utils/config";
+﻿import { getConfig } from "@/utils/config";
 import { parseApiResponse } from "@/utils/parser";
 import { Dub } from "dub";
 import fetch from "node-fetch";
@@ -13,7 +13,7 @@ export async function getDomains() {
   const [{ result: domainsResponse }, defaultDomainsResponse] =
     await Promise.all([
       dub.domains.list(),
-      fetch("https://api.dub.co/domains/default", {
+      fetch("https://api.traaaction.com/domains/default", {
         method: "GET",
         headers: {
           Authorization: `Bearer ${config.access_token}`,

@@ -1,15 +1,15 @@
 import { formatApplicationFormData } from "@/lib/partners/format-application-form-data";
-import { sendBatchEmail } from "@dub/email";
-import { ResendBulkEmailOptions } from "@dub/email/resend/types";
-import PartnerApplicationReceived from "@dub/email/templates/partner-application-received";
-import { prisma } from "@dub/prisma";
+import { sendBatchEmail } from "@traaaction/email";
+import { ResendBulkEmailOptions } from "@traaaction/email/resend/types";
+import PartnerApplicationReceived from "@traaaction/email/templates/partner-application-received";
+import { prisma } from "@traaaction/prisma";
 import {
   Partner,
   PartnerGroup,
   Program,
   ProgramApplication,
-} from "@dub/prisma/client";
-import { chunk } from "@dub/utils";
+} from "@traaaction/prisma/client";
+import { chunk } from "@traaaction/utils";
 
 export async function notifyPartnerApplication({
   partner,

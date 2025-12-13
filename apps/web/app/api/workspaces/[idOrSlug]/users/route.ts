@@ -1,4 +1,4 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { throwIfNoAccess } from "@/lib/api/tokens/throw-if-no-access";
 import { withWorkspace } from "@/lib/auth";
 import { generateRandomName } from "@/lib/names";
@@ -6,7 +6,7 @@ import {
   getWorkspaceUsersQuerySchema,
   workspaceUserSchema,
 } from "@/lib/zod/schemas/workspaces";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { WorkspaceRole } from "@prisma/client";
 import { NextResponse } from "next/server";
 import { z } from "zod";
@@ -127,7 +127,7 @@ export const DELETE = withWorkspace(
     ]);
 
     if (!projectUser) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: "User not found",
       });
@@ -139,7 +139,7 @@ export const DELETE = withWorkspace(
       projectUser.role === "owner" &&
       userId === session.user.id
     ) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message:
           "Cannot remove owner from workspace. Please transfer ownership to another user first.",

@@ -1,4 +1,4 @@
-import { GOOGLE_FAVICON_URL, cn } from "@dub/utils";
+import { GOOGLE_FAVICON_URL, cn } from "@traaaction/utils";
 import { ImageProps } from "next/image";
 import { BlurImage } from "./blur-image";
 import { Globe2 } from "./icons";

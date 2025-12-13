@@ -1,4 +1,4 @@
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { PropsWithChildren, ReactNode } from "react";
 import { ButtonLink } from "../../placeholders/button-link";
 import { ProgramOverviewCard } from "./program-overview-card";

@@ -1,4 +1,4 @@
-import { nanoid } from "@dub/utils";
+import { nanoid } from "@traaaction/utils";
 import "dotenv-flow/config";
 import * as fs from "fs";
 import * as Papa from "papaparse";

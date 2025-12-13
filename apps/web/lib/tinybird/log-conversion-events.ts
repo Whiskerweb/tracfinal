@@ -11,6 +11,6 @@ const schema = z.object({
 
 // Log the conversion events for debugging purposes
 export const logConversionEvent = tb.buildIngestEndpoint({
-  datasource: "dub_conversion_events_log",
+  datasource: "traaaction_conversion_events_log",
   event: schema,
 });

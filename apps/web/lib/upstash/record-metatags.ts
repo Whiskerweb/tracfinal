@@ -1,4 +1,4 @@
-import { getDomainWithoutWWW } from "@dub/utils";
+import { getDomainWithoutWWW } from "@traaaction/utils";
 import { redis } from "./redis";
 
 /**

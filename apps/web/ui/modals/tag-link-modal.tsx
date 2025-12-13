@@ -1,8 +1,8 @@
 import { mutatePrefix } from "@/lib/swr/mutate";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { ExpandedLinkProps } from "@/lib/types";
-import { Button, LinkLogo, Modal } from "@dub/ui";
-import { getApexDomain, getPrettyUrl, pluralize } from "@dub/utils";
+import { Button, LinkLogo, Modal } from "@traaaction/ui";
+import { getApexDomain, getPrettyUrl, pluralize } from "@traaaction/utils";
 import {
   Dispatch,
   MouseEvent,

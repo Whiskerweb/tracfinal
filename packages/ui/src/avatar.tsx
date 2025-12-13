@@ -1,4 +1,4 @@
-import { cn } from "@dub/utils";
+﻿import { cn } from "@traaaction/utils";
 import { sha256 } from "js-sha256";
 import { useState } from "react";
 
@@ -12,9 +12,9 @@ type User = {
 export function getUserAvatarUrl(user?: User | null) {
   if (user?.image) return user.image;
 
-  if (!user?.id) return "https://api.dub.co/og/avatar";
+  if (!user?.id) return "https://api.traaaction.com/og/avatar";
 
-  const ogAvatar = `https://api.dub.co/og/avatar/${user.id}`;
+  const ogAvatar = `https://api.traaaction.com/og/avatar/${user.id}`;
 
   return user.email
     ? `https://0.gravatar.com/avatar/${sha256(user.email)}?d=${ogAvatar}`
@@ -52,7 +52,7 @@ export function Avatar({
       )}
       draggable={false}
       onError={() => {
-        setUrl(`https://api.dub.co/og/avatar/${user.id}`);
+        setUrl(`https://api.traaaction.com/og/avatar/${user.id}`);
       }}
     />
   );

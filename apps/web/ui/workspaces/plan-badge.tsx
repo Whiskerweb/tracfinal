@@ -1,6 +1,6 @@
 import { PlanProps } from "@/lib/types";
-import { Badge } from "@dub/ui";
-import { capitalize } from "@dub/utils";
+import { Badge } from "@traaaction/ui";
+import { capitalize } from "@traaaction/utils";
 
 export default function PlanBadge({ plan }: { plan: PlanProps }) {
   return (

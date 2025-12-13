@@ -1,5 +1,5 @@
-import { getEvents } from "@/lib/analytics/get-events";
-import { DubApiError } from "@/lib/api/errors";
+﻿import { getEvents } from "@/lib/analytics/get-events";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { getProgramEnrollmentOrThrow } from "@/lib/api/programs/get-program-enrollment-or-throw";
 import { withPartnerProfile } from "@/lib/auth/partner";
 import { MAX_PARTNER_LINKS_FOR_LOCAL_FILTERING } from "@/lib/constants/partner-profile";
@@ -32,7 +32,7 @@ export const GET = withPartnerProfile(
       LARGE_PROGRAM_IDS.includes(program.id) &&
       totalCommissions < LARGE_PROGRAM_MIN_TOTAL_COMMISSIONS_CENTS
     ) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
         message: "This feature is not available for your program.",
       });
@@ -43,7 +43,7 @@ export const GET = withPartnerProfile(
 
     if (linkId) {
       if (!links.some((link) => link.id === linkId)) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "not_found",
           message: "Link not found",
         });
@@ -53,7 +53,7 @@ export const GET = withPartnerProfile(
         (link) => link.domain === domain && link.key === key,
       );
       if (!foundLink) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "not_found",
           message: "Link not found",
         });

@@ -1,10 +1,10 @@
 import { getLinkViaEdge } from "@/lib/planetscale";
-import { BlurImage } from "@dub/ui";
+import { BlurImage } from "@traaaction/ui";
 import {
   GOOGLE_FAVICON_URL,
   constructMetadata,
   getApexDomain,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { unescape } from "html-escaper";
 import { notFound, redirect } from "next/navigation";
 

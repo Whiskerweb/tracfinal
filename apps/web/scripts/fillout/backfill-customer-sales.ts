@@ -2,8 +2,8 @@
 
 import { createId } from "@/lib/api/create-id";
 import { saleEventSchemaTB } from "@/lib/zod/schemas/sales";
-import { prisma } from "@dub/prisma";
-import { nanoid } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { nanoid } from "@traaaction/utils";
 import "dotenv-flow/config";
 import * as fs from "fs";
 import * as Papa from "papaparse";

@@ -8,14 +8,14 @@ import {
   TimestampTooltip,
   useTable,
   useTablePagination,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import {
   cn,
   currencyFormatter,
   fetcher,
   formatDateTimeSmart,
   nFormatter,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { useState } from "react";
 import useSWR from "swr";
 import { CommissionTypeBadge } from "../commission-type-badge";

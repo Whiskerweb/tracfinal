@@ -96,6 +96,7 @@ export const trackSaleRequestSchema = z.object({
 });
 
 export const trackSaleResponseSchema = z.object({
+  requestId: z.string().optional().describe("Unique request identifier for tracing and debugging"),
   eventName: z.string(),
   customer: z
     .object({

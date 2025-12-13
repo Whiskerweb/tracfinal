@@ -1,4 +1,4 @@
-import { normalizeWorkspaceId } from "@/lib/api/workspaces/workspace-id";
+﻿import { normalizeWorkspaceId } from "@/lib/api/workspaces/workspace-id";
 import z from "@/lib/zod";
 import {
   booleanQuerySchema,
@@ -42,7 +42,7 @@ export const DomainSchema = z.object({
     .describe(
       "Provide context to your teammates in the link creation modal by showing them an example of a link to be shortened.",
     )
-    .openapi({ example: "https://dub.co/help/article/what-is-dub" }),
+    .openapi({ example: "https://traaaction.com/help/article/what-is-dub" }),
   expiredUrl: z
     .string()
     .nullable()
@@ -147,7 +147,7 @@ export const createDomainBodySchema = z.object({
     .describe(
       "Provide context to your teammates in the link creation modal by showing them an example of a link to be shortened.",
     )
-    .openapi({ example: "https://dub.co/help/article/what-is-dub" }),
+    .openapi({ example: "https://traaaction.com/help/article/what-is-dub" }),
   logo: uploadedImageSchema.nullish().describe("The logo of the domain."),
   assetLinks: z
     .string()

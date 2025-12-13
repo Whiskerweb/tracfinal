@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { ACME_PROGRAM_ID } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { ACME_PROGRAM_ID } from "@traaaction/utils";
 
 export async function getTopProgramsByCommissions({
   programId,

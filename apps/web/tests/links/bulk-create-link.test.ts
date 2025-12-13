@@ -1,5 +1,5 @@
-import { normalizeWorkspaceId } from "@/lib/api/workspaces/workspace-id";
-import { Link } from "@dub/prisma/client";
+﻿import { normalizeWorkspaceId } from "@/lib/api/workspaces/workspace-id";
+import { Link } from "@traaaction/prisma/client";
 import { expect, onTestFinished, test } from "vitest";
 import { z } from "zod";
 import { randomId } from "../utils/helpers";
@@ -50,7 +50,7 @@ const verifyBulkLinks = ({
     projectId,
     workspaceId,
     shortLink: `https://${domain}/${firstLink?.key}`,
-    qrCode: `https://api.dub.co/qr?url=https://${domain}/${firstLink?.key}?qr=1`,
+    qrCode: `https://api.traaaction.com/qr?url=https://${domain}/${firstLink?.key}?qr=1`,
     ...(expectedTags ? { tags: expectedTags, tagId: expectedTags[0].id } : {}),
   });
   expect(secondLink).toStrictEqual({
@@ -60,7 +60,7 @@ const verifyBulkLinks = ({
     projectId,
     workspaceId,
     shortLink: `https://${domain}/${secondLink?.key}`,
-    qrCode: `https://api.dub.co/qr?url=https://${domain}/${secondLink?.key}?qr=1`,
+    qrCode: `https://api.traaaction.com/qr?url=https://${domain}/${secondLink?.key}?qr=1`,
     ...(expectedTags ? { tags: expectedTags, tagId: expectedTags[0].id } : {}),
   });
   expect(z.array(LinkSchema.strict()).parse(links)).toBeTruthy();

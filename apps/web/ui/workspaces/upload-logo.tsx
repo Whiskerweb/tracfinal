@@ -1,7 +1,7 @@
 "use client";
 
 import useWorkspace from "@/lib/swr/use-workspace";
-import { Button, FileUpload } from "@dub/ui";
+import { Button, FileUpload } from "@traaaction/ui";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { mutate } from "swr";

@@ -2,8 +2,8 @@ import { handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { getPartnerHighRiskSignals } from "@/lib/api/fraud/get-partner-high-risk-signals";
 import { verifyQstashSignature } from "@/lib/cron/verify-qstash";
 import { approvePartnerEnrollment } from "@/lib/partners/approve-partner-enrollment";
-import { prisma } from "@dub/prisma";
-import { log } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { log } from "@traaaction/utils";
 import { z } from "zod";
 import { logAndRespond } from "../utils";
 

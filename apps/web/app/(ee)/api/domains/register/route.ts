@@ -1,5 +1,5 @@
-import { claimDotLinkDomain } from "@/lib/api/domains/claim-dot-link-domain";
-import { DubApiError } from "@/lib/api/errors";
+﻿import { claimDotLinkDomain } from "@/lib/api/domains/claim-dot-link-domain";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { parseRequestBody } from "@/lib/api/utils";
 import { withWorkspace } from "@/lib/auth";
 import { registerDomainSchema } from "@/lib/zod/schemas/domains";
@@ -17,10 +17,10 @@ export const POST = withWorkspace(
     const { domain } = registerDomainSchema.parse(await parseRequestBody(req));
 
     if (!eligibleWorkspaces.includes(workspace.id)) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
         message:
-          "Your workspace is not eligible for domain registration. Contact support@dub.co for more information.",
+          "Your workspace is not eligible for domain registration. Contact support@traaaction.com for more information.",
       });
     }
 

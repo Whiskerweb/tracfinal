@@ -1,4 +1,4 @@
-import { fetcher, isDubDomain } from "@dub/utils";
+import { fetcher, isDubDomain } from "@traaaction/utils";
 import useSWR from "swr";
 import { DomainProps } from "../types";
 import useWorkspace from "./use-workspace";

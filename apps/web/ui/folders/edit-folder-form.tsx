@@ -5,7 +5,7 @@ import {
   FOLDER_MAX_DESCRIPTION_LENGTH,
   updateFolderSchema,
 } from "@/lib/zod/schemas/folders";
-import { Button, useEnterSubmit } from "@dub/ui";
+import { Button, useEnterSubmit } from "@traaaction/ui";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";

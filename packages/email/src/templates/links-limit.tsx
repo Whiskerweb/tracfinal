@@ -1,4 +1,4 @@
-import { APP_DOMAIN, DUB_WORDMARK, capitalize, nFormatter } from "@dub/utils";
+import { APP_DOMAIN, DUB_WORDMARK, capitalize, nFormatter } from "@traaaction/utils";
 import {
   Body,
   Container,

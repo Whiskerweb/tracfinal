@@ -1,4 +1,4 @@
-import z from "@/lib/zod";
+﻿import z from "@/lib/zod";
 import { NextResponse } from "next/server";
 import "server-only";
 import { ZodError } from "zod";
@@ -55,7 +55,7 @@ const ErrorSchema = z.object({
 type ErrorResponse = z.infer<typeof ErrorSchema>;
 export type ErrorCodes = z.infer<typeof ErrorCode>;
 
-export class DubApiError extends Error {
+export class TraaactionApiError extends Error {
   public readonly code: z.infer<typeof ErrorCode>;
   public readonly docUrl?: string;
 
@@ -119,8 +119,8 @@ function handleApiError(error: any): ErrorResponse & { status: number } {
     };
   }
 
-  // DubApiError errors
-  if (error instanceof DubApiError) {
+  // TraaactionApiError errors
+  if (error instanceof TraaactionApiError) {
     return {
       error: {
         code: error.code,

@@ -1,8 +1,8 @@
-import { DubApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { TraaactionApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { BetaFeatures, PlanProps, WorkspaceWithUsers } from "@/lib/types";
 import { ratelimit } from "@/lib/upstash";
-import { prisma } from "@dub/prisma";
-import { API_DOMAIN, getSearchParams } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { API_DOMAIN, getSearchParams } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { headers } from "next/headers";
 import { getRatelimitForPlan } from "../api/get-ratelimit-for-plan";
@@ -96,7 +96,7 @@ export const withWorkspace = (
         const authorizationHeader = requestHeaders.get("Authorization");
         if (authorizationHeader) {
           if (!authorizationHeader.includes("Bearer ")) {
-            throw new DubApiError({
+            throw new TraaactionApiError({
               code: "bad_request",
               message:
                 "Misconfigured authorization header. Did you forget to add 'Bearer '? Learn more: https://d.to/auth",
@@ -141,13 +141,13 @@ export const withWorkspace = (
             });
             // missing authorization header
           } else if (!authorizationHeader) {
-            throw new DubApiError({
+            throw new TraaactionApiError({
               code: "unauthorized",
               message: "Missing Authorization header.",
             });
             // in case user is still using personal API keys
           } else {
-            throw new DubApiError({
+            throw new TraaactionApiError({
               code: "not_found",
               message:
                 "Workspace ID not found. Did you forget to include a `workspaceId` query parameter? It looks like you might be using personal API keys, we also recommend refactoring to workspace API keys: https://d.to/keys",
@@ -212,14 +212,14 @@ export const withWorkspace = (
           token = cachedToken || token;
 
           if (!token || !token.user) {
-            throw new DubApiError({
+            throw new TraaactionApiError({
               code: "unauthorized",
               message: "Unauthorized: Invalid API key.",
             });
           }
 
           if (token.expires && token.expires < new Date()) {
-            throw new DubApiError({
+            throw new TraaactionApiError({
               code: "unauthorized",
               message: "Unauthorized: Access token expired.",
             });
@@ -256,7 +256,7 @@ export const withWorkspace = (
           }
 
           if (!success) {
-            throw new DubApiError({
+            throw new TraaactionApiError({
               code: "rate_limit_exceeded",
               message: "Too many requests.",
             });
@@ -309,7 +309,7 @@ export const withWorkspace = (
           session = await getSession();
 
           if (!session?.user?.id) {
-            throw new DubApiError({
+            throw new TraaactionApiError({
               code: "unauthorized",
               message: "Unauthorized: Login required.",
             });
@@ -330,7 +330,7 @@ export const withWorkspace = (
           }
 
           if (!success) {
-            throw new DubApiError({
+            throw new TraaactionApiError({
               code: "rate_limit_exceeded",
               message: "Too many requests.",
             });
@@ -358,7 +358,7 @@ export const withWorkspace = (
 
         // workspace doesn't exist
         if (!workspace || !workspace.users) {
-          throw new DubApiError({
+          throw new TraaactionApiError({
             code: "not_found",
             message: "Workspace not found.",
           });
@@ -379,17 +379,17 @@ export const withWorkspace = (
           });
 
           if (!pendingInvites) {
-            throw new DubApiError({
+            throw new TraaactionApiError({
               code: "not_found",
               message: "Workspace not found.",
             });
           } else if (pendingInvites.expires < new Date()) {
-            throw new DubApiError({
+            throw new TraaactionApiError({
               code: "invite_expired",
               message: "Workspace invite expired.",
             });
           } else {
-            throw new DubApiError({
+            throw new TraaactionApiError({
               code: "invite_pending",
               message: "Workspace invite pending.",
             });
@@ -429,7 +429,7 @@ export const withWorkspace = (
           });
 
           if (!flags[featureFlag]) {
-            throw new DubApiError({
+            throw new TraaactionApiError({
               code: "forbidden",
               message: "Unauthorized: Beta feature.",
             });
@@ -438,7 +438,7 @@ export const withWorkspace = (
 
         // plan checks
         if (!requiredPlan.includes(workspace.plan)) {
-          throw new DubApiError({
+          throw new TraaactionApiError({
             code: "forbidden",
             message: "Unauthorized: Need higher plan.",
           });
@@ -450,7 +450,7 @@ export const withWorkspace = (
           apiKey &&
           url.pathname.includes("/analytics")
         ) {
-          throw new DubApiError({
+          throw new TraaactionApiError({
             code: "forbidden",
             message: "Analytics API is only available on paid plans.",
           });

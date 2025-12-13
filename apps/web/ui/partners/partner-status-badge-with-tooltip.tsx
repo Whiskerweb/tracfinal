@@ -1,7 +1,7 @@
 import { EnrolledPartnerProps } from "@/lib/types";
 import { BAN_PARTNER_REASONS } from "@/lib/zod/schemas/partners";
-import { DynamicTooltipWrapper, StatusBadge } from "@dub/ui";
-import { formatDate } from "@dub/utils";
+import { DynamicTooltipWrapper, StatusBadge } from "@traaaction/ui";
+import { formatDate } from "@traaaction/utils";
 import { PartnerStatusBadges } from "./partner-status-badges";
 
 export const PartnerStatusBadgeWithTooltip = ({

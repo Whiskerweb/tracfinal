@@ -1,11 +1,11 @@
-# `@dub/embed-react`
+# `@traaaction/embed-react`
 
-`@dub/embed-react` is a library of React components that are used embed Dub's referral dashboard on third-party websites.
+`@traaaction/embed-react` is a library of React components that are used embed Dub's referral dashboard on third-party websites.
 
 ## Installation
 
 To install the package, run:
 
 ```bash
-pnpm i @dub/embed-react
+pnpm i @traaaction/embed-react
 ```

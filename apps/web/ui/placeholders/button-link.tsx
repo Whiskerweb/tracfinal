@@ -1,7 +1,7 @@
 "use client";
 
-import { ButtonProps, buttonVariants } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { ButtonProps, buttonVariants } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import Link from "next/link";
 import { ComponentProps } from "react";
 

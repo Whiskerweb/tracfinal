@@ -1,9 +1,9 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { withWorkspace } from "@/lib/auth";
 import { isGenericEmail } from "@/lib/is-generic-email";
 import { jackson, samlAudience } from "@/lib/jackson";
-import { prisma } from "@dub/prisma";
-import { APP_DOMAIN_WITH_NGROK } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { APP_DOMAIN_WITH_NGROK } from "@traaaction/utils";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -33,7 +33,7 @@ export const GET = withWorkspace(
 
     const connections = await apiController.getConnections({
       tenant: workspace.id,
-      product: "Dub",
+      product: "Traaaction",
     });
 
     const response = {
@@ -41,7 +41,7 @@ export const GET = withWorkspace(
       issuer: samlAudience,
       acs:
         process.env.NODE_ENV === "production"
-          ? "https://api.dub.co/auth/saml/callback"
+          ? "https://api.traaaction.com/auth/saml/callback"
           : `${APP_DOMAIN_WITH_NGROK}/api/auth/saml/callback`,
     };
 
@@ -61,7 +61,7 @@ export const POST = withWorkspace(
     const ssoEmailDomain = session.user.email.split("@")[1].toLocaleLowerCase();
 
     if (isGenericEmail(ssoEmailDomain)) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message:
           "SAML configuration requires you to be logged in with your organization’s work email.",
@@ -76,7 +76,7 @@ export const POST = withWorkspace(
       defaultRedirectUrl: `${process.env.NEXTAUTH_URL}/auth/saml`,
       redirectUrl: process.env.NEXTAUTH_URL as string,
       tenant: workspace.id,
-      product: "Dub",
+      product: "Traaaction",
     });
 
     await prisma.project.update({

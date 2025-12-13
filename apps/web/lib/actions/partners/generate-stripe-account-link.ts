@@ -3,12 +3,12 @@
 import { throwIfNoPermission } from "@/lib/auth/partner-users/throw-if-no-permission";
 import { stripe } from "@/lib/stripe";
 import { createConnectedAccount } from "@/lib/stripe/create-connected-account";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import {
   CONNECT_SUPPORTED_COUNTRIES,
   COUNTRIES,
   PARTNERS_DOMAIN,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { authPartnerActionClient } from "../safe-action";
 
 export const generateStripeAccountLink = authPartnerActionClient.action(

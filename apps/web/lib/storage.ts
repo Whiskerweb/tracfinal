@@ -1,4 +1,4 @@
-import { OG_AVATAR_URL, R2_URL, fetchWithTimeout } from "@dub/utils";
+import { OG_AVATAR_URL, R2_URL, fetchWithTimeout } from "@traaaction/utils";
 import { AwsClient } from "aws4fetch";
 
 interface imageOptions {

@@ -1,7 +1,7 @@
 "use client";
 
 import { resetPasswordSchema } from "@/lib/zod/schemas/auth";
-import { Button, Input } from "@dub/ui";
+import { Button, Input } from "@traaaction/ui";
 import { useParams, useRouter } from "next/navigation";
 import { FormProvider, useForm } from "react-hook-form";
 import { toast } from "sonner";

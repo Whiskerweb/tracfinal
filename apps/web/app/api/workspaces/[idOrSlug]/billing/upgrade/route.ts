@@ -1,9 +1,9 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { isDubAdmin, withWorkspace } from "@/lib/auth";
 import { getDubCustomer } from "@/lib/dub";
 import { stripe } from "@/lib/stripe";
 import { booleanQuerySchema } from "@/lib/zod/schemas/misc";
-import { APP_DOMAIN } from "@dub/utils";
+import { APP_DOMAIN } from "@traaaction/utils";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -29,7 +29,7 @@ export const POST = withWorkspace(async ({ req, workspace, session }) => {
   });
 
   if (prices.data.length === 0) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message: `Price not found for lookup key: ${lookupKey}`,
     });
@@ -47,7 +47,7 @@ export const POST = withWorkspace(async ({ req, workspace, session }) => {
   if (process.env.VERCEL === "1" && process.env.VERCEL_ENV === "preview") {
     const isAdminUser = await isDubAdmin(session.user.id);
     if (!isAdminUser) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "unauthorized",
         message: "Unauthorized: Not an admin.",
       });
@@ -117,7 +117,7 @@ export const POST = withWorkspace(async ({ req, workspace, session }) => {
       mode: "subscription",
       client_reference_id: workspace.id,
       metadata: {
-        dubCustomerId: session.user.id,
+        TraaactionCustomerId: session.user.id,
       },
     });
 

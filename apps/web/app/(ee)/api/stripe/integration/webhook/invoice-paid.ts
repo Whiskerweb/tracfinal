@@ -1,4 +1,4 @@
-import { convertCurrency } from "@/lib/analytics/convert-currency";
+﻿import { convertCurrency } from "@/lib/analytics/convert-currency";
 import { isFirstConversion } from "@/lib/analytics/is-first-conversion";
 import { detectAndRecordFraudEvent } from "@/lib/api/fraud/detect-record-fraud-event";
 import { includeTags } from "@/lib/api/links/include-tags";
@@ -10,9 +10,9 @@ import { StripeMode, WebhookPartner } from "@/lib/types";
 import { redis } from "@/lib/upstash";
 import { sendWorkspaceWebhook } from "@/lib/webhook/publish";
 import { transformSaleEventData } from "@/lib/webhook/transform";
-import { prisma } from "@dub/prisma";
-import { WorkflowTrigger } from "@dub/prisma/client";
-import { nanoid, pick } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { WorkflowTrigger } from "@traaaction/prisma/client";
+import { nanoid, pick } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import type Stripe from "stripe";
 import { getConnectedCustomer } from "./utils/get-connected-customer";
@@ -31,7 +31,7 @@ export async function invoicePaid(event: Stripe.Event, mode: StripeMode) {
     },
   });
 
-  // if customer is not found, we check if the connected customer has a dubCustomerExternalId
+  // if customer is not found, we check if the connected customer has a TraaactionCustomerExternalId
   if (!customer) {
     const connectedCustomer = await getConnectedCustomer({
       stripeCustomerId,
@@ -39,7 +39,7 @@ export async function invoicePaid(event: Stripe.Event, mode: StripeMode) {
       mode,
     });
 
-    const dubCustomerExternalId = connectedCustomer?.metadata.dubCustomerId; // TODO: need to update to dubCustomerExternalId in the future for consistency
+    const TraaactionCustomerExternalId = connectedCustomer?.metadata.dubCustomerId; // TODO: need to update to TraaactionCustomerExternalId in the future for consistency
 
     if (dubCustomerExternalId) {
       try {
@@ -48,7 +48,7 @@ export async function invoicePaid(event: Stripe.Event, mode: StripeMode) {
           where: {
             projectConnectId_externalId: {
               projectConnectId: stripeAccountId,
-              externalId: dubCustomerExternalId,
+              externalId: TraaactionCustomerExternalId,
             },
           },
           data: {
@@ -57,14 +57,14 @@ export async function invoicePaid(event: Stripe.Event, mode: StripeMode) {
         });
       } catch (error) {
         console.log(error);
-        return `Customer with dubCustomerExternalId ${dubCustomerExternalId} not found, skipping...`;
+        return `Customer with TraaactionCustomerExternalId ${dubCustomerExternalId} not found, skipping...`;
       }
     }
   }
 
   // if customer is still not found, we skip the event
   if (!customer) {
-    return `Customer with stripeCustomerId ${stripeCustomerId} not found on Dub (nor does the connected customer ${stripeCustomerId} have a valid dubCustomerExternalId), skipping...`;
+    return `Customer with stripeCustomerId ${stripeCustomerId} not found on Traaaction (nor does the connected customer ${stripeCustomerId} have a valid TraaactionCustomerExternalId), skipping...`;
   }
 
   let invoiceSaleAmount = invoice.total_excluding_tax ?? invoice.amount_paid;
@@ -74,7 +74,7 @@ export async function invoicePaid(event: Stripe.Event, mode: StripeMode) {
     `trackSale:stripe:invoiceId:${invoiceId}`, // here we assume that Stripe's invoice ID is unique across all customers
     {
       timestamp: new Date().toISOString(),
-      dubCustomerExternalId: customer.externalId,
+      TraaactionCustomerExternalId: customer.externalId,
       stripeCustomerId,
       stripeAccountId,
       invoiceId,

@@ -2,7 +2,7 @@
 
 import { throwIfNoPermission } from "@/lib/auth/partner-users/throw-if-no-permission";
 import { paypalOAuthProvider } from "@/lib/paypal/oauth";
-import { COUNTRIES, PAYPAL_SUPPORTED_COUNTRIES } from "@dub/utils";
+import { COUNTRIES, PAYPAL_SUPPORTED_COUNTRIES } from "@traaaction/utils";
 import { authPartnerActionClient } from "../safe-action";
 
 export const generatePaypalOAuthUrl = authPartnerActionClient.action(

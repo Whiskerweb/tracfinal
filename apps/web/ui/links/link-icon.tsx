@@ -1,6 +1,6 @@
 import useWorkspace from "@/lib/swr/use-workspace";
-import { Hyperlink, LinkLogo } from "@dub/ui";
-import { fetcher, getApexDomain } from "@dub/utils";
+import { Hyperlink, LinkLogo } from "@traaaction/ui";
+import { fetcher, getApexDomain } from "@traaaction/utils";
 import useSWR from "swr";
 
 export function LinkIcon({

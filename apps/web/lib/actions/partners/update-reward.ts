@@ -1,4 +1,4 @@
-"use server";
+﻿"use server";
 
 import { recordAuditLog } from "@/lib/api/audit-logs/record-audit-log";
 import { getRewardOrThrow } from "@/lib/api/partners/get-reward-or-throw";
@@ -7,8 +7,8 @@ import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-progr
 import { validateReward } from "@/lib/api/rewards/validate-reward";
 import { getPlanCapabilities } from "@/lib/plan-capabilities";
 import { updateRewardSchema } from "@/lib/zod/schemas/rewards";
-import { prisma } from "@dub/prisma";
-import { Prisma } from "@dub/prisma/client";
+import { prisma } from "@traaaction/prisma";
+import { Prisma } from "@traaaction/prisma/client";
 import { waitUntil } from "@vercel/functions";
 import { revalidatePath } from "next/cache";
 import { authActionClient } from "../safe-action";
@@ -110,8 +110,8 @@ export const updateRewardAction = authActionClient
         // we only cache default group pages for now so we need to invalidate them
         ...(isDefaultGroup
           ? [
-              revalidatePath(`/partners.dub.co/${program.slug}`),
-              revalidatePath(`/partners.dub.co/${program.slug}/apply`),
+              revalidatePath(`/partners.traaaction.com/${program.slug}`),
+              revalidatePath(`/partners.traaaction.com/${program.slug}/apply`),
             ]
           : []),
       ]),

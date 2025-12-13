@@ -1,20 +1,20 @@
-import { createId } from "@/lib/api/create-id";
+﻿import { createId } from "@/lib/api/create-id";
 import { addDomainToVercel } from "@/lib/api/domains/add-domain-vercel";
-import { DubApiError } from "@/lib/api/errors";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { bulkCreateLinks } from "@/lib/api/links";
 import { withWorkspace } from "@/lib/auth";
 import { qstash } from "@/lib/cron";
 import { verifyFolderAccess } from "@/lib/folder/permissions";
 import { redis } from "@/lib/upstash";
-import { prisma } from "@dub/prisma";
-import { APP_DOMAIN_WITH_NGROK, fetchWithTimeout } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { APP_DOMAIN_WITH_NGROK, fetchWithTimeout } from "@traaaction/utils";
 import { NextResponse } from "next/server";
 
 // GET /api/workspaces/[idOrSlug]/import/short – get all short.io domains for a workspace
 export const GET = withWorkspace(async ({ workspace }) => {
   const accessToken = await redis.get(`import:short:${workspace.id}`);
   if (!accessToken) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message: "No Short.io access token found",
     });
@@ -30,7 +30,7 @@ export const GET = withWorkspace(async ({ workspace }) => {
   if (data.error === "Unauthorized") {
     // delete the access token
     await redis.del(`import:short:${workspace.id}`);
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "unauthorized",
       message: "Invalid Short.io access token",
     });

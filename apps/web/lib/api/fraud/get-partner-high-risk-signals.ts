@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { Partner, Program } from "@dub/prisma/client";
+import { prisma } from "@traaaction/prisma";
+import { Partner, Program } from "@traaaction/prisma/client";
 
 // Checks for high-risk signals for a partner including cross-program bans
 // and duplicate payout methods.

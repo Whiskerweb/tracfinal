@@ -1,4 +1,4 @@
-import { cn, truncate } from "@dub/utils";
+import { cn, truncate } from "@traaaction/utils";
 import { X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";

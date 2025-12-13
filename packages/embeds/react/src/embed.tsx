@@ -1,6 +1,6 @@
 "use client";
 
-import { DubEmbedOptions, init } from "@dub/embed-core";
+import { DubEmbedOptions, init } from "@traaaction/embed-core";
 import { HTMLProps, memo, useEffect, useId, useRef } from "react";
 
 type Options = Omit<DubEmbedOptions, "token">;

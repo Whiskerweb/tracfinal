@@ -24,8 +24,8 @@ import {
   Trash,
   buttonVariants,
   useRouterStuff,
-} from "@dub/ui";
-import { cn, formatDate, getPrettyUrl } from "@dub/utils";
+} from "@traaaction/ui";
+import { cn, formatDate, getPrettyUrl } from "@traaaction/utils";
 import { isBefore } from "date-fns";
 import Linkify from "linkify-react";
 import { motion } from "motion/react";

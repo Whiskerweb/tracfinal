@@ -1,8 +1,8 @@
 import { isNotHostedImage, storage } from "@/lib/storage";
 import { bulkUpdateLinksBodySchema } from "@/lib/zod/schemas/links";
-import { prisma } from "@dub/prisma";
-import { Prisma } from "@dub/prisma/client";
-import { R2_URL, getParamsFromURL, nanoid, truncate } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { Prisma } from "@traaaction/prisma/client";
+import { R2_URL, getParamsFromURL, nanoid, truncate } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { z } from "zod";
 import { combineTagIds } from "../tags/combine-tag-ids";

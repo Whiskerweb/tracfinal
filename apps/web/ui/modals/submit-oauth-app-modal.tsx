@@ -1,7 +1,7 @@
 import { submitOAuthAppForReview } from "@/lib/actions/submit-oauth-app-for-review";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { OAuthAppProps } from "@/lib/types";
-import { BlurImage, Button, Logo, Modal } from "@dub/ui";
+import { BlurImage, Button, Logo, Modal } from "@traaaction/ui";
 import { useAction } from "next-safe-action/hooks";
 import {
   Dispatch,

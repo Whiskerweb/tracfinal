@@ -1,7 +1,7 @@
 import { LinkProps } from "@/lib/types";
-import { ArrowTurnRight2, LinkLogo } from "@dub/ui";
-import { getApexDomain, getPrettyUrl } from "@dub/utils";
-import { cn } from "@dub/utils/src";
+import { ArrowTurnRight2, LinkLogo } from "@traaaction/ui";
+import { getApexDomain, getPrettyUrl } from "@traaaction/utils";
+import { cn } from "@traaaction/utils/src";
 
 export function SimpleLinkCard({
   link,

@@ -1,5 +1,5 @@
-import { z } from "zod";
-import { DubApiError } from "../api/errors";
+﻿import { z } from "zod";
+import { TraaactionApiError } from "../api/errors";
 import { RegisterDomainSchema } from "../zod/schemas/domains";
 import { DYNADOT_API_KEY, DYNADOT_BASE_URL, DYNADOT_COUPON } from "./constants";
 
@@ -48,7 +48,7 @@ export const registerDomain = async ({ domain }: { domain: string }) => {
   );
 
   if (!response.ok) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message: `Failed to register domain: ${response.statusText}`,
     });
@@ -59,7 +59,7 @@ export const registerDomain = async ({ domain }: { domain: string }) => {
   const { Status, Error } = data.RegisterResponse;
 
   if (Status !== "success") {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message:
         Error ||

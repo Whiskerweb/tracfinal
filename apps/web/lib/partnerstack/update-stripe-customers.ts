@@ -1,7 +1,7 @@
-import { sendEmail } from "@dub/email";
-import ProgramImported from "@dub/email/templates/program-imported";
-import { prisma } from "@dub/prisma";
-import { Customer, Project } from "@dub/prisma/client";
+import { sendEmail } from "@traaaction/email";
+import ProgramImported from "@traaaction/email/templates/program-imported";
+import { prisma } from "@traaaction/prisma";
+import { Customer, Project } from "@traaaction/prisma/client";
 import Stripe from "stripe";
 import { stripeAppClient } from "../stripe";
 import { logImportError } from "../tinybird/log-import-error";

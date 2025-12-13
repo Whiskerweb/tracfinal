@@ -1,4 +1,4 @@
-import { DubApiError, ErrorCodes } from "@/lib/api/errors";
+﻿import { TraaactionApiError, ErrorCodes } from "@/lib/api/errors";
 import { createLink, processLink } from "@/lib/api/links";
 import { validatePartnerLinkUrl } from "@/lib/api/links/validate-partner-link-url";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
@@ -14,8 +14,8 @@ import {
   retrievePartnerLinksSchema,
 } from "@/lib/zod/schemas/partners";
 import { ProgramPartnerLinkSchema } from "@/lib/zod/schemas/programs";
-import { prisma } from "@dub/prisma";
-import { constructURLFromUTMParams } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { constructURLFromUTMParams } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 import { z } from "zod";
@@ -50,7 +50,7 @@ export const GET = withWorkspace(
     });
 
     if (!programEnrollment) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: "Partner not found.",
       });
@@ -79,7 +79,7 @@ export const POST = withWorkspace(
     });
 
     if (!program.domain || !program.url) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message:
           "You need to set a domain and url for this program before creating a link.",
@@ -103,7 +103,7 @@ export const POST = withWorkspace(
     });
 
     if (!partner) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: "Partner not found.",
       });
@@ -113,7 +113,7 @@ export const POST = withWorkspace(
 
     // shouldn't happen but just in case
     if (!partnerGroup) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: "This partner is not part of a partner group.",
       });
@@ -143,7 +143,7 @@ export const POST = withWorkspace(
     });
 
     if (error != null) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: code as ErrorCodes,
         message: error,
       });

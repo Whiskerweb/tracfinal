@@ -1,6 +1,6 @@
 import { geistMono, inter, satoshi } from "@/styles/fonts";
 import "@/styles/globals.css";
-import { cn, constructMetadata } from "@dub/utils";
+import { cn, constructMetadata } from "@traaaction/utils";
 import Script from "next/script";
 import RootProviders from "./providers";
 

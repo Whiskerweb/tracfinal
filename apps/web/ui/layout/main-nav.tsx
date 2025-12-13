@@ -1,7 +1,7 @@
 "use client";
 
-import { useMediaQuery } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { useMediaQuery } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { usePathname } from "next/navigation";
 import {
   ComponentType,

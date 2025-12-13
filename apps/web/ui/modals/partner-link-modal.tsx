@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { mutateSuffix } from "@/lib/swr/mutate";
 import useProgramEnrollment from "@/lib/swr/use-program-enrollment";
@@ -15,13 +15,13 @@ import {
   useEnterSubmit,
   useLocalStorage,
   useMediaQuery,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import {
   ArrowTurnLeft,
   Pen2,
   PenWriting,
   QRCode as QRCodeIcon,
-} from "@dub/ui/icons";
+} from "@traaaction/ui/icons";
 import {
   cn,
   getApexDomain,
@@ -30,7 +30,7 @@ import {
   linkConstructor,
   nanoid,
   punycode,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { AnimatePresence, motion } from "motion/react";
 import { useSession } from "next-auth/react";
 import { useParams } from "next/navigation";
@@ -115,7 +115,7 @@ function QRCodePreview({
       <LinkQRModal />
       <div className="flex items-center gap-2">
         <h4 className="text-sm font-medium text-neutral-700">QR Code</h4>
-        <InfoTooltip content="Set a custom QR code design to improve click-through rates. [Learn more.](https://dub.co/help/article/custom-qr-codes)" />
+        <InfoTooltip content="Set a custom QR code design to improve click-through rates. [Learn more.](https://traaaction.com/help/article/custom-qr-codes)" />
       </div>
       <div className="relative mt-2 h-24 overflow-hidden rounded-md border border-neutral-300">
         <Button
@@ -352,7 +352,7 @@ function PartnerLinkModalContent({
                 >
                   Short Link
                 </label>
-                <InfoTooltip content="This is the short link that will redirect to your destination URL. [Learn more.](https://dub.co/help/article/how-to-create-link)" />
+                <InfoTooltip content="This is the short link that will redirect to your destination URL. [Learn more.](https://traaaction.com/help/article/how-to-create-link)" />
               </div>
               {lockKey && (
                 <button
@@ -410,7 +410,7 @@ function PartnerLinkModalContent({
                 >
                   Destination URL
                 </label>
-                <InfoTooltip content="The URL your users will get redirected to when they visit your short link. [Learn more.](https://dub.co/help/article/how-to-create-link)" />
+                <InfoTooltip content="The URL your users will get redirected to when they visit your short link. [Learn more.](https://traaaction.com/help/article/how-to-create-link)" />
               </div>
               <div className="relative mt-1 flex rounded-md shadow-sm">
                 <div className="z-[1]">
@@ -464,7 +464,7 @@ function PartnerLinkModalContent({
               >
                 Comments
               </label>
-              <InfoTooltip content="Use comments to add context to your short links – for you and your team. [Learn more.](https://dub.co/help/article/link-comments)" />
+              <InfoTooltip content="Use comments to add context to your short links – for you and your team. [Learn more.](https://traaaction.com/help/article/link-comments)" />
             </div>
             <TextareaAutosize
               {...register("comments")}

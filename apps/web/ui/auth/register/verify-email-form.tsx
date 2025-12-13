@@ -1,8 +1,8 @@
 "use client";
 
 import { createUserAccountAction } from "@/lib/actions/create-user-account";
-import { AnimatedSizeContainer, Button, useMediaQuery } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { AnimatedSizeContainer, Button, useMediaQuery } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { OTPInput } from "input-otp";
 import { signIn } from "next-auth/react";
 import { useAction } from "next-safe-action/hooks";

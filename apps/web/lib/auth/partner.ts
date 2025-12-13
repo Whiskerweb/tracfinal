@@ -1,8 +1,8 @@
-import { DubApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { TraaactionApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { withAxiom } from "@/lib/axiom/server";
 import { PartnerProps } from "@/lib/types";
-import { prisma } from "@dub/prisma";
-import { getSearchParams, PARTNERS_DOMAIN } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { getSearchParams, PARTNERS_DOMAIN } from "@traaaction/utils";
 import { PartnerUser } from "@prisma/client";
 import { Permission } from "./partner-users/partner-user-permissions";
 import { throwIfNoPermission } from "./partner-users/throw-if-no-permission";
@@ -60,7 +60,7 @@ export const withPartnerProfile = (
         const session = await getSession();
 
         if (!session?.user?.id) {
-          throw new DubApiError({
+          throw new TraaactionApiError({
             code: "unauthorized",
             message: "Unauthorized: Login required.",
           });
@@ -70,7 +70,7 @@ export const withPartnerProfile = (
         const { defaultPartnerId, id: userId } = session.user;
 
         if (!defaultPartnerId) {
-          throw new DubApiError({
+          throw new TraaactionApiError({
             code: "not_found",
             message: "Partner profile not found.",
           });
@@ -98,7 +98,7 @@ export const withPartnerProfile = (
         }
 
         if (!success) {
-          throw new DubApiError({
+          throw new TraaactionApiError({
             code: "rate_limit_exceeded",
             message: "Too many requests.",
           });
@@ -124,7 +124,7 @@ export const withPartnerProfile = (
 
         // partnerUser relationship doesn't exist
         if (!partnerUser) {
-          throw new DubApiError({
+          throw new TraaactionApiError({
             code: "not_found",
             message: "Partner profile not found.",
           });

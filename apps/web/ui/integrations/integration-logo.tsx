@@ -1,5 +1,5 @@
-import { BlurImage } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { BlurImage } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { memo } from "react";
 
 export const IntegrationLogo = memo(

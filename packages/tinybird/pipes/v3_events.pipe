@@ -9,7 +9,7 @@ SQL >
 
     %
     SELECT link_id
-    FROM dub_links_metadata_latest FINAL
+    FROM traaaction_links_metadata_latest FINAL
     WHERE
         workspace_id
         = {{
@@ -48,13 +48,13 @@ SQL >
         CONCAT(country, '-', region) as region_processed,
         'click' as event
     FROM
-        {% if defined(customerId) %} dub_click_events_id
-        {% else %} dub_click_events_mv
+        {% if defined(customerId) %} traaaction_click_events_id
+        {% else %} traaaction_click_events_mv
         {% end %}
         {% if defined(customerId) %}
             PREWHERE click_id IN (
                 SELECT DISTINCT click_id
-                FROM dub_lead_events_mv
+                FROM traaaction_lead_events_mv
                 WHERE customer_id = {{ String(customerId) }}
             )
         {% end %}
@@ -112,7 +112,7 @@ SQL >
         splitByString('?', referer_url)[1] as referer_url_processed,
         CONCAT(country, '-', region) as region_processed,
         'lead' as event
-    FROM dub_lead_events_mv
+    FROM traaaction_lead_events_mv
     WHERE
         true
         {% if defined(workspaceId) %} AND workspace_id = {{ workspaceId }} {% end %}
@@ -190,7 +190,7 @@ SQL >
         CONCAT(country, '-', region) as region_processed,
         splitByString('?', referer_url)[1] as referer_url_processed,
         'sale' as event
-    FROM dub_sale_events_mv
+    FROM traaaction_sale_events_mv
     WHERE
         true
         {% if defined(workspaceId) %} AND workspace_id = {{ workspaceId }} {% end %}

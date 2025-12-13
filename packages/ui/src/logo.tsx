@@ -1,4 +1,4 @@
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 
 export function Logo({ className }: { className?: string }) {
   return (

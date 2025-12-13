@@ -1,10 +1,10 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { OAUTH_CONFIG } from "@/lib/api/oauth/constants";
 import { createToken } from "@/lib/api/oauth/utils";
 import { hashToken } from "@/lib/auth";
 import { generateRandomName } from "@/lib/names";
 import { refreshTokenSchema } from "@/lib/zod/schemas/oauth";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { NextRequest } from "next/server";
 import { z } from "zod";
 
@@ -36,7 +36,7 @@ export const refreshAccessToken = async (
   }
 
   if (!clientId) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "unauthorized",
       message: "Missing client_id",
     });
@@ -54,7 +54,7 @@ export const refreshAccessToken = async (
   });
 
   if (!oAuthApp) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "unauthorized",
       message: "OAuth app not found for the provided client_id",
     });
@@ -62,14 +62,14 @@ export const refreshAccessToken = async (
 
   if (!oAuthApp.pkce) {
     if (!clientSecret) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "unauthorized",
         message: "Missing client_secret",
       });
     }
 
     if (oAuthApp.hashedClientSecret !== (await hashToken(clientSecret))) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "unauthorized",
         message: "Invalid client_secret",
       });
@@ -95,14 +95,14 @@ export const refreshAccessToken = async (
   });
 
   if (!refreshTokenRecord) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "unauthorized",
       message: "Refresh token not found.",
     });
   }
 
   if (refreshTokenRecord.expiresAt < new Date()) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "unauthorized",
       message: "Refresh token expired.",
     });
@@ -134,7 +134,7 @@ export const refreshAccessToken = async (
   });
 
   if (!authorizedApp) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "unauthorized",
       message: "Integration installation not found.",
     });
@@ -144,7 +144,7 @@ export const refreshAccessToken = async (
   const { integration } = authorizedApp;
 
   if (integration.oAuthApp?.clientId !== clientId) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "unauthorized",
       message: "Client ID mismatch.",
     });

@@ -40,16 +40,16 @@ if (Test-Path "$ROOT\packages\analytics\dist\script.js") {
 
 # Check utils
 if (Test-Path "$ROOT\packages\utils\dist\index.mjs") {
-    Log "  ✅ @dub/utils - index.mjs"
+    Log "  ✅ @traaaction/utils - index.mjs"
 } else {
-    Log "  ❌ @dub/utils - index.mjs MANQUANT"
+    Log "  ❌ @traaaction/utils - index.mjs MANQUANT"
 }
 
 # Check UI
 if (Test-Path "$ROOT\packages\ui\dist") {
-    Log "  ✅ @dub/ui - dist/"
+    Log "  ✅ @traaaction/ui - dist/"
 } else {
-    Log "  ❌ @dub/ui - dist/ MANQUANT"
+    Log "  ❌ @traaaction/ui - dist/ MANQUANT"
 }
 
 # Check public
@@ -129,8 +129,8 @@ $buildOutput = pnpm next build 2>&1 | Out-String
 
 if ($buildOutput -match "Compiled successfully") {
     Log "  ✅ Next.js compile AVEC SUCCÈS"
-} elseif ($buildOutput -match "Error.*@dub/utils") {
-    Log "  ❌ ERREUR: @dub/utils toujours manquant"
+} elseif ($buildOutput -match "Error.*@traaaction/utils") {
+    Log "  ❌ ERREUR: @traaaction/utils toujours manquant"
 } elseif ($buildOutput -match "Error") {
     Log "  ⚠️  Erreur de compilation (voir détails ci-dessous)"
     $buildOutput -split "`n" | Select-Object -First 50 | ForEach-Object { Log "     $_" }

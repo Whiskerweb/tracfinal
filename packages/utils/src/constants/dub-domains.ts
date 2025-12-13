@@ -1,4 +1,4 @@
-import { DUB_WORKSPACE_ID, SHORT_DOMAIN } from "./main";
+﻿import { DUB_WORKSPACE_ID, SHORT_DOMAIN } from "./main";
 
 export const DUB_DOMAINS = [
   {
@@ -7,7 +7,7 @@ export const DUB_DOMAINS = [
     verified: true,
     primary: true,
     archived: false,
-    placeholder: "https://dub.co/help/article/what-is-dub",
+    placeholder: "https://traaaction.com/help/article/what-is-dub",
     allowedHostnames: [],
     description: "The default domain for all new accounts.",
     projectId: DUB_WORKSPACE_ID,
@@ -20,7 +20,7 @@ export const DUB_DOMAINS = [
           verified: true,
           primary: true,
           archived: false,
-          placeholder: "https://dub.co/help/article/what-is-dub",
+          placeholder: "https://traaaction.com/help/article/what-is-dub",
           allowedHostnames: [],
           description:
             "Premium short domain on Dub – only available on our Pro plan and above.",
@@ -142,7 +142,7 @@ export const DUB_DOMAINS = [
           primary: false,
           archived: false,
           placeholder:
-            "https://www.figma.com/design/YAfTk6SGV2HcSvL2415oED/Dub.co-Brand-Assets-(Public)?node-id=1-36593&t=QMKQNtUzxSSzG3hX-1",
+            "https://www.figma.com/design/YAfTk6SGV2HcSvL2415oED/traaaction.com-Brand-Assets-(Public)?node-id=1-36593&t=QMKQNtUzxSSzG3hX-1",
           allowedHostnames: ["figma.com"],
           description:
             "Branded domain for Figma links (portfolios, prototypes, presentations, etc.).",

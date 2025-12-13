@@ -1,8 +1,8 @@
 import useWorkspace from "@/lib/swr/use-workspace";
 import { LinkProps } from "@/lib/types";
-import { CopyButton, LinkLogo } from "@dub/ui";
-import { ArrowTurnRight2, ArrowUpRight } from "@dub/ui/icons";
-import { getApexDomain, getPrettyUrl, linkConstructor } from "@dub/utils";
+import { CopyButton, LinkLogo } from "@traaaction/ui";
+import { ArrowTurnRight2, ArrowUpRight } from "@traaaction/ui/icons";
+import { getApexDomain, getPrettyUrl, linkConstructor } from "@traaaction/utils";
 import Link from "next/link";
 import { CommentsBadge } from "../links/comments-badge";
 

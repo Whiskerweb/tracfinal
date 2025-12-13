@@ -1,4 +1,4 @@
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { Prisma } from "@prisma/client";
 import "dotenv-flow/config";
 

@@ -1,4 +1,4 @@
-import { currencyFormatter, DUB_WORDMARK, formatDate } from "@dub/utils";
+import { currencyFormatter, DUB_WORDMARK, formatDate } from "@traaaction/utils";
 import {
   Body,
   Container,

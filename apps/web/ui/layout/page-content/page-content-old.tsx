@@ -1,5 +1,5 @@
-import { MaxWidthWrapper } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { MaxWidthWrapper } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import { PropsWithChildren, ReactNode } from "react";

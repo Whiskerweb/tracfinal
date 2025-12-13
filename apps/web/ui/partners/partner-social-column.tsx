@@ -1,4 +1,4 @@
-import { BadgeCheck2Fill, Tooltip } from "@dub/ui";
+import { BadgeCheck2Fill, Tooltip } from "@traaaction/ui";
 
 export function PartnerSocialColumn({
   at,

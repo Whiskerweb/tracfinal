@@ -1,7 +1,7 @@
 import useProgram from "@/lib/swr/use-program";
-import { CircleArrowRight, DynamicTooltipWrapper, GreekTemple } from "@dub/ui";
-import { cn } from "@dub/utils";
-import { OG_AVATAR_URL } from "@dub/utils/src/constants";
+import { CircleArrowRight, DynamicTooltipWrapper, GreekTemple } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
+import { OG_AVATAR_URL } from "@traaaction/utils/src/constants";
 import { CircleMinus } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";

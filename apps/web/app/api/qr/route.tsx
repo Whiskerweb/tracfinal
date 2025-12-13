@@ -1,10 +1,10 @@
-import { handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { ratelimitOrThrow } from "@/lib/api/utils";
 import { getShortLinkViaEdge, getWorkspaceViaEdge } from "@/lib/planetscale";
 import { getDomainViaEdge } from "@/lib/planetscale/get-domain-via-edge";
 import { QRCodeSVG } from "@/lib/qr/utils";
 import { getQRCodeQuerySchema } from "@/lib/zod/schemas/qr";
-import { DUB_QR_LOGO, getSearchParams, isDubDomain } from "@dub/utils";
+import { Traaaction_QR_LOGO, getSearchParams, isDubDomain } from "@traaaction/utils";
 import { ImageResponse } from "next/og";
 import { NextRequest } from "next/server";
 
@@ -68,9 +68,9 @@ const getQRCodeLogo = async ({
 }) => {
   const shortLink = await getShortLinkViaEdge(url.split("?")[0]);
 
-  // Not a Dub link
+  // Not a Traaaction link
   if (!shortLink) {
-    return DUB_QR_LOGO;
+    return Traaaction_QR_LOGO;
   }
 
   const workspace = await getWorkspaceViaEdge({
@@ -78,7 +78,7 @@ const getQRCodeLogo = async ({
   });
 
   if (workspace?.plan === "free") {
-    return DUB_QR_LOGO;
+    return Traaaction_QR_LOGO;
   }
 
   // if hideLogo is set, return null
@@ -91,16 +91,16 @@ const getQRCodeLogo = async ({
     return logo;
   }
 
-  // if it's a Dub owned domain and no  workspace logo is set, use the Dub logo
+  // if it's a Traaaction owned domain and no  workspace logo is set, use the Traaaction logo
   if (isDubDomain(shortLink.domain) && !workspace?.logo) {
-    return DUB_QR_LOGO;
+    return Traaaction_QR_LOGO;
   }
 
   // if it's a custom domain, check if it has a logo
   const domain = await getDomainViaEdge(shortLink.domain);
 
-  // return domain logo if it has one, otherwise fallback to workspace logo, and finally fallback to Dub logo
-  return domain?.logo || workspace?.logo || DUB_QR_LOGO;
+  // return domain logo if it has one, otherwise fallback to workspace logo, and finally fallback to Traaaction logo
+  return domain?.logo || workspace?.logo || Traaaction_QR_LOGO;
 };
 
 export function OPTIONS() {

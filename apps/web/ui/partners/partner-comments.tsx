@@ -18,8 +18,8 @@ import {
   PenWriting,
   Popover,
   Trash,
-} from "@dub/ui";
-import { OG_AVATAR_URL, cn, formatDate } from "@dub/utils";
+} from "@traaaction/ui";
+import { OG_AVATAR_URL, cn, formatDate } from "@traaaction/utils";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";

@@ -1,13 +1,13 @@
-import { sendBatchEmail } from "@dub/email";
+import { sendBatchEmail } from "@traaaction/email";
 import {
   ResendBulkEmailOptions,
   ResendEmailOptions,
-} from "@dub/email/resend/types";
-import NewCommissionAlertPartner from "@dub/email/templates/new-commission-alert-partner";
-import NewSaleAlertProgramOwner from "@dub/email/templates/new-sale-alert-program-owner";
-import { prisma } from "@dub/prisma";
-import { Commission, PartnerGroup, Program, Project } from "@dub/prisma/client";
-import { chunk } from "@dub/utils";
+} from "@traaaction/email/resend/types";
+import NewCommissionAlertPartner from "@traaaction/email/templates/new-commission-alert-partner";
+import NewSaleAlertProgramOwner from "@traaaction/email/templates/new-sale-alert-program-owner";
+import { prisma } from "@traaaction/prisma";
+import { Commission, PartnerGroup, Program, Project } from "@traaaction/prisma/client";
+import { chunk } from "@traaaction/utils";
 
 // Send email to partner and program owners when a commission is created
 export async function notifyPartnerCommission({

@@ -1,8 +1,8 @@
 import usePartners from "@/lib/swr/use-partners";
 import { PartnerProps } from "@/lib/types";
 import { PARTNERS_MAX_PAGE_SIZE } from "@/lib/zod/schemas/partners";
-import { Combobox, ComboboxProps } from "@dub/ui";
-import { cn, OG_AVATAR_URL } from "@dub/utils";
+import { Combobox, ComboboxProps } from "@traaaction/ui";
+import { cn, OG_AVATAR_URL } from "@traaaction/utils";
 import { useEffect, useMemo, useState } from "react";
 import { useDebounce } from "use-debounce";
 

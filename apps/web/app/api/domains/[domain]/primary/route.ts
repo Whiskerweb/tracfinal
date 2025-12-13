@@ -1,7 +1,7 @@
-import { getDomainOrThrow } from "@/lib/api/domains/get-domain-or-throw";
+﻿import { getDomainOrThrow } from "@/lib/api/domains/get-domain-or-throw";
 import { transformDomain } from "@/lib/api/domains/transform-domain";
 import { withWorkspace } from "@/lib/auth";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { NextResponse } from "next/server";
 
 // POST /api/domains/[domain]/primary – set a domain as primary
@@ -10,7 +10,7 @@ export const POST = withWorkspace(
     const { slug: domain } = await getDomainOrThrow({
       workspace,
       domain: params.domain,
-      dubDomainChecks: true,
+      TraaactionDomainChecks: true,
     });
 
     const [domainRecord] = await Promise.all([

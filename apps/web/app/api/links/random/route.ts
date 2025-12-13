@@ -2,7 +2,7 @@ import { handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { ratelimitOrThrow } from "@/lib/api/utils";
 import { getRandomKey } from "@/lib/planetscale";
 import { domainKeySchema } from "@/lib/zod/schemas/links";
-import { getSearchParams } from "@dub/utils";
+import { getSearchParams } from "@traaaction/utils";
 import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "edge";

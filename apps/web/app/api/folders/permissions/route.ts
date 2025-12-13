@@ -4,7 +4,7 @@ import {
   findFolderUserRole,
   getFolderPermissions,
 } from "@/lib/folder/permissions";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { NextResponse } from "next/server";
 
 // GET /api/folders/permissions - get folders and their permissions for authenticated user

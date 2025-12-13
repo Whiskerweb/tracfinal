@@ -1,9 +1,9 @@
 import { markDomainAsDeleted } from "@/lib/api/domains/mark-domain-deleted";
-import { sendBatchEmail } from "@dub/email";
-import DomainDeleted from "@dub/email/templates/domain-deleted";
-import InvalidDomain from "@dub/email/templates/invalid-domain";
-import { prisma } from "@dub/prisma";
-import { log } from "@dub/utils";
+import { sendBatchEmail } from "@traaaction/email";
+import DomainDeleted from "@traaaction/email/templates/domain-deleted";
+import InvalidDomain from "@traaaction/email/templates/invalid-domain";
+import { prisma } from "@traaaction/prisma";
+import { log } from "@traaaction/utils";
 
 export const handleDomainUpdates = async ({
   domain,

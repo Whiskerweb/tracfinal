@@ -1,4 +1,4 @@
-import useWorkspace from "@/lib/swr/use-workspace";
+﻿import useWorkspace from "@/lib/swr/use-workspace";
 import { useWorkspaceStore } from "@/lib/swr/use-workspace-store";
 import {
   ArrowTurnRight2,
@@ -10,8 +10,8 @@ import {
   Modal,
   UserCheck,
   useScrollProgress,
-} from "@dub/ui";
-import { cn } from "@dub/utils";
+} from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import slugify from "@sindresorhus/slugify";
 import {
   Dispatch,
@@ -70,7 +70,7 @@ function DotLinkOfferModal({
                 >
                   1-year free .link domain
                 </a>{" "}
-                on Dub.
+                on Traaaction.
               </p>
               <div className="mt-6 rounded-xl border border-neutral-100 bg-neutral-50 p-4">
                 <RegisterDomainForm
@@ -100,7 +100,7 @@ function DotLinkOfferModal({
           <p className="mt-6 text-pretty text-center text-xs text-neutral-500">
             By claiming your .link domain, you agree to our{" "}
             <a
-              href="https://dub.co/help/article/free-dot-link-domain#terms-and-conditions"
+              href="https://traaaction.com/help/article/free-dot-link-domain#terms-and-conditions"
               target="_blank"
               className="underline transition-colors hover:text-neutral-700"
             >

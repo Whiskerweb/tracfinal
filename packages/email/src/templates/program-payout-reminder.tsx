@@ -1,4 +1,4 @@
-import { APP_DOMAIN, currencyFormatter, DUB_WORDMARK, pluralize } from "@dub/utils";
+import { APP_DOMAIN, currencyFormatter, DUB_WORDMARK, pluralize } from "@traaaction/utils";
 import {
   Body,
   Column,

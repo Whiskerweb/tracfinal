@@ -11,7 +11,7 @@ import {
   Sliders,
   useRouterStuff,
   UTM_PARAMETERS,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import {
   Calendar6,
   Cube,
@@ -35,7 +35,7 @@ import {
   Users,
   Users6,
   Window,
-} from "@dub/ui/icons";
+} from "@traaaction/ui/icons";
 import {
   capitalize,
   CONTINENTS,
@@ -47,7 +47,7 @@ import {
   nFormatter,
   OG_AVATAR_URL,
   REGIONS,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { readStreamableValue } from "ai/rsc";
 import { useParams } from "next/navigation";
 import posthog from "posthog-js";

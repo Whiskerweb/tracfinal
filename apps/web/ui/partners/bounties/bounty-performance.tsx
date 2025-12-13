@@ -1,7 +1,7 @@
 import { PERFORMANCE_BOUNTY_SCOPE_ATTRIBUTES } from "@/lib/api/bounties/performance-bounty-scope-attributes";
 import { isCurrencyAttribute } from "@/lib/api/workflows/utils";
 import { PartnerBountyProps } from "@/lib/types";
-import { cn, currencyFormatter, nFormatter } from "@dub/utils";
+import { cn, currencyFormatter, nFormatter } from "@traaaction/utils";
 
 export function BountyPerformance({ bounty }: { bounty: PartnerBountyProps }) {
   const performanceCondition = bounty.performanceCondition;

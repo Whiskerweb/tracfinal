@@ -1,4 +1,4 @@
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 
 // Calculate category similarity using Jaccard similarity
 export async function calculateCategorySimilarity(

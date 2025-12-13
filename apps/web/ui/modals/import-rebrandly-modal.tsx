@@ -12,8 +12,8 @@ import {
   Switch,
   useMediaQuery,
   useRouterStuff,
-} from "@dub/ui";
-import { fetcher, nFormatter } from "@dub/utils";
+} from "@traaaction/ui";
+import { fetcher, nFormatter } from "@traaaction/utils";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { motion } from "motion/react";
 import { useRouter, useSearchParams } from "next/navigation";

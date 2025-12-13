@@ -6,7 +6,7 @@ import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-progr
 import { withWorkspace } from "@/lib/auth";
 import { qstash } from "@/lib/cron";
 import { partnersExportQuerySchema } from "@/lib/zod/schemas/partners";
-import { APP_DOMAIN_WITH_NGROK } from "@dub/utils";
+import { APP_DOMAIN_WITH_NGROK } from "@traaaction/utils";
 import { NextResponse } from "next/server";
 
 const MAX_PARTNERS_TO_EXPORT = 1000;

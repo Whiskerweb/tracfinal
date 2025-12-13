@@ -1,6 +1,6 @@
 import { PartnerConversionScore } from "@/lib/types";
 import { PARTNER_CONVERSION_SCORES } from "@/lib/zod/schemas/partner-network";
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { SVGProps } from "react";
 
 export function ConversionScoreIcon({

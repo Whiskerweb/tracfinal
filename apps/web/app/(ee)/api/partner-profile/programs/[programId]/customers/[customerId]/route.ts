@@ -1,6 +1,6 @@
-import { getCustomerEvents } from "@/lib/analytics/get-customer-events";
+﻿import { getCustomerEvents } from "@/lib/analytics/get-customer-events";
 import { transformCustomer } from "@/lib/api/customers/transform-customer";
-import { DubApiError } from "@/lib/api/errors";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { getProgramEnrollmentOrThrow } from "@/lib/api/programs/get-program-enrollment-or-throw";
 import { withPartnerProfile } from "@/lib/auth/partner";
 import {
@@ -9,7 +9,7 @@ import {
 } from "@/lib/constants/program";
 import { generateRandomName } from "@/lib/names";
 import { PartnerProfileCustomerSchema } from "@/lib/zod/schemas/partner-profile";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -31,7 +31,7 @@ export const GET = withPartnerProfile(async ({ partner, params }) => {
     LARGE_PROGRAM_IDS.includes(program.id) &&
     totalCommissions < LARGE_PROGRAM_MIN_TOTAL_COMMISSIONS_CENTS
   ) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "forbidden",
       message: "This feature is not available for your program.",
     });
@@ -56,7 +56,7 @@ export const GET = withPartnerProfile(async ({ partner, params }) => {
   });
 
   if (!customer || customer?.projectId !== program.workspaceId) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message: "Customer is not part of this program.",
     });
@@ -68,7 +68,7 @@ export const GET = withPartnerProfile(async ({ partner, params }) => {
   });
 
   if (events.length === 0) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message: "Customer is not attributed to any links by this partner.",
     });

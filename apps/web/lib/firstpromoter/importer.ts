@@ -1,6 +1,6 @@
 import { qstash } from "@/lib/cron";
 import { redis } from "@/lib/upstash";
-import { APP_DOMAIN_WITH_NGROK } from "@dub/utils";
+import { APP_DOMAIN_WITH_NGROK } from "@traaaction/utils";
 import { FirstPromoterCredentials, FirstPromoterImportPayload } from "./types";
 
 export const PAGE_LIMIT = 100;

@@ -1,7 +1,7 @@
 import { RESOURCE_COLORS } from "@/ui/colors";
-import { prisma } from "@dub/prisma";
-import { EventType, Prisma, RewardStructure } from "@dub/prisma/client";
-import { randomValue } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { EventType, Prisma, RewardStructure } from "@traaaction/prisma/client";
+import { randomValue } from "@traaaction/utils";
 import { differenceInSeconds } from "date-fns";
 import { createId } from "../api/create-id";
 

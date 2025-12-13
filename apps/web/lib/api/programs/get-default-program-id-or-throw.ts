@@ -1,5 +1,5 @@
-import { WorkspaceProps } from "@/lib/types";
-import { DubApiError } from "../errors";
+﻿import { WorkspaceProps } from "@/lib/types";
+import { TraaactionApiError } from "../errors";
 
 export const getDefaultProgramIdOrThrow = (
   workspace: Pick<WorkspaceProps, "defaultProgramId">,
@@ -7,7 +7,7 @@ export const getDefaultProgramIdOrThrow = (
   const programId = workspace.defaultProgramId;
 
   if (!programId) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message: "Program not found",
     });

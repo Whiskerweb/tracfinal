@@ -6,7 +6,7 @@ import {
   NorthAmerica,
   Oceania,
   SouthAmerica,
-} from "@dub/ui/icons";
+} from "@traaaction/ui/icons";
 
 export function ContinentIcon({
   display,

@@ -1,4 +1,4 @@
-import { DUB_WORDMARK, linkConstructor, pluralize, timeAgo } from "@dub/utils";
+import { DUB_WORDMARK, linkConstructor, pluralize, timeAgo } from "@traaaction/utils";
 import {
   Body,
   Column,

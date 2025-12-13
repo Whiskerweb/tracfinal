@@ -1,6 +1,6 @@
 import { CommissionResponse } from "@/lib/types";
-import { StatusBadge } from "@dub/ui";
-import { currencyFormatter, formatDateTimeSmart, nFormatter } from "@dub/utils";
+import { StatusBadge } from "@traaaction/ui";
+import { currencyFormatter, formatDateTimeSmart, nFormatter } from "@traaaction/utils";
 import {
   flexRender,
   getCoreRowModel,

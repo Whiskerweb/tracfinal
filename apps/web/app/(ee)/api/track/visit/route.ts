@@ -1,6 +1,6 @@
-import { verifyAnalyticsAllowedHostnames } from "@/lib/analytics/verify-analytics-allowed-hostnames";
+﻿import { verifyAnalyticsAllowedHostnames } from "@/lib/analytics/verify-analytics-allowed-hostnames";
 import { COMMON_CORS_HEADERS } from "@/lib/api/cors";
-import { DubApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
+import { TraaactionApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { linkCache } from "@/lib/api/links/cache";
 import { recordClickCache } from "@/lib/api/links/record-click-cache";
 import { parseRequestBody } from "@/lib/api/utils";
@@ -10,7 +10,7 @@ import { getLinkViaEdge, getWorkspaceViaEdge } from "@/lib/planetscale";
 import { recordClick } from "@/lib/tinybird";
 import { RedisLinkProps } from "@/lib/types";
 import { formatRedisLink, redis } from "@/lib/upstash";
-import { isValidUrl, nanoid } from "@dub/utils";
+import { isValidUrl, nanoid } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
@@ -22,7 +22,7 @@ export const POST = withAxiom(async (req) => {
     const { domain, url, referrer } = await parseRequestBody(req);
 
     if (!domain || !url) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: "Missing domain or url",
       });
@@ -57,7 +57,7 @@ export const POST = withAxiom(async (req) => {
       });
 
       if (!link) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "not_found",
           message: `Link not found for domain: ${domain} and key: ${key}.`,
         });

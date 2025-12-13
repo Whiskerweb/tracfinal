@@ -1,8 +1,8 @@
-import { updateCampaignSchema } from "@/lib/zod/schemas/campaigns";
-import { prisma } from "@dub/prisma";
-import { Campaign, EmailDomain } from "@dub/prisma/client";
+﻿import { updateCampaignSchema } from "@/lib/zod/schemas/campaigns";
+import { prisma } from "@traaaction/prisma";
+import { Campaign, EmailDomain } from "@traaaction/prisma/client";
 import { z } from "zod";
-import { DubApiError } from "../errors";
+import { TraaactionApiError } from "../errors";
 import {
   CAMPAIGN_EDITABLE_STATUSES,
   CAMPAIGN_STATUS_TRANSITIONS,
@@ -24,7 +24,7 @@ export async function validateCampaign({
     const canTransition = validNextStatuses?.includes(input.status);
 
     if (!canTransition) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: `A ${campaign.status} campaign can't be moved to ${input.status}.`,
       });
@@ -42,7 +42,7 @@ export async function validateCampaign({
     input.scheduledAt
   ) {
     if (!CAMPAIGN_EDITABLE_STATUSES.includes(campaign.status)) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: `You can't make changes to a "${campaign.status}" campaign.`,
       });
@@ -85,14 +85,14 @@ export function validateCampaignFromAddress({
   emailDomains: Pick<EmailDomain, "slug" | "status">[];
 }) {
   if (emailDomains.length === 0) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message: `No email domains found for program (${campaign.programId}).`,
     });
   }
 
   if (!campaign.from) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message: `Campaign (${campaign.id}) from address is required.`,
     });
@@ -101,7 +101,7 @@ export function validateCampaignFromAddress({
   const parts = campaign.from.split("@");
 
   if (parts.length !== 2) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message: `Campaign (${campaign.id}) has an invalid email address format for 'from' field.`,
     });
@@ -114,14 +114,14 @@ export function validateCampaignFromAddress({
   );
 
   if (!emailDomain) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message: `Email domain (${domainPart}) not found in the program (${campaign.programId}) for campaign (${campaign.id}).`,
     });
   }
 
   if (emailDomain.status !== "verified") {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message: `Email domain (${domainPart}) is not verified in the program (${campaign.programId}) for campaign (${campaign.id}).`,
     });

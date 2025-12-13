@@ -1,7 +1,7 @@
-import { withSession } from "@/lib/auth";
-import { dub } from "@/lib/dub";
+﻿import { withSession } from "@/lib/auth";
+import { Traaaction } from "@/lib/dub";
 import { partnerCanViewMarketplace } from "@/lib/partners/get-discoverability-requirements";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { NextResponse } from "next/server";
 
 export const GET = withSession(async ({ session }) => {
@@ -45,7 +45,7 @@ export const GET = withSession(async ({ session }) => {
     }
   }
 
-  const { publicToken } = await dub.embedTokens.referrals({
+  const { publicToken } = await Traaaction.embedTokens.referrals({
     tenantId: session.user.id,
     partner: {
       name: session.user.name || session.user.email,

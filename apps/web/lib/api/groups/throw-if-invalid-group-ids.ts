@@ -1,6 +1,6 @@
-import { prisma } from "@dub/prisma";
-import { PartnerGroup } from "@dub/prisma/client";
-import { DubApiError } from "../errors";
+﻿import { prisma } from "@traaaction/prisma";
+import { PartnerGroup } from "@traaaction/prisma/client";
+import { TraaactionApiError } from "../errors";
 
 export async function throwIfInvalidGroupIds({
   programId,
@@ -26,7 +26,7 @@ export async function throwIfInvalidGroupIds({
     );
 
     if (invalidGroupIds?.length) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         message: `Invalid group IDs detected: ${invalidGroupIds.join(", ")}`,
         code: "bad_request",
       });

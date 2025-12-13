@@ -1,12 +1,12 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { linkCache } from "@/lib/api/links/cache";
 import { getLinkOrThrow } from "@/lib/api/links/get-link-or-throw";
 import { normalizeWorkspaceId } from "@/lib/api/workspaces/workspace-id";
 import { withWorkspace } from "@/lib/auth";
 import { verifyFolderAccess } from "@/lib/folder/permissions";
 import { recordLink } from "@/lib/tinybird";
-import { prisma } from "@dub/prisma";
-import { isDubDomain } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { isDubDomain } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 import { z } from "zod";
@@ -27,10 +27,10 @@ export const POST = withWorkspace(
     });
 
     if (!isDubDomain(link.domain)) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message:
-          "You can only transfer Dub default domain links to another workspace.",
+          "You can only transfer Traaaction default domain links to another workspace.",
       });
     }
 
@@ -46,7 +46,7 @@ export const POST = withWorkspace(
     const { newWorkspaceId } = transferLinkBodySchema.parse(await req.json());
 
     if (newWorkspaceId === workspace.id) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: "You cannot transfer a link to the same workspace.",
       });
@@ -69,14 +69,14 @@ export const POST = withWorkspace(
     });
 
     if (!newWorkspace || newWorkspace.users.length === 0) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: "New workspace not found.",
       });
     }
 
     if (newWorkspace.linksUsage >= newWorkspace.linksLimit) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
         message: "New workspace has reached its link limit.",
       });

@@ -1,8 +1,8 @@
-import { DubApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { TraaactionApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { verifyVercelSignature } from "@/lib/cron/verify-vercel";
-import { resend } from "@dub/email/resend/client";
-import { prisma } from "@dub/prisma";
-import { log } from "@dub/utils";
+import { resend } from "@traaaction/email/resend/client";
+import { prisma } from "@traaaction/prisma";
+import { log } from "@traaaction/utils";
 import { EmailDomain } from "@prisma/client";
 import { NextResponse } from "next/server";
 import { logAndRespond } from "../../utils";
@@ -16,7 +16,7 @@ export async function GET(req: Request) {
     await verifyVercelSignature(req);
 
     if (!resend) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "internal_server_error",
         message: "Resend is not configured.",
       });

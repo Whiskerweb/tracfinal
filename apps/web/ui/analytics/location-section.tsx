@@ -1,12 +1,12 @@
 import { SINGULAR_ANALYTICS_ENDPOINTS } from "@/lib/analytics/constants";
-import { useRouterStuff } from "@dub/ui";
+import { useRouterStuff } from "@traaaction/ui";
 import {
   FlagWavy,
   LocationPin,
   MapPosition,
   OfficeBuilding,
-} from "@dub/ui/icons";
-import { CONTINENTS, COUNTRIES, REGIONS } from "@dub/utils";
+} from "@traaaction/ui/icons";
+import { CONTINENTS, COUNTRIES, REGIONS } from "@traaaction/utils";
 import { useContext, useState } from "react";
 import { AnalyticsCard } from "./analytics-card";
 import { AnalyticsLoadingSpinner } from "./analytics-loading-spinner";

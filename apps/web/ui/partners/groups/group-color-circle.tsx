@@ -1,6 +1,6 @@
 import { GroupProps } from "@/lib/types";
 import { getResourceColorData, RAINBOW_CONIC_GRADIENT } from "@/ui/colors";
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 
 export function GroupColorCircle({
   group,

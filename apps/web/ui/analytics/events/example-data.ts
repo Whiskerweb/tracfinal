@@ -1,4 +1,4 @@
-const common = {
+﻿const common = {
   ip: "0.0.0.0",
   referer: "(direct)",
   qr: 0,
@@ -7,12 +7,12 @@ const common = {
   os: "Mac OS",
 };
 
-const dubLink = {
+const TraaactionLink = {
   id: "1",
   domain: "dub.link",
   key: "uxUrVCz",
-  shortLink: "https://dub.co/uxUrVCz",
-  url: "https://dub.co/",
+  shortLink: "https://traaaction.com/uxUrVCz",
+  url: "https://traaaction.com/",
 };
 
 const githubLink = {
@@ -25,19 +25,19 @@ const githubLink = {
 
 const steven = {
   name: "Steven Tey",
-  email: "steven@dub.co",
+  email: "steven@traaaction.com",
   avatar: "https://avatar.vercel.sh/s.png?text=S",
 };
 
 const tim = {
   name: "Tim Wilson",
-  email: "tim@dub.co",
+  email: "tim@traaaction.com",
   avatar: "https://avatar.vercel.sh/t.png?text=T",
 };
 
 const kiran = {
   name: "Kiran Kuriya",
-  email: "kiran@dub.co",
+  email: "kiran@traaaction.com",
   avatar: "https://avatar.vercel.sh/k.png?text=K",
 };
 
@@ -54,7 +54,7 @@ export const EXAMPLE_EVENTS_DATA = {
         continent: "NA",
         ...common,
       },
-      link: dubLink,
+      link: TraaactionLink,
     },
     {
       event: "click",
@@ -67,7 +67,7 @@ export const EXAMPLE_EVENTS_DATA = {
         continent: "NA",
         ...common,
       },
-      link: dubLink,
+      link: TraaactionLink,
     },
     {
       event: "click",
@@ -97,7 +97,7 @@ export const EXAMPLE_EVENTS_DATA = {
         continent: "NA",
         ...common,
       },
-      link: dubLink,
+      link: TraaactionLink,
       customer: steven,
     },
     {
@@ -113,7 +113,7 @@ export const EXAMPLE_EVENTS_DATA = {
         continent: "AS",
         ...common,
       },
-      link: dubLink,
+      link: TraaactionLink,
       customer: kiran,
     },
     {
@@ -152,7 +152,7 @@ export const EXAMPLE_EVENTS_DATA = {
         continent: "NA",
         ...common,
       },
-      link: dubLink,
+      link: TraaactionLink,
       customer: steven,
     },
     {
@@ -173,7 +173,7 @@ export const EXAMPLE_EVENTS_DATA = {
         continent: "NA",
         ...common,
       },
-      link: dubLink,
+      link: TraaactionLink,
       customer: tim,
     },
     {
@@ -194,7 +194,7 @@ export const EXAMPLE_EVENTS_DATA = {
         continent: "AS",
         ...common,
       },
-      link: dubLink,
+      link: TraaactionLink,
       customer: kiran,
     },
   ],

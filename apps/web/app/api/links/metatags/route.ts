@@ -1,7 +1,7 @@
-import { handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { ratelimitOrThrow } from "@/lib/api/utils";
 import { getUrlQuerySchema } from "@/lib/zod/schemas/links";
-import { APP_NAME } from "@dub/utils";
+import { APP_NAME } from "@traaaction/utils";
 import { NextRequest, NextResponse } from "next/server";
 import { getMetaTags } from "./utils";
 
@@ -16,7 +16,7 @@ export async function GET(req: NextRequest) {
       "Access-Control-Allow-Headers": "Content-Type",
     };
 
-    if (origin && origin.endsWith(".dub.co")) {
+    if (origin && origin.endsWith(".traaaction.com")) {
       corsHeaders["Access-Control-Allow-Origin"] = origin;
     }
 

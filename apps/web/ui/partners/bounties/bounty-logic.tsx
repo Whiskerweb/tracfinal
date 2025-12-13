@@ -7,9 +7,9 @@ import {
   InlineBadgePopoverContext,
   InlineBadgePopoverMenu,
 } from "@/ui/shared/inline-badge-popover";
-import { Trophy } from "@dub/ui/icons";
-import { cn, currencyFormatter } from "@dub/utils";
-import { useAddEditBountyForm } from "app/app.dub.co/(dashboard)/[slug]/(ee)/program/bounties/add-edit-bounty-sheet";
+import { Trophy } from "@traaaction/ui/icons";
+import { cn, currencyFormatter } from "@traaaction/utils";
+import { useAddEditBountyForm } from "app/app.traaaction.com/(dashboard)/[slug]/(ee)/program/bounties/add-edit-bounty-sheet";
 import { useContext } from "react";
 import { Controller } from "react-hook-form";
 
@@ -58,8 +58,8 @@ export function BountyLogic({ className }: { className?: string }) {
                 text={
                   field.value
                     ? PERFORMANCE_BOUNTY_SCOPE_ATTRIBUTES[
-                        field.value
-                      ].toLowerCase()
+                      field.value
+                    ].toLowerCase()
                     : "activity"
                 }
                 invalid={!field.value}
@@ -89,9 +89,9 @@ export function BountyLogic({ className }: { className?: string }) {
                 value
                   ? isCurrencyAttribute(attribute)
                     ? // value is in dollars, so we need to convert to cents
-                      currencyFormatter(value * 100, {
-                        trailingZeroDisplay: "stripIfInteger",
-                      })
+                    currencyFormatter(value * 100, {
+                      trailingZeroDisplay: "stripIfInteger",
+                    })
                     : value
                   : "amount"
               }

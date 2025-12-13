@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { PayoutStatus, Webhook } from "@dub/prisma/client";
+import { prisma } from "@traaaction/prisma";
+import { PayoutStatus, Webhook } from "@traaaction/prisma/client";
 import { z } from "zod";
 import { payoutWebhookEventSchema } from "../zod/schemas/payouts";
 

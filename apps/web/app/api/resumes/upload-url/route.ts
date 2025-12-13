@@ -1,6 +1,6 @@
-import { storage } from "@/lib/storage";
+﻿import { storage } from "@/lib/storage";
 import { ratelimit } from "@/lib/upstash";
-import { LOCALHOST_IP, nanoid, R2_URL } from "@dub/utils";
+import { LOCALHOST_IP, nanoid, R2_URL } from "@traaaction/utils";
 import { ipAddress } from "@vercel/functions";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -13,7 +13,7 @@ const CORS_HEADERS = new Headers({
 export const POST = async (req: NextRequest) => {
   const origin = req.headers.get("origin");
 
-  if (origin && (origin === "https://dub.co" || origin.endsWith(".dub.co"))) {
+  if (origin && (origin === "https://traaaction.com" || origin.endsWith(".traaaction.com"))) {
     CORS_HEADERS["Access-Control-Allow-Origin"] = origin;
   }
 

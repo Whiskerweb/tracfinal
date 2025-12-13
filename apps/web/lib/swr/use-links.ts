@@ -1,5 +1,5 @@
-import { useCurrentSubdomain, useRouterStuff } from "@dub/ui";
-import { fetcher } from "@dub/utils";
+import { useCurrentSubdomain, useRouterStuff } from "@traaaction/ui";
+import { fetcher } from "@traaaction/utils";
 import useSWR, { SWRConfiguration } from "swr";
 import { z } from "zod";
 import { ExpandedLinkProps, UserProps } from "../types";

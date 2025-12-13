@@ -1,6 +1,6 @@
-import { prisma } from "@dub/prisma";
-import { Prisma } from "@dub/prisma/client";
-import { nanoid, R2_URL } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { Prisma } from "@traaaction/prisma/client";
+import { nanoid, R2_URL } from "@traaaction/utils";
 import "dotenv-flow/config";
 import { storage } from "../lib/storage";
 

@@ -1,20 +1,20 @@
-import { createId } from "@/lib/api/create-id";
+﻿import { createId } from "@/lib/api/create-id";
 import { addDomainToVercel } from "@/lib/api/domains/add-domain-vercel";
-import { DubApiError } from "@/lib/api/errors";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { bulkCreateLinks } from "@/lib/api/links";
 import { withWorkspace } from "@/lib/auth";
 import { qstash } from "@/lib/cron";
 import { verifyFolderAccess } from "@/lib/folder/permissions";
 import { redis } from "@/lib/upstash";
-import { prisma } from "@dub/prisma";
-import { APP_DOMAIN_WITH_NGROK } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { APP_DOMAIN_WITH_NGROK } from "@traaaction/utils";
 import { NextResponse } from "next/server";
 
 // GET /api/workspaces/[idOrSlug]/import/rebrandly – get all Rebrandly domains for a workspace
 export const GET = withWorkspace(async ({ workspace }) => {
   const accessToken = await redis.get(`import:rebrandly:${workspace.id}`);
   if (!accessToken) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message: "No Rebrandly access token found",
     });
@@ -31,12 +31,12 @@ export const GET = withWorkspace(async ({ workspace }) => {
     if (error === "Unauthorized") {
       // delete the access token
       await redis.del(`import:rebrandly:${workspace.id}`);
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "unauthorized",
         message: "Invalid Rebrandly access token",
       });
     }
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message: error,
     });

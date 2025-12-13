@@ -1,5 +1,5 @@
-{
-  "name": "@dub/tailwind-config",
+﻿{
+  "name": "@traaaction/tailwind-config",
   "description": "Tailwindcss config for Dub",
   "version": "0.0.10",
   "main": "index.ts",
@@ -15,7 +15,7 @@
     "tailwindcss-radix": "^2.8.0"
   },
   "author": "Steven Tey <stevensteel97@gmail.com>",
-  "homepage": "https://dub.co",
+  "homepage": "https://traaaction.com",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/dubinc/dub.git"
@@ -25,7 +25,7 @@
   },
   "keywords": [
     "dub",
-    "dub.co",
+    "traaaction.com",
     "tailwind",
     "tailwindcss"
   ],

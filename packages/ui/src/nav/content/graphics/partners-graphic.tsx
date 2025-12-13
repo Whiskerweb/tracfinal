@@ -1,4 +1,4 @@
-import { capitalize, cn, nFormatter } from "@dub/utils";
+import { capitalize, cn, nFormatter } from "@traaaction/utils";
 
 export const PARTNERS = [
   {

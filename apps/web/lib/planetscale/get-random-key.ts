@@ -1,4 +1,4 @@
-import { nanoid } from "@dub/utils";
+import { nanoid } from "@traaaction/utils";
 import { checkIfKeyExists } from "./check-if-key-exists";
 
 export async function getRandomKey({

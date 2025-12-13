@@ -1,7 +1,7 @@
 import useWorkspace from "@/lib/swr/use-workspace";
 import { TokenProps } from "@/lib/types";
-import { Button, Key, Modal, Tooltip, useMediaQuery } from "@dub/ui";
-import { OG_AVATAR_URL } from "@dub/utils";
+import { Button, Key, Modal, Tooltip, useMediaQuery } from "@traaaction/ui";
+import { OG_AVATAR_URL } from "@traaaction/utils";
 import {
   Dispatch,
   SetStateAction,

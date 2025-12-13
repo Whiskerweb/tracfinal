@@ -1,4 +1,4 @@
-import { Appwrite } from "@/ui/guides/icons/appwrite";
+﻿import { Appwrite } from "@/ui/guides/icons/appwrite";
 import { Auth0 } from "@/ui/guides/icons/auth0";
 import { BetterAuth } from "@/ui/guides/icons/better-auth";
 import { Clerk } from "@/ui/guides/icons/clerk";
@@ -12,7 +12,7 @@ import { Shopify } from "@/ui/guides/icons/shopify";
 import { Supabase } from "@/ui/guides/icons/supabase";
 import { Webflow } from "@/ui/guides/icons/webflow";
 import { Wordpress } from "@/ui/guides/icons/wordpress";
-import { StripeIcon } from "@dub/ui/icons";
+import { StripeIcon } from "@traaaction/ui/icons";
 
 export type IntegrationType = "client-sdk" | "track-lead" | "track-sale";
 
@@ -40,7 +40,7 @@ export const sections: {
     type: "client-sdk",
     title: "Install client-side script",
     description:
-      "First, you need to install Dub's client-side script, which enables Dub to track click events and store them as a first-party cookie on your site.",
+      "First, you need to install Traaaction's client-side script, which enables Traaaction to track click events and store them as a first-party cookie on your site.",
   },
   {
     type: "track-lead",

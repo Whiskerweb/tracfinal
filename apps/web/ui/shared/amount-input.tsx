@@ -1,5 +1,5 @@
 import { handleMoneyInputChange, handleMoneyKeyDown } from "@/lib/form-utils";
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { forwardRef, InputHTMLAttributes } from "react";
 
 export type AmountType = "flat" | "percentage";

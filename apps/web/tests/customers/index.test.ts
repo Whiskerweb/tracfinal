@@ -1,4 +1,4 @@
-import { Customer } from "@/lib/types";
+﻿import { Customer } from "@/lib/types";
 import { CustomerEnrichedSchema } from "@/lib/zod/schemas/customers";
 import { describe, expect, test } from "vitest";
 import { IntegrationHarness } from "../utils/integration";
@@ -43,7 +43,7 @@ describe.sequential("/customers/**", async () => {
   test("PATCH /customers/{id}", async () => {
     const toUpdate = {
       name: "Updated",
-      avatar: "https://api.dub.co/og/avatar/1234567890",
+      avatar: "https://api.traaaction.com/og/avatar/1234567890",
     };
 
     const { status, data: customer } = await http.patch<Customer>({

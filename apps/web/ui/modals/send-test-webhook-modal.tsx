@@ -2,7 +2,7 @@ import { sendTestWebhookEvent } from "@/lib/actions/send-test-webhook";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { WebhookProps, WebhookTrigger } from "@/lib/types";
 import { WEBHOOK_TRIGGER_DESCRIPTIONS } from "@/lib/webhook/constants";
-import { Button, Combobox, ComboboxOption, Modal } from "@dub/ui";
+import { Button, Combobox, ComboboxOption, Modal } from "@traaaction/ui";
 import { useAction } from "next-safe-action/hooks";
 import {
   Dispatch,

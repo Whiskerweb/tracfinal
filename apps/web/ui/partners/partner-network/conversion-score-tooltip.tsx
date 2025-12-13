@@ -1,9 +1,9 @@
-import {
+﻿import {
   PARTNER_CONVERSION_SCORES,
   PARTNER_CONVERSION_SCORE_RATES,
 } from "@/lib/zod/schemas/partner-network";
-import { DynamicTooltipWrapper } from "@dub/ui";
-import { capitalize } from "@dub/utils";
+import { DynamicTooltipWrapper } from "@traaaction/ui";
+import { capitalize } from "@traaaction/utils";
 import { PropsWithChildren } from "react";
 import { ConversionScoreIcon } from "../conversion-score-icon";
 
@@ -50,7 +50,7 @@ export function ConversionScoreTooltip({
                   </div>
                   <p className="text-content-subtle mt-4 font-medium">
                     This score is the average click → sale conversion rate
-                    across all programs the partner is enrolled in on Dub.
+                    across all programs the partner is enrolled in on Traaaction.
                   </p>
                 </div>
               ),

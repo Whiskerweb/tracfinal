@@ -1,4 +1,4 @@
-import { MaxWidthWrapper } from "@dub/ui";
+import { MaxWidthWrapper } from "@traaaction/ui";
 import { PropsWithChildren } from "react";
 import { PageContentOld } from "./page-content";
 

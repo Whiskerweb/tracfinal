@@ -1,9 +1,9 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { withSession } from "@/lib/auth";
 import { PASSWORD_RESET_TOKEN_EXPIRY } from "@/lib/auth/constants";
-import { sendEmail } from "@dub/email";
-import ResetPasswordLink from "@dub/email/templates/reset-password-link";
-import { prisma } from "@dub/prisma";
+import { sendEmail } from "@traaaction/email";
+import ResetPasswordLink from "@traaaction/email/templates/reset-password-link";
+import { prisma } from "@traaaction/prisma";
 import { randomBytes } from "crypto";
 import { NextResponse } from "next/server";
 
@@ -21,7 +21,7 @@ export const POST = withSession(async ({ session }) => {
   });
 
   if (!user) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message:
         "You already have a password set. You can change it in your account settings.",

@@ -1,9 +1,9 @@
-import { mutatePrefix } from "@/lib/swr/mutate";
+﻿import { mutatePrefix } from "@/lib/swr/mutate";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { DomainProps } from "@/lib/types";
-import { Button, Modal } from "@dub/ui";
-import { Globe } from "@dub/ui/icons";
-import { currencyFormatter, formatDate } from "@dub/utils";
+import { Button, Modal } from "@traaaction/ui";
+import { Globe } from "@traaaction/ui/icons";
+import { currencyFormatter, formatDate } from "@traaaction/utils";
 import {
   Dispatch,
   SetStateAction,
@@ -87,12 +87,12 @@ function DomainAutoRenewalModal({
             <>
               Your domain is currently set to expire on{" "}
               <strong>{formatDate(expiresAt)}</strong>. By enabling
-              auto-renewal, Dub will automatically renew your domain for{" "}
+              auto-renewal, Traaaction will automatically renew your domain for{" "}
               <strong>{currencyFormatter(renewalFee)}</strong>.
             </>
           ) : (
             <>
-              Dub will automatically renew your domain for{" "}
+              Traaaction will automatically renew your domain for{" "}
               <strong>{currencyFormatter(renewalFee)}</strong>. By
               disabling auto-renewal, your domain <strong>{domain.slug}</strong>{" "}
               will expire on <strong>{formatDate(expiresAt)}</strong>.

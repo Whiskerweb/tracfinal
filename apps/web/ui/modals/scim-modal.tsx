@@ -1,4 +1,4 @@
-import useSCIM from "@/lib/swr/use-scim";
+﻿import useSCIM from "@/lib/swr/use-scim";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { SAMLProviderProps } from "@/lib/types";
 import {
@@ -10,8 +10,8 @@ import {
   Refresh2,
   Tick,
   useCopyToClipboard,
-} from "@dub/ui";
-import { SAML_PROVIDERS } from "@dub/utils";
+} from "@traaaction/ui";
+import { SAML_PROVIDERS } from "@traaaction/utils";
 import { Eye, EyeOff, FolderSync } from "lucide-react";
 import {
   Dispatch,
@@ -110,7 +110,7 @@ function SCIMModal({
                 Directory Provider
               </h2>
               <InfoTooltip
-                content={`Your directory provider is the IDP you use to manage your users. [${selectedProvider ? "Read the guide." : "Learn more."}](https://dub.co/help/${
+                content={`Your directory provider is the IDP you use to manage your users. [${selectedProvider ? "Read the guide." : "Learn more."}](https://traaaction.com/help/${
                   currentProvider
                     ? `article/${currentProvider.saml}-scim`
                     : "category/saml-sso"
@@ -142,7 +142,7 @@ function SCIMModal({
             </select>
             {currentProvider && (
               <a
-                href={`https://dub.co/help/article/${currentProvider.saml}-scim`}
+                href={`https://traaaction.com/help/article/${currentProvider.saml}-scim`}
                 target="_blank"
                 className="ml-2 mt-2 block text-sm text-neutral-500 underline"
               >
@@ -160,7 +160,7 @@ function SCIMModal({
                     {currentProvider.scimModalCopy.url}
                   </h2>
                   <InfoTooltip
-                    content={`Your directory provider is the IDP you use to manage your users. [Read the guide.](https://dub.co/help/article/${currentProvider.saml}-scim)`}
+                    content={`Your directory provider is the IDP you use to manage your users. [Read the guide.](https://traaaction.com/help/article/${currentProvider.saml}-scim)`}
                   />
                 </div>
                 <div className="mt-1 flex w-full items-center justify-between rounded-md border border-neutral-300 bg-white px-3 py-2 shadow-sm">
@@ -194,7 +194,7 @@ function SCIMModal({
                     {currentProvider.scimModalCopy.token}
                   </h2>
                   <InfoTooltip
-                    content={`Your directory provider is the IDP you use to manage your users. [Read the guide.](https://dub.co/help/article/${currentProvider.saml}-scim)`}
+                    content={`Your directory provider is the IDP you use to manage your users. [Read the guide.](https://traaaction.com/help/article/${currentProvider.saml}-scim)`}
                   />
                 </div>
                 <div className="mt-1 flex w-full items-center justify-between rounded-md border border-neutral-300 bg-white px-3 py-2 shadow-sm">

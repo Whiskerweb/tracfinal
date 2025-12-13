@@ -1,4 +1,4 @@
-import { useLocalStorage } from "@dub/ui";
+import { useLocalStorage } from "@traaaction/ui";
 import { useEffect } from "react";
 
 // Create a custom event channel for syncing

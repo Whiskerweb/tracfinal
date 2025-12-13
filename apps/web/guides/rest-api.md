@@ -1,9 +1,9 @@
-Dub's API is built on REST principles and is served over HTTPS. To ensure data privacy, unencrypted HTTP is not supported.
+﻿Dub's API is built on REST principles and is served over HTTPS. To ensure data privacy, unencrypted HTTP is not supported.
 
 The Base URL for all API endpoints is:
 
 ```bash
-https://api.dub.co
+https://api.traaaction.com
 ```
 
 ## Authentication
@@ -17,7 +17,7 @@ Authorization: Bearer dub_xxxxxx
 Here are examples of how to make a request to Dub's API using Node.js:
 
 ```javascript
-const response = await fetch("https://api.dub.co/links", {
+const response = await fetch("https://api.traaaction.com/links", {
   method: "GET",
   headers: {
     Authorization: "Bearer dub_xxxxxx",

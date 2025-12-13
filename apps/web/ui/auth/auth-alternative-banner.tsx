@@ -1,4 +1,4 @@
-import { DotsPattern } from "@dub/ui";
+import { DotsPattern } from "@traaaction/ui";
 import Link from "next/link";
 
 export function AuthAlternativeBanner({

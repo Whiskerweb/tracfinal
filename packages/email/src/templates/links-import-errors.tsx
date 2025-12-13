@@ -1,4 +1,4 @@
-import { DUB_WORDMARK, linkConstructor, truncate } from "@dub/utils";
+import { DUB_WORDMARK, linkConstructor, truncate } from "@traaaction/utils";
 import {
   Body,
   Column,

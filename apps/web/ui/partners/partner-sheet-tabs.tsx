@@ -1,6 +1,6 @@
 import { usePartnerCommentsCount } from "@/lib/swr/use-partner-comments-count";
-import { Msg, User } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Msg, User } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { LayoutGroup, motion } from "motion/react";
 import { Dispatch, SetStateAction, useId, useMemo } from "react";
 

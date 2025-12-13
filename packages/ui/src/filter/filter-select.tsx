@@ -1,4 +1,4 @@
-import { cn, truncate } from "@dub/utils";
+import { cn, truncate } from "@traaaction/utils";
 import { Command, useCommandState } from "cmdk";
 import { ChevronDown, ListFilter } from "lucide-react";
 import {

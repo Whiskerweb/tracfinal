@@ -1,5 +1,5 @@
-import { z } from "zod";
-import { DubApiError } from "../api/errors";
+﻿import { z } from "zod";
+import { TraaactionApiError } from "../api/errors";
 import { DomainStatusSchema } from "../zod/schemas/domains";
 import { DYNADOT_API_KEY, DYNADOT_BASE_URL } from "./constants";
 
@@ -40,7 +40,7 @@ export const searchDomainsAvailability = async ({
   );
 
   if (!response.ok) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message: `Failed to search domains: ${response.statusText}`,
     });
@@ -49,7 +49,7 @@ export const searchDomainsAvailability = async ({
   const data = schema.parse(await response.json());
 
   if (data.SearchResponse.ResponseCode === "-1") {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message: `Failed to search domains: ${data.SearchResponse}`,
     });

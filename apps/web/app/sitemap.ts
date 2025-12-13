@@ -1,6 +1,6 @@
-import { prisma } from "@dub/prisma";
-import { Prisma } from "@dub/prisma/client";
-import { PARTNERS_HOSTNAMES, SHORT_DOMAIN } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { Prisma } from "@traaaction/prisma/client";
+import { PARTNERS_HOSTNAMES, SHORT_DOMAIN } from "@traaaction/utils";
 import { MetadataRoute } from "next";
 import { headers } from "next/headers";
 

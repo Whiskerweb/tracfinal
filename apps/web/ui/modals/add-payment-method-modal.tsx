@@ -3,8 +3,8 @@
 import { DIRECT_DEBIT_PAYMENT_TYPES_INFO } from "@/lib/constants/payouts";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { X } from "@/ui/shared/icons";
-import { AnimatedSizeContainer, GreekTemple, Modal } from "@dub/ui";
-import { cn, COUNTRIES } from "@dub/utils";
+import { AnimatedSizeContainer, GreekTemple, Modal } from "@traaaction/ui";
+import { cn, COUNTRIES } from "@traaaction/utils";
 import { useRouter } from "next/navigation";
 import { CSSProperties, Dispatch, SetStateAction, useState } from "react";
 import { toast } from "sonner";

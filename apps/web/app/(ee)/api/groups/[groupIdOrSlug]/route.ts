@@ -1,7 +1,7 @@
-import { recordAuditLog } from "@/lib/api/audit-logs/record-audit-log";
+﻿import { recordAuditLog } from "@/lib/api/audit-logs/record-audit-log";
 import { isDiscountEquivalent } from "@/lib/api/discounts/is-discount-equivalent";
 import { queueDiscountCodeDeletion } from "@/lib/api/discounts/queue-discount-code-deletion";
-import { DubApiError } from "@/lib/api/errors";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { getGroupOrThrow } from "@/lib/api/groups/get-group-or-throw";
 import { includeProgramEnrollment } from "@/lib/api/links/include-program-enrollment";
 import { includeTags } from "@/lib/api/links/include-tags";
@@ -17,8 +17,8 @@ import {
   GroupSchema,
   updateGroupSchema,
 } from "@/lib/zod/schemas/groups";
-import { prisma } from "@dub/prisma";
-import { APP_DOMAIN_WITH_NGROK, constructURLFromUTMParams } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { APP_DOMAIN_WITH_NGROK, constructURLFromUTMParams } from "@traaaction/utils";
 import { DiscountCode } from "@prisma/client";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
@@ -78,7 +78,7 @@ export const PATCH = withWorkspace(
     // Only check slug uniqueness if slug is being updated
     if (slug && slug.toLowerCase() !== group.slug.toLowerCase()) {
       if (group.slug === DEFAULT_PARTNER_GROUP.slug) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "bad_request",
           message: "You cannot change the slug of the default group.",
         });
@@ -94,7 +94,7 @@ export const PATCH = withWorkspace(
       });
 
       if (existingGroup) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "bad_request",
           message: `Group with slug ${slug} already exists in your program.`,
         });
@@ -109,7 +109,7 @@ export const PATCH = withWorkspace(
       }, new Set<string>());
 
       if (linkFormatDomains.size !== additionalLinks.length) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "bad_request",
           message:
             "Duplicate link formats found. Please make sure all link formats have unique domains.",
@@ -303,7 +303,7 @@ export const DELETE = withWorkspace(
     ]);
 
     if (group.slug === DEFAULT_PARTNER_GROUP.slug) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
         message: "You cannot delete the default group of your program.",
       });

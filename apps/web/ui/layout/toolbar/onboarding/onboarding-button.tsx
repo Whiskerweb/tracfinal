@@ -1,11 +1,11 @@
-"use client";
+﻿"use client";
 
 import useDomainsCount from "@/lib/swr/use-domains-count";
 import useWorkspace from "@/lib/swr/use-workspace";
 import useWorkspaceUsers from "@/lib/swr/use-workspace-users";
 import { CheckCircleFill, ThreeDots } from "@/ui/shared/icons";
-import { Button, Popover, useLocalStorage, useMediaQuery } from "@dub/ui";
-import { CircleDotted, ExpandingArrow } from "@dub/ui/icons";
+import { Button, Popover, useLocalStorage, useMediaQuery } from "@traaaction/ui";
+import { CircleDotted, ExpandingArrow } from "@traaaction/ui/icons";
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -81,7 +81,7 @@ function OnboardingButtonInner({
               <div>
                 <span className="text-base font-medium">Getting Started</span>
                 <p className="mt-1 text-sm text-neutral-300">
-                  Get familiar with Dub by completing the{" "}
+                  Get familiar with Traaaction by completing the{" "}
                   <br className="hidden sm:block" />
                   following tasks
                 </p>

@@ -1,5 +1,5 @@
 import { WorkspaceProps } from "@/lib/types";
-import { fetcher } from "@dub/utils";
+import { fetcher } from "@traaaction/utils";
 import { useSession } from "next-auth/react";
 import useSWR from "swr";
 

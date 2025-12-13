@@ -1,4 +1,4 @@
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { PaginationState } from "@tanstack/react-table";
 import { PropsWithChildren } from "react";
 

@@ -1,5 +1,5 @@
-import { LoadingSpinner, useMediaQuery } from "@dub/ui";
-import { fetcher } from "@dub/utils";
+﻿import { LoadingSpinner, useMediaQuery } from "@traaaction/ui";
+import { fetcher } from "@traaaction/utils";
 import { Dispatch, SetStateAction, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
@@ -80,7 +80,7 @@ export default function UnsplashSearch({
                     className="underline underline-offset-2"
                     target="_blank"
                     rel="noopener noreferrer"
-                    href={`${photo.user.links.html}?utm_source=dub.co&utm_medium=referral`}
+                    href={`${photo.user.links.html}?utm_source=traaaction.com&utm_medium=referral`}
                   >
                     {photo.user.name}
                   </a>

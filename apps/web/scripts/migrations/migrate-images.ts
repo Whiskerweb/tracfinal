@@ -1,6 +1,6 @@
 import { storage } from "@/lib/storage";
-import { prisma } from "@dub/prisma";
-import { truncate } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { truncate } from "@traaaction/utils";
 import "dotenv-flow/config";
 
 async function main() {

@@ -2,8 +2,8 @@ import { markCommissionDuplicateAction } from "@/lib/actions/partners/mark-commi
 import { mutatePrefix } from "@/lib/swr/mutate";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { CommissionResponse } from "@/lib/types";
-import { Button, Modal, StatusBadge } from "@dub/ui";
-import { currencyFormatter, nFormatter } from "@dub/utils";
+import { Button, Modal, StatusBadge } from "@traaaction/ui";
+import { currencyFormatter, nFormatter } from "@traaaction/utils";
 import { useAction } from "next-safe-action/hooks";
 import React, { useCallback, useMemo, useState } from "react";
 import { toast } from "sonner";

@@ -1,5 +1,5 @@
 import { createId } from "@/lib/api/create-id";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { CommissionStatus, CommissionType } from "@prisma/client";
 import "dotenv-flow/config";
 import * as fs from "fs";

@@ -1,4 +1,4 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { withWorkspace } from "@/lib/auth";
 import { jackson } from "@/lib/jackson";
 import { NextResponse } from "next/server";
@@ -21,10 +21,10 @@ export const GET = withWorkspace(
     const { data, error } =
       await directorySyncController.directories.getByTenantAndProduct(
         workspace.id,
-        "Dub",
+        "Traaaction",
       );
     if (error) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "internal_server_error",
         message: error.message,
       });
@@ -49,9 +49,9 @@ export const POST = withWorkspace(
 
     const [data, _] = await Promise.all([
       directorySyncController.directories.create({
-        name: "Dub SCIM Directory",
+        name: "Traaaction SCIM Directory",
         tenant: workspace.id,
-        product: "Dub",
+        product: "Traaaction",
         type: provider,
       }),
       currentDirectoryId &&
@@ -77,7 +77,7 @@ export const DELETE = withWorkspace(
       await directorySyncController.directories.delete(directoryId);
 
     if (error) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: error.message,
       });

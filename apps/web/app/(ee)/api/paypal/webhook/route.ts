@@ -1,4 +1,4 @@
-import { log } from "@dub/utils";
+import { log } from "@traaaction/utils";
 import { payoutsItemFailed } from "./payouts-item-failed";
 import { payoutsItemSucceeded } from "./payouts-item-succeeded";
 import { verifySignature } from "./verify-signature";

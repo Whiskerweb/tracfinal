@@ -2,8 +2,8 @@ import { FRAUD_SEVERITY_CONFIG } from "@/lib/api/fraud/constants";
 import { useFraudEventsCount } from "@/lib/swr/use-fraud-events-count";
 import { FraudEventsCountByPartner } from "@/lib/types";
 import { ButtonLink } from "@/ui/placeholders/button-link";
-import { DynamicTooltipWrapper, Flag } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { DynamicTooltipWrapper, Flag } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { useParams, usePathname } from "next/navigation";
 
 interface PartnerFraudIndicatorProps {

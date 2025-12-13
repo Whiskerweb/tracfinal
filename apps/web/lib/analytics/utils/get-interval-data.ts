@@ -1,4 +1,4 @@
-import { DUB_FOUNDING_DATE } from "@dub/utils";
+import { DUB_FOUNDING_DATE } from "@traaaction/utils";
 import { DateTime } from "luxon";
 
 export const INTERVAL_DATA: Record<

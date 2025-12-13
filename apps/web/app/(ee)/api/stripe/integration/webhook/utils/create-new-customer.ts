@@ -1,4 +1,4 @@
-import { createId } from "@/lib/api/create-id";
+﻿import { createId } from "@/lib/api/create-id";
 import { detectAndRecordFraudEvent } from "@/lib/api/fraud/detect-record-fraud-event";
 import { includeTags } from "@/lib/api/links/include-tags";
 import { syncPartnerLinksStats } from "@/lib/api/partners/sync-partner-links-stats";
@@ -9,19 +9,19 @@ import { getClickEvent, recordLead } from "@/lib/tinybird";
 import { WebhookPartner } from "@/lib/types";
 import { sendWorkspaceWebhook } from "@/lib/webhook/publish";
 import { transformLeadEventData } from "@/lib/webhook/transform";
-import { prisma } from "@dub/prisma";
-import { Commission, WorkflowTrigger } from "@dub/prisma/client";
-import { nanoid, pick } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { Commission, WorkflowTrigger } from "@traaaction/prisma/client";
+import { nanoid, pick } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import type Stripe from "stripe";
 
 export async function createNewCustomer(event: Stripe.Event) {
   const stripeCustomer = event.data.object as Stripe.Customer;
   const stripeAccountId = event.account as string;
-  const dubCustomerExternalId = stripeCustomer.metadata?.dubCustomerId;
+  const TraaactionCustomerExternalId = stripeCustomer.metadata?.dubCustomerId;
   const clickId = stripeCustomer.metadata?.dubClickId;
 
-  // The client app should always send dubClickId (dub_id) via metadata
+  // The client app should always send TraaactionClickId (dub_id) via metadata
   if (!clickId) {
     return "Click ID not found in Stripe customer metadata, skipping...";
   }
@@ -52,7 +52,7 @@ export async function createNewCustomer(event: Stripe.Event) {
       email: stripeCustomer.email,
       stripeCustomerId: stripeCustomer.id,
       projectConnectId: stripeAccountId,
-      externalId: dubCustomerExternalId,
+      externalId: TraaactionCustomerExternalId,
       projectId: link.projectId,
       linkId,
       clickId,
@@ -174,5 +174,5 @@ export async function createNewCustomer(event: Stripe.Event) {
     ]),
   );
 
-  return `New Dub customer created: ${customer.id}. Lead event recorded: ${leadData.event_id}`;
+  return `New Traaaction customer created: ${customer.id}. Lead event recorded: ${leadData.event_id}`;
 }

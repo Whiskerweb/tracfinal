@@ -1,8 +1,8 @@
 "use client";
 
 import { programApplicationFormFieldSchema } from "@/lib/zod/schemas/program-application-form";
-import { Icon, Modal } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Icon, Modal } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { Dispatch, Fragment, ReactNode, SetStateAction, useState } from "react";
 import { useWatch } from "react-hook-form";
 import { z } from "zod";

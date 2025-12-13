@@ -1,4 +1,4 @@
-import { DubApiError, ErrorCodes } from "@/lib/api/errors";
+﻿import { TraaactionApiError, ErrorCodes } from "@/lib/api/errors";
 import { processLink, updateLink } from "@/lib/api/links";
 import { validatePartnerLinkUrl } from "@/lib/api/links/validate-partner-link-url";
 import { getProgramEnrollmentOrThrow } from "@/lib/api/programs/get-program-enrollment-or-throw";
@@ -8,8 +8,8 @@ import { withPartnerProfile } from "@/lib/auth/partner";
 import { NewLinkProps } from "@/lib/types";
 import { PartnerProfileLinkSchema } from "@/lib/zod/schemas/partner-profile";
 import { createPartnerLinkSchema } from "@/lib/zod/schemas/partners";
-import { prisma } from "@dub/prisma";
-import { getPrettyUrl } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { getPrettyUrl } from "@traaaction/utils";
 import { NextResponse } from "next/server";
 
 // PATCH /api/partner-profile/[programId]/links/[linkId] - update a link for a partner
@@ -37,14 +37,14 @@ export const PATCH = withPartnerProfile(
     });
 
     if (["banned", "deactivated"].includes(status)) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
         message: "You are banned from this program.",
       });
     }
 
     if (!group) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
         message:
           "You're not part of any group yet. Please reach out to the program owner to be added.",
@@ -54,14 +54,14 @@ export const PATCH = withPartnerProfile(
     const link = links.find((link) => link.id === linkId);
 
     if (!link) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: "Link not found.",
       });
     }
 
     if (!program.domain || !program.url) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message:
           "This program needs a domain and URL set before creating a link.",
@@ -72,7 +72,7 @@ export const PATCH = withPartnerProfile(
 
     if (linkUrlChanged) {
       if (link.partnerGroupDefaultLinkId) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "forbidden",
           message:
             "You cannot update the destination URL of your default link.",
@@ -136,7 +136,7 @@ export const PATCH = withPartnerProfile(
     });
 
     if (error != null) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: code as ErrorCodes,
         message: error,
       });

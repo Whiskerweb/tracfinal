@@ -4,8 +4,8 @@ import {
   PLAN_FEATURE_ICONS,
   STAGGER_CHILD_VARIANTS,
   Tooltip,
-} from "@dub/ui";
-import { cn, SELF_SERVE_PAID_PLANS } from "@dub/utils";
+} from "@traaaction/ui";
+import { cn, SELF_SERVE_PAID_PLANS } from "@traaaction/utils";
 import { motion } from "motion/react";
 
 export function PlanFeatures({

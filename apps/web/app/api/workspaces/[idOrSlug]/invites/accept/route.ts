@@ -1,9 +1,9 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { onboardingStepCache } from "@/lib/api/workspaces/onboarding-step-cache";
 import { withSession } from "@/lib/auth";
 import { exceededLimitError } from "@/lib/exceeded-limit-error";
 import { PlanProps } from "@/lib/types";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { NextResponse } from "next/server";
 
 // POST /api/workspaces/[idOrSlug]/invites/accept – accept a workspace invite
@@ -20,14 +20,14 @@ export const POST = withSession(async ({ session, params }) => {
   });
 
   if (!invite) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message: "This invite is not found.",
     });
   }
 
   if (invite.expires < new Date()) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "invite_expired",
       message: "This invite has expired.",
     });
@@ -42,7 +42,7 @@ export const POST = withSession(async ({ session, params }) => {
     });
 
     if (existingMembership) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "conflict",
         message: "You are already a member of this workspace.",
       });
@@ -72,7 +72,7 @@ export const POST = withSession(async ({ session, params }) => {
     });
 
     if (workspace._count.users >= workspace.usersLimit) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "exceeded_limit",
         message: exceededLimitError({
           plan: workspace.plan as PlanProps,

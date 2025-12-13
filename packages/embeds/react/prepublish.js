@@ -5,7 +5,7 @@ const pkgPath = path.resolve(__dirname, "package.json");
 const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf-8"));
 
 const packageDirMap = {
-  "@dub/embed-core": "../core",
+  "@traaaction/embed-core": "../core",
 };
 
 const depType = "dependencies";

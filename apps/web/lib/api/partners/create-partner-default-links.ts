@@ -4,7 +4,7 @@ import {
   UtmTemplateProps,
   WorkspaceProps,
 } from "@/lib/types";
-import { constructURLFromUTMParams, isFulfilled, nanoid } from "@dub/utils";
+import { constructURLFromUTMParams, isFulfilled, nanoid } from "@traaaction/utils";
 import { PartnerGroupDefaultLink } from "@prisma/client";
 import { bulkCreateLinks } from "../links";
 import { extractUtmParams } from "../utm/extract-utm-params";

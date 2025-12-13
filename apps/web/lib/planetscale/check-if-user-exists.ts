@@ -12,7 +12,7 @@ export const checkIfUserExists = async (userId: string): Promise<boolean> => {
   try {
     if (isEdgeRuntime) {
       // Edge Runtime: use prismaEdge (which may be mocked if no HTTP connection)
-      const { prismaEdge } = await import("@dub/prisma/edge");
+      const { prismaEdge } = await import("@traaaction/prisma/edge");
       
       const user = await prismaEdge.user.findUnique({
         where: { id: userId },
@@ -25,7 +25,7 @@ export const checkIfUserExists = async (userId: string): Promise<boolean> => {
       return user !== null;
     } else {
       // Node Runtime: use standard Prisma client for Railway
-      const { prisma } = await import("@dub/prisma");
+      const { prisma } = await import("@traaaction/prisma");
       
       const user = await prisma.user.findUnique({
         where: { id: userId },

@@ -1,7 +1,7 @@
 import useSAML from "@/lib/swr/use-saml";
 import useWorkspace from "@/lib/swr/use-workspace";
-import { BlurImage, Button, Logo, Modal } from "@dub/ui";
-import { SAML_PROVIDERS } from "@dub/utils";
+import { BlurImage, Button, Logo, Modal } from "@traaaction/ui";
+import { SAML_PROVIDERS } from "@traaaction/utils";
 import {
   Dispatch,
   SetStateAction,

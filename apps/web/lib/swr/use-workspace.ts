@@ -1,5 +1,5 @@
 import { ExtendedWorkspaceProps } from "@/lib/types";
-import { PRO_PLAN, fetcher, getNextPlan } from "@dub/utils";
+import { PRO_PLAN, fetcher, getNextPlan } from "@traaaction/utils";
 import { useParams, useSearchParams } from "next/navigation";
 import useSWR, { SWRConfiguration } from "swr";
 import { MEGA_WORKSPACE_LINKS_LIMIT } from "../constants/misc";

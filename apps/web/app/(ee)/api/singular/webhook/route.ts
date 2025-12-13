@@ -1,10 +1,10 @@
-import { DubApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { TraaactionApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { normalizeWorkspaceId } from "@/lib/api/workspaces/workspace-id";
 import { withAxiom } from "@/lib/axiom/server";
 import { trackSingularLeadEvent } from "@/lib/integrations/singular/track-lead";
 import { trackSingularSaleEvent } from "@/lib/integrations/singular/track-sale";
-import { prisma } from "@dub/prisma";
-import { getSearchParams } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { getSearchParams } from "@traaaction/utils";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -21,15 +21,15 @@ const singularToDubEvent = {
 const supportedEvents = Object.keys(singularToDubEvent);
 
 const authSchema = z.object({
-  dub_token: z
+  Traaaction_token: z
     .string()
     .min(1, "dub_token is required")
     .describe("Global token to identify Singular events."),
-  dub_workspace_id: z
+  Traaaction_workspace_id: z
     .string()
     .min(1, "dub_workspace_id is required")
     .describe(
-      "The Singular advertiser's workspace ID on Dub (see https://d.to/id).",
+      "The Singular advertiser's workspace ID on Traaaction (see https://d.to/id).",
     )
     .transform((v) => normalizeWorkspaceId(v)),
 });
@@ -40,7 +40,7 @@ const singularWebhookToken = process.env.SINGULAR_WEBHOOK_TOKEN;
 export const GET = withAxiom(async (req) => {
   try {
     if (!singularWebhookToken) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message:
           "SINGULAR_WEBHOOK_TOKEN is not set in the environment variables.",
@@ -49,11 +49,11 @@ export const GET = withAxiom(async (req) => {
 
     const queryParams = getSearchParams(req.url);
 
-    const { dub_token: token, dub_workspace_id: workspaceId } =
+    const { Traaaction_token: token, Traaaction_workspace_id: workspaceId } =
       authSchema.parse(queryParams);
 
     if (token !== singularWebhookToken) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "unauthorized",
         message: "Invalid Singular webhook token. Skipping event processing.",
       });
@@ -62,7 +62,7 @@ export const GET = withAxiom(async (req) => {
     const { event_name: eventName } = queryParams;
 
     if (!eventName) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: "event_name is required.",
       });
@@ -70,7 +70,7 @@ export const GET = withAxiom(async (req) => {
 
     if (!supportedEvents.includes(eventName)) {
       console.error(
-        `Event ${eventName} is not supported by Singular <> Dub integration.`,
+        `Event ${eventName} is not supported by Singular <> Traaaction integration.`,
       );
 
       return NextResponse.json("OK");
@@ -88,13 +88,13 @@ export const GET = withAxiom(async (req) => {
     });
 
     if (!workspace) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: `Workspace ${workspaceId} not found.`,
       });
     }
 
-    const dubEvent = singularToDubEvent[eventName];
+    const TraaactionEvent = singularToDubEvent[eventName];
 
     delete queryParams.dub_token;
     delete queryParams.dub_workspace_id;

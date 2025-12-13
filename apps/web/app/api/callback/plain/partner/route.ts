@@ -1,6 +1,6 @@
 import { plain } from "@/lib/plain";
-import { prisma } from "@dub/prisma";
-import { COUNTRIES, currencyFormatter, formatDate } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { COUNTRIES, currencyFormatter, formatDate } from "@traaaction/utils";
 import { uiComponent } from "@team-plain/typescript-sdk";
 import { NextRequest, NextResponse } from "next/server";
 import {

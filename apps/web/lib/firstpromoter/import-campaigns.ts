@@ -1,6 +1,6 @@
 import { RESOURCE_COLORS } from "@/ui/colors";
-import { prisma } from "@dub/prisma";
-import { randomValue } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { randomValue } from "@traaaction/utils";
 import slugify from "@sindresorhus/slugify";
 import { createId } from "../api/create-id";
 import { DEFAULT_PARTNER_GROUP } from "../zod/schemas/groups";

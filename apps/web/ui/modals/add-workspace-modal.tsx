@@ -1,4 +1,4 @@
-import { Logo, Modal, useRouterStuff } from "@dub/ui";
+﻿import { Logo, Modal, useRouterStuff } from "@traaaction/ui";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   Dispatch,
@@ -43,7 +43,7 @@ function AddWorkspaceModalHelper({
         <p className="-translate-y-2 text-balance text-center text-xs text-neutral-500">
           Set up a common space to manage your links with your team.{" "}
           <a
-            href="https://dub.co/help/article/what-is-a-workspace"
+            href="https://traaaction.com/help/article/what-is-a-workspace"
             target="_blank"
             className="cursor-help font-medium underline decoration-dotted underline-offset-2 transition-colors hover:text-neutral-700"
           >

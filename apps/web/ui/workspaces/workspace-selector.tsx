@@ -1,6 +1,6 @@
 import useWorkspaces from "@/lib/swr/use-workspaces";
-import { Button, Combobox } from "@dub/ui";
-import { OG_AVATAR_URL, cn } from "@dub/utils";
+import { Button, Combobox } from "@traaaction/ui";
+import { OG_AVATAR_URL, cn } from "@traaaction/utils";
 import { useMemo, useState } from "react";
 import { useAddWorkspaceModal } from "../modals/add-workspace-modal";
 

@@ -1,9 +1,9 @@
 import useProgram from "@/lib/swr/use-program";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { AnalyticsContext } from "@/ui/analytics/analytics-provider";
-import { LoadingSpinner, useRouterStuff } from "@dub/ui";
-import { FunnelChart } from "@dub/ui/charts";
-import { nFormatter } from "@dub/utils";
+import { LoadingSpinner, useRouterStuff } from "@traaaction/ui";
+import { FunnelChart } from "@traaaction/ui/charts";
+import { nFormatter } from "@traaaction/utils";
 import { useContext, useMemo } from "react";
 import { ProgramOverviewBlock } from "../program-overview-block";
 

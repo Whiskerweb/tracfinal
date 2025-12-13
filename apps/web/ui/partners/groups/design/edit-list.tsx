@@ -1,7 +1,7 @@
 "use client";
 
-import { Button, GripDotsVertical, Plus2, Trash } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Button, GripDotsVertical, Plus2, Trash } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import {
   AnimatePresence,
   motion,

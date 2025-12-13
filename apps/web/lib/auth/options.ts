@@ -1,13 +1,13 @@
-import { isBlacklistedEmail } from "@/lib/edge-config";
+﻿import { isBlacklistedEmail } from "@/lib/edge-config";
 import { jackson } from "@/lib/jackson";
 import { isStored, storage } from "@/lib/storage";
 import { UserProps } from "@/lib/types";
 import { ratelimit } from "@/lib/upstash";
-import { sendEmail } from "@dub/email";
-import LoginLink from "@dub/email/templates/login-link";
-import { prisma } from "@dub/prisma";
-import { PrismaClient } from "@dub/prisma/client";
-import { APP_DOMAIN_WITH_NGROK } from "@dub/utils";
+import { sendEmail } from "@traaaction/email";
+import LoginLink from "@traaaction/email/templates/login-link";
+import { prisma } from "@traaaction/prisma";
+import { PrismaClient } from "@traaaction/prisma/client";
+import { APP_DOMAIN_WITH_NGROK } from "@traaaction/utils";
 import { PrismaAdapter } from "@next-auth/prisma-adapter";
 import { waitUntil } from "@vercel/functions";
 import { User, type NextAuthOptions } from "next-auth";
@@ -196,7 +196,7 @@ export const authOptions: NextAuthOptions = {
     // Sign in with email and password
     CredentialsProvider({
       id: "credentials",
-      name: "Dub.co",
+      name: "traaaction.com",
       type: "credentials",
       credentials: {
         email: { type: "email" },

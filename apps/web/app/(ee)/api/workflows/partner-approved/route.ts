@@ -1,4 +1,4 @@
-import { triggerDraftBountySubmissionCreation } from "@/lib/api/bounties/trigger-draft-bounty-submissions";
+﻿import { triggerDraftBountySubmissionCreation } from "@/lib/api/bounties/trigger-draft-bounty-submissions";
 import { getGroupOrThrow } from "@/lib/api/groups/get-group-or-throw";
 import { createPartnerDefaultLinks } from "@/lib/api/partners/create-partner-default-links";
 import { getProgramEnrollmentOrThrow } from "@/lib/api/programs/get-program-enrollment-or-throw";
@@ -8,9 +8,9 @@ import { PlanProps, RewardProps } from "@/lib/types";
 import { sendWorkspaceWebhook } from "@/lib/webhook/publish";
 import { EnrolledPartnerSchema } from "@/lib/zod/schemas/partners";
 import { ProgramRewardDescription } from "@/ui/partners/program-reward-description";
-import { sendBatchEmail } from "@dub/email";
-import PartnerApplicationApproved from "@dub/email/templates/partner-application-approved";
-import { prisma } from "@dub/prisma";
+import { sendBatchEmail } from "@traaaction/email";
+import PartnerApplicationApproved from "@traaaction/email/templates/partner-application-approved";
+import { prisma } from "@traaaction/prisma";
 import { serve } from "@upstash/workflow/nextjs";
 import { z } from "zod";
 
@@ -40,7 +40,7 @@ type Payload = z.infer<typeof payloadSchema>;
  * 4. **Trigger Draft Bounty Submission Creation**: Triggers the creation of
  *    draft bounty submissions for the partner if they are eligible for performance bounties.
  *
- * 5. **Execute Dub Workflows**: Executes Dub workflows using the “partnerEnrolled” trigger.
+ * 5. **Execute Traaaction Workflows**: Executes Traaaction workflows using the “partnerEnrolled” trigger.
  */
 
 // POST /api/workflows/partner-approved
@@ -310,7 +310,7 @@ export const { POST } = serve<Payload>(
       });
     });
 
-    // Step 5: Execute Dub workflows using the “partnerEnrolled” trigger.
+    // Step 5: Execute Traaaction workflows using the “partnerEnrolled” trigger.
     await context.run("execute-workflows", async () => {
       logger.info({
         message:

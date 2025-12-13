@@ -1,6 +1,6 @@
 import { ONLINE_PRESENCE_PROVIDERS } from "@/lib/actions/partners/online-presence-providers";
-import { prisma } from "@dub/prisma";
-import { PARTNERS_DOMAIN, PARTNERS_DOMAIN_WITH_NGROK } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { PARTNERS_DOMAIN, PARTNERS_DOMAIN_WITH_NGROK } from "@traaaction/utils";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 

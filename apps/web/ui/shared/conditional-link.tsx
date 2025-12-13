@@ -1,5 +1,5 @@
-import { ArrowUpRight } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { ArrowUpRight } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import Link from "next/link";
 import { HTMLProps } from "react";
 

@@ -1,7 +1,7 @@
-import useWorkspace from "@/lib/swr/use-workspace";
+﻿import useWorkspace from "@/lib/swr/use-workspace";
 import { useWorkspaceStore } from "@/lib/swr/use-workspace-store";
-import { Button, Modal, useRouterStuff, useScrollProgress } from "@dub/ui";
-import { getPlanDetails, PLANS, PRO_PLAN } from "@dub/utils";
+import { Button, Modal, useRouterStuff, useScrollProgress } from "@traaaction/ui";
+import { getPlanDetails, PLANS, PRO_PLAN } from "@traaaction/utils";
 import { usePlausible } from "next-plausible";
 import { useSearchParams } from "next/navigation";
 import posthog from "posthog-js";
@@ -88,7 +88,7 @@ function UpgradedModal({
               className="scrollbar-hide max-h-[calc(100vh-400px)] overflow-y-auto pb-6 text-left"
             >
               <h1 className="text-lg font-semibold text-neutral-900">
-                Dub {plan?.name} looks good on you!
+                Traaaction {plan?.name} looks good on you!
               </h1>
               <p className="mt-2 text-sm text-neutral-600">
                 Thank you for upgrading to the {plan?.name} plan. You now have
@@ -132,7 +132,7 @@ function UpgradedModal({
             variant={dotLinkClaimed ? "primary" : "secondary"}
             text={
               dotLinkClaimed
-                ? "Go to Dub"
+                ? "Go to Traaaction"
                 : "No thanks, take me to the dashboard"
             }
             onClick={() => {
@@ -144,7 +144,7 @@ function UpgradedModal({
             <p className="mt-6 text-pretty text-center text-xs text-neutral-500">
               By claiming your .link domain, you agree to our{" "}
               <a
-                href="https://dub.co/help/article/free-dot-link-domain#terms-and-conditions"
+                href="https://traaaction.com/help/article/free-dot-link-domain#terms-and-conditions"
                 target="_blank"
                 className="underline transition-colors hover:text-neutral-700"
               >

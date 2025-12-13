@@ -1,4 +1,4 @@
-import { ImageResponse } from "next/og";
+﻿import { ImageResponse } from "next/og";
 import { NextRequest } from "next/server";
 import { getTheme } from "./utils";
 
@@ -16,7 +16,7 @@ export async function GET(
     "Access-Control-Allow-Headers": "Content-Type",
   };
 
-  if (origin && origin.endsWith(".dub.co")) {
+  if (origin && origin.endsWith(".traaaction.com")) {
     corsHeaders["Access-Control-Allow-Origin"] = origin;
   }
 

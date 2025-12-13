@@ -4,7 +4,7 @@ import useFolder from "@/lib/swr/use-folder";
 import useLinks from "@/lib/swr/use-links";
 import { LinkProps } from "@/lib/types";
 import { FolderIcon } from "@/ui/folders/folder-icon";
-import { Combobox, LinkLogo } from "@dub/ui";
+import { Combobox, LinkLogo } from "@traaaction/ui";
 import {
   cn,
   getApexDomain,
@@ -12,7 +12,7 @@ import {
   getUrlWithoutUTMParams,
   linkConstructor,
   truncate,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { ChevronRight, X } from "lucide-react";
 import Link from "next/link";
 import { PropsWithChildren, useMemo, useState } from "react";

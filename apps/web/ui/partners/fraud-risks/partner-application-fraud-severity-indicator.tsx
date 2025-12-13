@@ -2,7 +2,7 @@
 
 import { FRAUD_SEVERITY_CONFIG } from "@/lib/api/fraud/constants";
 import { FraudSeverity } from "@/lib/types";
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 
 export function PartnerApplicationFraudSeverityIndicator({
   severity,

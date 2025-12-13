@@ -1,5 +1,5 @@
-import { trackLead } from "@/lib/api/conversions/track-lead";
-import { DubApiError } from "@/lib/api/errors";
+﻿import { trackLead } from "@/lib/api/conversions/track-lead";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { parseRequestBody } from "@/lib/api/utils";
 import { withWorkspace } from "@/lib/auth";
 import { trackLeadRequestSchema } from "@/lib/zod/schemas/leads";
@@ -37,7 +37,7 @@ export const POST = withWorkspace(
     const customerExternalId = newExternalId || oldExternalId || oldCustomerId;
 
     if (!customerExternalId) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: "customerExternalId is required",
       });

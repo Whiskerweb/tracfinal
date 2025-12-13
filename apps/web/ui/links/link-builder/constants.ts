@@ -1,4 +1,4 @@
-import { LinkFormData } from "@/ui/links/link-builder/link-builder-provider";
+﻿import { LinkFormData } from "@/ui/links/link-builder/link-builder-provider";
 import { getABTestingLabel } from "@/ui/modals/link-builder/ab-testing-modal";
 import { getExpirationLabel } from "@/ui/modals/link-builder/expiration-modal";
 import { getPasswordLabel } from "@/ui/modals/link-builder/password-modal";
@@ -12,7 +12,7 @@ import {
   InfinityIcon,
   InputPassword,
   WindowSearch,
-} from "@dub/ui/icons";
+} from "@traaaction/ui/icons";
 import { Settings, User2 } from "lucide-react";
 import { UseFormSetValue } from "react-hook-form";
 
@@ -38,7 +38,7 @@ export const MORE_ITEMS: MoreItem[] = [
     label: "Link Cloaking",
     description:
       "Mask your destination URL so your users only see the short link in the browser address bar.",
-    learnMoreUrl: "https://dub.co/help/article/link-cloaking",
+    learnMoreUrl: "https://traaaction.com/help/article/link-cloaking",
     shortcutKey: "k",
     type: "boolean",
   },
@@ -48,7 +48,7 @@ export const MORE_ITEMS: MoreItem[] = [
     label: "Search Engine Indexing",
     description:
       "Allow search engines to index your short link. Disabled by default.",
-    learnMoreUrl: "https://dub.co/help/article/how-noindex-works",
+    learnMoreUrl: "https://traaaction.com/help/article/how-noindex-works",
     shortcutKey: "s",
     type: "boolean",
   },
@@ -76,7 +76,7 @@ export const MORE_ITEMS: MoreItem[] = [
     enabled: (data) => Boolean(data.partnerId),
     add: false,
     description: "Assign this link to a partner.",
-    learnMoreUrl: "https://dub.co/help/article/dub-partners",
+    learnMoreUrl: "https://traaaction.com/help/article/dub-partners",
   },
   {
     key: "advanced",
@@ -97,7 +97,7 @@ export const MOBILE_MORE_ITEMS: MoreItem[] = [
     badgeLabel: getExpirationLabel,
     description:
       "Set an expiration date for your links – after which it won't be accessible.",
-    learnMoreUrl: "https://dub.co/help/article/link-expiration",
+    learnMoreUrl: "https://traaaction.com/help/article/link-expiration",
     shortcutKey: "e",
     enabled: (data) => Boolean(data.expiresAt),
     type: "modal",
@@ -109,7 +109,7 @@ export const MOBILE_MORE_ITEMS: MoreItem[] = [
     badgeLabel: getTargetingLabel,
     description:
       "Target your links to specific audiences based on their location, device, or browser.",
-    learnMoreUrl: "https://dub.co/help/article/geo-targeting",
+    learnMoreUrl: "https://traaaction.com/help/article/geo-targeting",
     shortcutKey: "x",
     enabled: (data) =>
       Boolean(
@@ -133,7 +133,7 @@ export const MOBILE_MORE_ITEMS: MoreItem[] = [
     badgeLabel: getPasswordLabel,
     description:
       "Protect your links with a password so only authorized users can access them.",
-    learnMoreUrl: "https://dub.co/help/article/password-protected-links",
+    learnMoreUrl: "https://traaaction.com/help/article/password-protected-links",
     shortcutKey: "l",
     enabled: (data) => Boolean(data.password),
     type: "modal",

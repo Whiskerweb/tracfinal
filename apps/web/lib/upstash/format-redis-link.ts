@@ -1,4 +1,4 @@
-import { z } from "zod";
+﻿import { z } from "zod";
 import { ExpandedLink } from "../api/links/utils/transform-link";
 import { RedisLinkProps } from "../types";
 import { ABTestVariantsSchema } from "../zod/schemas/links";
@@ -55,7 +55,7 @@ export function formatRedisLink(link: ExpandedLink): RedisLinkProps {
       partner: {
         id: partner.id,
         name: partner.name,
-        image: partner.image || `https://api.dub.co/og/avatar/${partner.id}`,
+        image: partner.image || `https://api.traaaction.com/og/avatar/${partner.id}`,
       },
     }),
     ...(discount && {

@@ -1,6 +1,6 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { withSession } from "@/lib/auth";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { NextResponse } from "next/server";
 
 // POST /api/partner-profile/invites/accept – accept a partner invite
@@ -16,14 +16,14 @@ export const POST = withSession(async ({ session }) => {
     });
 
     if (!invite) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: "No invitation found for your email.",
       });
     }
 
     if (invite.expires < new Date()) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "invite_expired",
         message: "The invitation has been expired.",
       });
@@ -38,7 +38,7 @@ export const POST = withSession(async ({ session }) => {
     });
 
     if (existingPartnerMembership > 0) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "conflict",
         message:
           "You're already associated with another partner profile. A user can only belong to one partner profile at a time.",

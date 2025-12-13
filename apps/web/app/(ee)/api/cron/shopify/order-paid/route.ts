@@ -1,4 +1,4 @@
-import { DubApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { TraaactionApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { verifyQstashSignature } from "@/lib/cron/verify-qstash";
 import { processOrder } from "@/lib/integrations/shopify/process-order";
 import { redis } from "@/lib/upstash";
@@ -36,13 +36,13 @@ export async function POST(req: Request) {
       "clickId",
     );
 
-    // clickId is empty, order is not from a Dub link
+    // clickId is empty, order is not from a Traaaction link
     if (clickId === "") {
       // set key to expire in 24 hours
       await redis.expire(`shopify:checkout:${checkoutToken}`, 60 * 60 * 24);
 
       return new Response(
-        `[Shopify] Order is not from a Dub link. Skipping...`,
+        `[Shopify] Order is not from a Traaaction link. Skipping...`,
       );
     }
 
@@ -59,7 +59,7 @@ export async function POST(req: Request) {
 
     // Wait for the click event to come from Shopify pixel
     else {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message:
           "[Shopify] Click event not found. Waiting for Shopify pixel event...",

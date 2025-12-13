@@ -1,12 +1,12 @@
-import { getAnalytics } from "@/lib/analytics/get-analytics";
-import { DubApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { getAnalytics } from "@/lib/analytics/get-analytics";
+import { TraaactionApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { assertValidDateRangeForPlan } from "@/lib/api/utils/assert-valid-date-range-for-plan";
 import { exceededLimitError } from "@/lib/exceeded-limit-error";
 import { PlanProps } from "@/lib/types";
 import { ratelimit } from "@/lib/upstash";
 import { analyticsQuerySchema } from "@/lib/zod/schemas/analytics";
-import { prisma } from "@dub/prisma";
-import { DUB_DEMO_LINKS, DUB_WORKSPACE_ID, getSearchParams } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { Traaaction_DEMO_LINKS, Traaaction_WORKSPACE_ID, getSearchParams } from "@traaaction/utils";
 import { ipAddress } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
@@ -21,7 +21,7 @@ export const GET = async (req: Request) => {
     const { groupBy, domain, key, interval, start, end } = parsedParams;
 
     if (!domain || !key) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: "Missing domain or key query parameter",
       });
@@ -29,7 +29,7 @@ export const GET = async (req: Request) => {
 
     let link;
 
-    const demoLink = DUB_DEMO_LINKS.find(
+    const demoLink = Traaaction_DEMO_LINKS.find(
       (l) => l.domain === domain && l.key === key,
     );
 
@@ -37,7 +37,7 @@ export const GET = async (req: Request) => {
     if (demoLink) {
       link = {
         id: demoLink.id,
-        projectId: DUB_WORKSPACE_ID,
+        projectId: Traaaction_WORKSPACE_ID,
       };
     } else {
       link = await prisma.link.findUnique({
@@ -60,7 +60,7 @@ export const GET = async (req: Request) => {
 
       // if the link is explicitly private (publicStats === false)
       if (!link?.dashboard) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "forbidden",
           message: "This link does not have a public analytics dashboard",
         });
@@ -77,7 +77,7 @@ export const GET = async (req: Request) => {
       });
 
       if (workspace && workspace.usage > workspace.usageLimit) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "forbidden",
           message: exceededLimitError({
             plan: workspace.plan as PlanProps,
@@ -101,7 +101,7 @@ export const GET = async (req: Request) => {
       ).limit(`analytics-dashboard:${link.id}:${ip}:${groupBy}`);
 
       if (!success) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "rate_limit_exceeded",
           message: "Don't DDoS me pls 🥺",
         });

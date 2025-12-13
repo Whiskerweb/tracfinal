@@ -1,7 +1,7 @@
-import { sendEmail } from "@dub/email";
-import ProgramImported from "@dub/email/templates/program-imported";
-import { prisma } from "@dub/prisma";
-import { nanoid } from "@dub/utils";
+import { sendEmail } from "@traaaction/email";
+import ProgramImported from "@traaaction/email/templates/program-imported";
+import { prisma } from "@traaaction/prisma";
+import { nanoid } from "@traaaction/utils";
 import { CommissionStatus, Customer, Link, Program } from "@prisma/client";
 import { convertCurrencyWithFxRates } from "../analytics/convert-currency";
 import { isFirstConversion } from "../analytics/is-first-conversion";

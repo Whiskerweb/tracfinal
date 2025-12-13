@@ -21,7 +21,7 @@ jobs:
         with:
           version: 8
       - name: Install dependencies & build
-        run: pnpm --filter @dub/embed-core build
+        run: pnpm --filter @traaaction/embed-core build
 
       # - name: Deploy to Cloudflare Pages (https://www.dubcdn.com/embed/script.js)
       #   uses: cloudflare/wrangler-action@v3

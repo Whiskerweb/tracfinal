@@ -1,9 +1,9 @@
-{
+﻿{
   "uid": "dub-webhooks",
   "type": "webhooks",
   "config": {
     "settings": {
-      "targetUrl": "https://app.dub.co/api/hubspot/webhook",
+      "targetUrl": "https://app.traaaction.com/api/hubspot/webhook",
       "maxConcurrentRequests": 10
     },
     "subscriptions": {

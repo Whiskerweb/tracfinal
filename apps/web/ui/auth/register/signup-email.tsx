@@ -3,7 +3,7 @@
 import { sendOtpAction } from "@/lib/actions/send-otp";
 import { signUpSchema } from "@/lib/zod/schemas/auth";
 import { PasswordRequirements } from "@/ui/shared/password-requirements";
-import { Button, Input, useMediaQuery } from "@dub/ui";
+import { Button, Input, useMediaQuery } from "@traaaction/ui";
 import { useAction } from "next-safe-action/hooks";
 import { FormEvent, useCallback, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";

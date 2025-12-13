@@ -17,9 +17,9 @@ import {
   InlineBadgePopoverMenu,
 } from "@/ui/shared/inline-badge-popover";
 import { UpgradeRequiredToast } from "@/ui/shared/upgrade-required-toast";
-import { Button, InfoTooltip, Sheet, Switch } from "@dub/ui";
-import { CircleCheckFill, StripeIcon, Tag } from "@dub/ui/icons";
-import { capitalize, cn, pluralize } from "@dub/utils";
+import { Button, InfoTooltip, Sheet, Switch } from "@traaaction/ui";
+import { CircleCheckFill, StripeIcon, Tag } from "@traaaction/ui/icons";
+import { capitalize, cn, pluralize } from "@traaaction/utils";
 import { useAction } from "next-safe-action/hooks";
 import {
   Dispatch,

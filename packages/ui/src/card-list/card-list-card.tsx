@@ -1,4 +1,4 @@
-import { cn, isClickOnInteractiveChild } from "@dub/utils";
+import { cn, isClickOnInteractiveChild } from "@traaaction/utils";
 import { cva } from "class-variance-authority";
 import {
   PropsWithChildren,

@@ -20,7 +20,7 @@ Ce document résume tout ce qui a été collecté durant l’audit Traaaction (f
 
 - **Gestionnaire** : pnpm 8.6.10 + Turborepo (`package.json` racine).  
 - **Apps** : `apps/web` (Next.js 15 App Router, TypeScript, Tailwind).  
-- **Packages partagés** : `@dub/utils`, `@dub/prisma`, `@dub/email`, `@dub/ui`, `@dub/analytics`, etc.  
+- **Packages partagés** : `@traaaction/utils`, `@traaaction/prisma`, `@traaaction/email`, `@traaaction/ui`, `@dub/analytics`, etc.  
 - **Design & Assets** : `apps/web/public/branding`, `design/`, `docs/`.  
 - **Scripts** : `apps/web/scripts/*.ts` (maintenance, migrations, helpers).  
 - **Tests** : `apps/web/tests`, Vitest 4.x.  

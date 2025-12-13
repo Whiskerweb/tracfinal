@@ -1,4 +1,4 @@
-import { DUB_WORDMARK, getPlanDetails } from "@dub/utils";
+import { DUB_WORDMARK, getPlanDetails } from "@traaaction/utils";
 import {
   Body,
   Container,

@@ -1,10 +1,10 @@
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import {
   PartnerGroup,
   PartnerGroupDefaultLink,
   Program,
-} from "@dub/prisma/client";
-import { isRejected, nanoid } from "@dub/utils";
+} from "@traaaction/prisma/client";
+import { isRejected, nanoid } from "@traaaction/utils";
 import { createId } from "../api/create-id";
 import { bulkCreateLinks } from "../api/links";
 import { DEFAULT_PARTNER_GROUP } from "../zod/schemas/groups";

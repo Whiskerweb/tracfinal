@@ -1,4 +1,4 @@
-import { punyEncode } from "@dub/utils";
+import { punyEncode } from "@traaaction/utils";
 import {
   encodeKey,
   isCaseSensitiveDomain,

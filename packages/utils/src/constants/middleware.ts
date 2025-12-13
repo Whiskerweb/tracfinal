@@ -1,15 +1,15 @@
-export const DEFAULT_REDIRECTS = {
-  home: "https://dub.co",
-  dub: "https://dub.co",
-  signin: "https://app.dub.co/login",
-  login: "https://app.dub.co/login",
-  register: "https://app.dub.co/register",
-  signup: "https://app.dub.co/register",
-  app: "https://app.dub.co",
-  dashboard: "https://app.dub.co",
-  links: "https://app.dub.co/links",
-  settings: "https://app.dub.co/settings",
-  welcome: "https://app.dub.co/onboarding/welcome",
+﻿export const DEFAULT_REDIRECTS = {
+  home: "https://traaaction.com",
+  dub: "https://traaaction.com",
+  signin: "https://app.traaaction.com/login",
+  login: "https://app.traaaction.com/login",
+  register: "https://app.traaaction.com/register",
+  signup: "https://app.traaaction.com/register",
+  app: "https://app.traaaction.com",
+  dashboard: "https://app.traaaction.com",
+  links: "https://app.traaaction.com/links",
+  settings: "https://app.traaaction.com/settings",
+  welcome: "https://app.traaaction.com/onboarding/welcome",
   discord: "https://twitter.com/dubdotco", // placeholder for now
 };
 

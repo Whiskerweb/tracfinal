@@ -8,9 +8,9 @@ import { verifyQstashSignature } from "@/lib/cron/verify-qstash";
 import { verifyVercelSignature } from "@/lib/cron/verify-vercel";
 import { getRewardAmount } from "@/lib/partners/get-reward-amount";
 import { analyticsResponse } from "@/lib/zod/schemas/analytics-response";
-import { prisma } from "@dub/prisma";
-import { CommissionType, Prisma } from "@dub/prisma/client";
-import { APP_DOMAIN_WITH_NGROK, nFormatter } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { CommissionType, Prisma } from "@traaaction/prisma/client";
+import { APP_DOMAIN_WITH_NGROK, nFormatter } from "@traaaction/utils";
 import { z } from "zod";
 import { logAndRespond } from "../utils";
 

@@ -8,7 +8,7 @@ import {
   BountySubmissionRejectionReason,
   BountySubmissionStatus,
   BountyType,
-} from "@dub/prisma/client";
+} from "@traaaction/prisma/client";
 import { z } from "zod";
 import { CommissionSchema } from "./commissions";
 import { GroupSchema } from "./groups";

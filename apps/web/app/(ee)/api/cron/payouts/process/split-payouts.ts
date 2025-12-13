@@ -1,10 +1,10 @@
-import { createId } from "@/lib/api/create-id";
+﻿import { createId } from "@/lib/api/create-id";
 import { getPayoutEligibilityFilter } from "@/lib/api/payouts/payout-eligibility-filter";
 import {
   CUTOFF_PERIOD,
   CUTOFF_PERIOD_TYPES,
 } from "@/lib/partners/cutoff-period";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { Program } from "@prisma/client";
 import { endOfMonth } from "date-fns";
 
@@ -97,7 +97,7 @@ export async function splitPayouts({
               (total, commission) => total + commission.earnings,
               0,
             ),
-            description: `Dub Partners payout (${program.name})`,
+            description: `Traaaction Partners payout (${program.name})`,
           },
         });
 

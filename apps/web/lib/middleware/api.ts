@@ -1,12 +1,12 @@
-import { parse } from "@/lib/middleware/utils";
+﻿import { parse } from "@/lib/middleware/utils";
 import { NextRequest, NextResponse } from "next/server";
 
 export function ApiMiddleware(req: NextRequest) {
   const { fullPath } = parse(req);
 
-  // redirect to dub.co for /metatags
+  // redirect to traaaction.com for /metatags
   if (fullPath.startsWith("/metatags")) {
-    return NextResponse.redirect("https://dub.co", {
+    return NextResponse.redirect("https://traaaction.com", {
       status: 301,
     });
   }

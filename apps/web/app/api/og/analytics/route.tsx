@@ -1,11 +1,11 @@
 import { getStartEndDates } from "@/lib/analytics/utils/get-start-end-dates";
-import { prismaEdge } from "@dub/prisma/edge";
+import { prismaEdge } from "@traaaction/prisma/edge";
 import {
   GOOGLE_FAVICON_URL,
   getApexDomain,
   linkConstructor,
   nFormatter,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { ImageResponse } from "next/og";
 import { NextRequest } from "next/server";
 
@@ -48,7 +48,7 @@ export async function GET(req: NextRequest) {
   });
 
   const timeseriesData = await fetch(
-    `https://api.us-east.tinybird.co/v0/pipes/v2_timeseries.json?${new URLSearchParams(
+    `${process.env.TINYBIRD_API_URL}/v0/pipes/v2_timeseries.json?${new URLSearchParams(
       {
         event: "clicks",
         linkId: link.id,
@@ -82,7 +82,7 @@ export async function GET(req: NextRequest) {
           <div tw="flex items-center">
             <img
               tw="rounded-full w-10 h-10"
-              src={`${GOOGLE_FAVICON_URL}${getApexDomain(link.url || "dub.co")}`}
+              src={`${GOOGLE_FAVICON_URL}${getApexDomain(link.url || "traaaction.com")}`}
               alt="favicon"
             />
             <h1 tw="text-4xl font-bold ml-4">

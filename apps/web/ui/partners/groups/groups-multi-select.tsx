@@ -10,8 +10,8 @@ import {
   ScrollContainer,
   ToggleGroup,
   Users6,
-} from "@dub/ui";
-import { cn } from "@dub/utils";
+} from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { Command } from "cmdk";
 import { useCallback, useEffect, useState } from "react";
 import { useDebounce } from "use-debounce";

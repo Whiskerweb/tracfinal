@@ -1,13 +1,13 @@
-import { createId } from "@/lib/api/create-id";
-import { DubApiError } from "@/lib/api/errors";
+﻿import { createId } from "@/lib/api/create-id";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { OAUTH_CONFIG } from "@/lib/api/oauth/constants";
 import { createToken } from "@/lib/api/oauth/utils";
 import { parseRequestBody } from "@/lib/api/utils";
 import { hashToken, withWorkspace } from "@/lib/auth";
 import { storage } from "@/lib/storage";
 import { createOAuthAppSchema, oAuthAppSchema } from "@/lib/zod/schemas/oauth";
-import { prisma } from "@dub/prisma";
-import { nanoid } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { nanoid } from "@traaaction/utils";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -65,7 +65,7 @@ export const POST = withWorkspace(
     });
 
     if (integration) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "conflict",
         message: `The slug "${slug}" is already in use.`,
       });
@@ -142,12 +142,12 @@ export const POST = withWorkspace(
       );
     } catch (error) {
       if (error.code === "P2002") {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "conflict",
           message: `The slug "${slug}" is already in use.`,
         });
       } else {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "internal_server_error",
           message: error.message,
         });

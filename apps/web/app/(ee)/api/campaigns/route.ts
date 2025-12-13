@@ -13,7 +13,7 @@ import {
   WORKFLOW_ACTION_TYPES,
   WORKFLOW_ATTRIBUTE_TRIGGER,
 } from "@/lib/zod/schemas/workflows";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { CampaignStatus } from "@prisma/client";
 import { NextResponse } from "next/server";
 

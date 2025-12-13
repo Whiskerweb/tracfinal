@@ -1,4 +1,4 @@
-import { EventType, Link, Prisma, Reward } from "@dub/prisma/client";
+import { EventType, Link, Prisma, Reward } from "@traaaction/prisma/client";
 import { serializeReward } from "../api/partners/serialize-reward";
 import { RewardContext } from "../types";
 import {

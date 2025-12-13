@@ -1,4 +1,4 @@
-import { REDIRECTION_QUERY_PARAM } from "@dub/utils/src/constants";
+﻿import { REDIRECTION_QUERY_PARAM } from "@traaaction/utils/src/constants";
 import { describe, expect, test } from "vitest";
 import { env } from "../utils/env";
 import { IntegrationHarness } from "../utils/integration";
@@ -18,7 +18,7 @@ describe.runIf(env.CI)("Link Redirects", async () => {
   test("root", async () => {
     const response = await fetch(h.baseUrl, fetchOptions);
 
-    // the location should start with "https://dub.co"
+    // the location should start with "https://traaaction.com"
     expect(response.headers.get("location")).toMatch(/^https:\/\/dub\.co\//);
     expect(response.headers.get("x-powered-by")).toBe(poweredBy);
     expect(response.status).toBe(301);
@@ -35,7 +35,7 @@ describe.runIf(env.CI)("Link Redirects", async () => {
   test("disabled link", async () => {
     const response = await fetch(`${h.baseUrl}/disabled`, fetchOptions);
 
-    expect(response.headers.get("location")).toBe("https://dub.co/");
+    expect(response.headers.get("location")).toBe("https://traaaction.com/");
     expect(response.headers.get("x-powered-by")).toBe(poweredBy);
     expect(response.status).toBe(302);
   });
@@ -190,7 +190,7 @@ describe.runIf(env.CI)("Link Redirects", async () => {
     );
 
     expect(response.headers.get("location")).toBe(
-      "https://dub.co/blog?emptyquery",
+      "https://traaaction.com/blog?emptyquery",
     );
     expect(response.headers.get("x-powered-by")).toBe(poweredBy);
     expect(response.status).toBe(302);
@@ -203,7 +203,7 @@ describe.runIf(env.CI)("Link Redirects", async () => {
     );
 
     expect(response.headers.get("location")).toBe(
-      "https://dub.co/changelog/case-insensitive-links",
+      "https://traaaction.com/changelog/case-insensitive-links",
     );
     expect(response.headers.get("x-powered-by")).toBe(poweredBy);
     expect(response.status).toBe(302);
@@ -215,7 +215,7 @@ describe.runIf(env.CI)("Link Redirects", async () => {
       fetchOptions,
     );
 
-    expect(response.headers.get("location")).toBe("https://dub.co/");
+    expect(response.headers.get("location")).toBe("https://traaaction.com/");
     expect(response.headers.get("x-powered-by")).toBe(poweredBy);
     expect(response.status).toBe(302);
   });
@@ -226,7 +226,7 @@ describe.runIf(env.CI)("Link Redirects", async () => {
       fetchOptions,
     );
 
-    expect(response.headers.get("location")).toBe("https://dub.co/");
+    expect(response.headers.get("location")).toBe("https://traaaction.com/");
     expect(response.headers.get("x-powered-by")).toBe(poweredBy);
     expect(response.status).toBe(302);
   });
@@ -241,11 +241,11 @@ describe.runIf(env.CI)("Link Redirects", async () => {
 
   test("redirection url", async () => {
     const response = await fetch(
-      `${h.baseUrl}/redir-url-test?${REDIRECTION_QUERY_PARAM}=https://dub.co/blog`,
+      `${h.baseUrl}/redir-url-test?${REDIRECTION_QUERY_PARAM}=https://traaaction.com/blog`,
       fetchOptions,
     );
 
-    expect(response.headers.get("location")).toBe("https://dub.co/blog");
+    expect(response.headers.get("location")).toBe("https://traaaction.com/blog");
     expect(response.headers.get("x-powered-by")).toBe(poweredBy);
     expect(response.status).toBe(302);
   });

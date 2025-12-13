@@ -11,14 +11,14 @@ import {
   MAX_PARTNER_DESCRIPTION_LENGTH,
   PartnerProfileSchema,
 } from "@/lib/zod/schemas/partners";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import {
   APP_DOMAIN_WITH_NGROK,
   COUNTRIES,
   deepEqual,
   nanoid,
   PARTNERS_DOMAIN,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { Partner, PartnerProfileType } from "@prisma/client";
 import { waitUntil } from "@vercel/functions";
 import z from "../../zod";

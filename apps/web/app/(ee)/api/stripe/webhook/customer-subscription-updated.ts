@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { getPlanAndTierFromPriceId } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { getPlanAndTierFromPriceId } from "@traaaction/utils";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { sendCancellationFeedback } from "./utils/send-cancellation-feedback";

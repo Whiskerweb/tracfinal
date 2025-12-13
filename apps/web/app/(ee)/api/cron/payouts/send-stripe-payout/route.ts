@@ -1,10 +1,10 @@
 import { handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { verifyQstashSignature } from "@/lib/cron/verify-qstash";
 import { createStripeTransfer } from "@/lib/partners/create-stripe-transfer";
-import { sendEmail } from "@dub/email";
-import PartnerPayoutProcessed from "@dub/email/templates/partner-payout-processed";
-import { prisma } from "@dub/prisma";
-import { currencyFormatter, log } from "@dub/utils";
+import { sendEmail } from "@traaaction/email";
+import PartnerPayoutProcessed from "@traaaction/email/templates/partner-payout-processed";
+import { prisma } from "@traaaction/prisma";
+import { currencyFormatter, log } from "@traaaction/utils";
 import { z } from "zod";
 import { logAndRespond } from "../../utils";
 

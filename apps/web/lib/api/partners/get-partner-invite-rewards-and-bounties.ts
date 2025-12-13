@@ -1,7 +1,7 @@
 import { formatDiscountDescription } from "@/ui/partners/format-discount-description";
 import { formatRewardDescription } from "@/ui/partners/format-reward-description";
-import { prisma } from "@dub/prisma";
-import { BountyType, EventType, Reward } from "@dub/prisma/client";
+import { prisma } from "@traaaction/prisma";
+import { BountyType, EventType, Reward } from "@traaaction/prisma/client";
 import { getGroupOrThrow } from "../groups/get-group-or-throw";
 import { serializeReward } from "./serialize-reward";
 

@@ -1,5 +1,5 @@
 // Traaaction: rebranded student application approved email
-import { DUB_WORDMARK } from "@dub/utils";
+import { DUB_WORDMARK } from "@traaaction/utils";
 import {
   Body,
   Container,

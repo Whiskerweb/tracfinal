@@ -1,4 +1,4 @@
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { Table } from "@tanstack/react-table";
 import { ReactNode, useEffect, useState } from "react";
 import { Checkbox } from "../checkbox";

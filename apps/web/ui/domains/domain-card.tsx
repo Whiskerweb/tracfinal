@@ -1,4 +1,4 @@
-import { clientAccessCheck } from "@/lib/client-access-check";
+﻿import { clientAccessCheck } from "@/lib/client-access-check";
 import useDomains from "@/lib/swr/use-domains";
 import useWorkspace from "@/lib/swr/use-workspace";
 import {
@@ -19,7 +19,7 @@ import {
   useInViewport,
   useMediaQuery,
   Wordmark,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import {
   CircleHalfDottedClock,
   CursorRays,
@@ -28,7 +28,7 @@ import {
   Globe,
   Hyperlink,
   PenWriting,
-} from "@dub/ui/icons";
+} from "@traaaction/ui/icons";
 import {
   cn,
   DEFAULT_LINK_PROPS,
@@ -36,7 +36,7 @@ import {
   formatDate,
   nFormatter,
   timeAgo,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { isPast } from "date-fns";
 import { Archive, ChevronDown, FolderInput, QrCode } from "lucide-react";
 import { motion } from "motion/react";
@@ -132,7 +132,7 @@ export default function DomainCard({ props }: { props: DomainProps }) {
               <div className="flex items-center gap-1.5">
                 <Wordmark className="h-4" />
                 <span className="font-medium text-neutral-900">
-                  Provisioned by Dub
+                  Provisioned by Traaaction
                 </span>
               </div>
 
@@ -165,7 +165,7 @@ export default function DomainCard({ props }: { props: DomainProps }) {
             </div>
 
             <a
-              href="https://dub.co/help/article/free-dot-link-domain"
+              href="https://traaaction.com/help/article/free-dot-link-domain"
               target="_blank"
               className="text-neutral-500 underline transition-colors hover:text-neutral-800"
             >
@@ -307,7 +307,7 @@ export default function DomainCard({ props }: { props: DomainProps }) {
                     Good news! Your DNS records are set up correctly, but it can
                     take some time for them to propagate globally.{" "}
                     <Link
-                      href="https://dub.co/help/article/how-to-add-custom-domain#how-long-do-i-have-to-wait-for-my-domain-to-work"
+                      href="https://traaaction.com/help/article/how-to-add-custom-domain#how-long-do-i-have-to-wait-for-my-domain-to-work"
                       target="_blank"
                       className="underline transition-colors hover:text-green-800"
                     >

@@ -5,7 +5,7 @@ import {
   Link,
   Partner,
   ProgramEnrollment,
-} from "@dub/prisma/client";
+} from "@traaaction/prisma/client";
 
 export interface CustomerWithLink extends Customer {
   link?:

@@ -9,8 +9,8 @@ import {
   ProgramApplicationFormDataWithValues,
   ProgramProps,
 } from "@/lib/types";
-import { Button, useLocalStorage, useMediaQuery } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Button, useLocalStorage, useMediaQuery } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { useSession } from "next-auth/react";
 import { useAction } from "next-safe-action/hooks";
 import { useRouter } from "next/navigation";

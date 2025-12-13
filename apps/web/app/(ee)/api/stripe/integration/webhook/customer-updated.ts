@@ -1,4 +1,4 @@
-import { prisma } from "@dub/prisma";
+﻿import { prisma } from "@traaaction/prisma";
 import type Stripe from "stripe";
 import { createNewCustomer } from "./utils/create-new-customer";
 
@@ -6,7 +6,7 @@ import { createNewCustomer } from "./utils/create-new-customer";
 export async function customerUpdated(event: Stripe.Event) {
   const stripeCustomer = event.data.object as Stripe.Customer;
   const stripeAccountId = event.account as string;
-  const dubCustomerExternalId = stripeCustomer.metadata?.dubCustomerId; // TODO: need to update to dubCustomerExternalId in the future for consistency
+  const TraaactionCustomerExternalId = stripeCustomer.metadata?.dubCustomerId; // TODO: need to update to TraaactionCustomerExternalId in the future for consistency
 
   if (!dubCustomerExternalId) {
     return "External ID not found in Stripe customer metadata, skipping...";
@@ -17,7 +17,7 @@ export async function customerUpdated(event: Stripe.Event) {
       OR: [
         {
           projectConnectId: stripeAccountId,
-          externalId: dubCustomerExternalId,
+          externalId: TraaactionCustomerExternalId,
         },
         {
           stripeCustomerId: stripeCustomer.id,
@@ -33,17 +33,17 @@ export async function customerUpdated(event: Stripe.Event) {
           id: customer.id,
         },
         data: {
-          externalId: dubCustomerExternalId,
+          externalId: TraaactionCustomerExternalId,
           stripeCustomerId: stripeCustomer.id,
           name: stripeCustomer.name,
           email: stripeCustomer.email,
         },
       });
 
-      return `Dub customer with ID ${customer.id} updated.`;
+      return `Traaaction customer with ID ${customer.id} updated.`;
     } catch (error) {
       console.error(error);
-      return `Error updating Dub customer with ID ${customer.id}: ${error}`;
+      return `Error updating Traaaction customer with ID ${customer.id}: ${error}`;
     }
   }
 

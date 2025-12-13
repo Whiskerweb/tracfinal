@@ -1,6 +1,6 @@
 import { qstash } from "@/lib/cron";
-import { prisma } from "@dub/prisma";
-import { APP_DOMAIN_WITH_NGROK, chunk, log } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { APP_DOMAIN_WITH_NGROK, chunk, log } from "@traaaction/utils";
 import { Invoice } from "@prisma/client";
 import { z } from "zod";
 

@@ -1,7 +1,7 @@
 // @ts-nocheck – this is a one-time migration script for
 // when we moved from programEnrollment.linkId to .links
 
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import "dotenv-flow/config";
 
 async function main() {

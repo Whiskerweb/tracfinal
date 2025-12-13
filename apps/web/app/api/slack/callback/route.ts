@@ -1,11 +1,11 @@
-import { DubApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { TraaactionApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { getSession } from "@/lib/auth";
 import { installIntegration } from "@/lib/integrations/install";
 import { slackOAuthProvider } from "@/lib/integrations/slack/oauth";
 import { SlackAuthToken } from "@/lib/integrations/types";
 import { createWebhook } from "@/lib/webhook/create-webhook";
-import { prisma } from "@dub/prisma";
-import { Project, WebhookReceiver } from "@dub/prisma/client";
+import { prisma } from "@traaaction/prisma";
+import { Project, WebhookReceiver } from "@traaaction/prisma/client";
 import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
@@ -21,7 +21,7 @@ export const GET = async (req: Request) => {
     const session = await getSession();
 
     if (!session?.user.id) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "unauthorized",
         message: "Unauthorized",
       });
@@ -48,7 +48,7 @@ export const GET = async (req: Request) => {
 
     // Check if the user is a member of the workspace
     if (workspace.users.length === 0) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: "You are not a member of this workspace. ",
       });

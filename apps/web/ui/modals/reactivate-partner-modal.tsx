@@ -2,8 +2,8 @@ import { reactivatePartnerAction } from "@/lib/actions/partners/reactivate-partn
 import { mutatePrefix } from "@/lib/swr/mutate";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { PartnerProps } from "@/lib/types";
-import { Button, Modal } from "@dub/ui";
-import { OG_AVATAR_URL } from "@dub/utils";
+import { Button, Modal } from "@traaaction/ui";
+import { OG_AVATAR_URL } from "@traaaction/utils";
 import { useAction } from "next-safe-action/hooks";
 import {
   Dispatch,

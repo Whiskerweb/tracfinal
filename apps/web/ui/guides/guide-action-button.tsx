@@ -6,8 +6,8 @@ import {
   OpenAI,
   Popover,
   useCopyToClipboard,
-} from "@dub/ui";
-import { cn } from "@dub/utils";
+} from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { ArrowUpRight, ChevronDown, Copy } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";

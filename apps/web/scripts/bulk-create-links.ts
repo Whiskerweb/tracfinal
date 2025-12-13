@@ -1,4 +1,4 @@
-import { chunk } from "@dub/utils";
+import { chunk } from "@traaaction/utils";
 import "dotenv-flow/config";
 import * as fs from "fs";
 import * as Papa from "papaparse";

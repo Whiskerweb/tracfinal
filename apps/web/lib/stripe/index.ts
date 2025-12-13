@@ -1,10 +1,10 @@
-import Stripe from "stripe";
+﻿import Stripe from "stripe";
 import { StripeMode } from "../types";
 
 export const stripe = new Stripe(`${process.env.STRIPE_SECRET_KEY}`, {
   apiVersion: "2025-05-28.basil",
   appInfo: {
-    name: "Dub.co",
+    name: "traaaction.com",
     version: "0.1.0",
   },
 });
@@ -22,7 +22,7 @@ export const stripeAppClient = ({ mode }: { mode?: StripeMode }) => {
   return new Stripe(appSecretKey!, {
     apiVersion: "2025-05-28.basil",
     appInfo: {
-      name: "Dub.co",
+      name: "traaaction.com",
       version: "0.1.0",
     },
   });

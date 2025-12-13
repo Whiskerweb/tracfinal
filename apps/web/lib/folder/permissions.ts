@@ -1,14 +1,14 @@
-"server-only";
+﻿"server-only";
 
 import { Folder, FolderPermission } from "@/lib/types";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import {
   FolderUser,
   FolderUserRole,
   Project,
   WorkspaceRole,
-} from "@dub/prisma/client";
-import { DubApiError } from "../api/errors";
+} from "@traaaction/prisma/client";
+import { TraaactionApiError } from "../api/errors";
 import { getPlanCapabilities } from "../plan-capabilities";
 import {
   FOLDER_USER_ROLE_TO_PERMISSIONS,
@@ -54,7 +54,7 @@ export const verifyFolderAccess = async ({
   });
 
   if (!folderUserRole) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "forbidden",
       message: "You are not allowed to perform this action on this folder.",
     });
@@ -63,7 +63,7 @@ export const verifyFolderAccess = async ({
   const permissions = getFolderPermissions(folderUserRole);
 
   if (!permissions.includes(requiredPermission)) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "forbidden",
       message: "You are not allowed to perform this action on this folder.",
     });

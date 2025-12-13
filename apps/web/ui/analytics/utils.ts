@@ -1,7 +1,7 @@
 import { SINGULAR_ANALYTICS_ENDPOINTS } from "@/lib/analytics/constants";
 import { AnalyticsGroupByOptions } from "@/lib/analytics/types";
 import { editQueryString } from "@/lib/analytics/utils";
-import { fetcher } from "@dub/utils";
+import { fetcher } from "@traaaction/utils";
 import { ContextType, useContext } from "react";
 import useSWR from "swr";
 import { AnalyticsContext } from "./analytics-provider";

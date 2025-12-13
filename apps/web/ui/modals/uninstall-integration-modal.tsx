@@ -7,7 +7,7 @@ import {
   Modal,
   TokenAvatar,
   useMediaQuery,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import { useRouter } from "next/navigation";
 import {
   Dispatch,

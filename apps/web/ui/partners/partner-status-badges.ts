@@ -6,7 +6,7 @@ import {
   EnvelopeAlert,
   EnvelopeArrowRight,
   UserDelete,
-} from "@dub/ui/icons";
+} from "@traaaction/ui/icons";
 
 export const PartnerStatusBadges = {
   pending: {

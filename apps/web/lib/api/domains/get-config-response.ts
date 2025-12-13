@@ -1,4 +1,4 @@
-import { getApexDomain } from "@dub/utils";
+import { getApexDomain } from "@traaaction/utils";
 import { isProxiedDomain } from "./utils";
 
 const getVercelConfigResponse = async (domain: string) => {

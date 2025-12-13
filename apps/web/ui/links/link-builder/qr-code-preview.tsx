@@ -1,4 +1,4 @@
-import useDomain from "@/lib/swr/use-domain";
+﻿import useDomain from "@/lib/swr/use-domain";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { LinkFormData } from "@/ui/links/link-builder/link-builder-provider";
 import { QRCode } from "@/ui/shared/qr-code";
@@ -9,9 +9,9 @@ import {
   useInViewport,
   useLocalStorage,
   useMediaQuery,
-} from "@dub/ui";
-import { Pen2, QRCode as QRCodeIcon } from "@dub/ui/icons";
-import { DUB_QR_LOGO, linkConstructor } from "@dub/utils";
+} from "@traaaction/ui";
+import { Pen2, QRCode as QRCodeIcon } from "@traaaction/ui/icons";
+import { Traaaction_QR_LOGO, linkConstructor } from "@traaaction/utils";
 import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useRef } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
@@ -55,8 +55,8 @@ export function QRCodePreview() {
   const hideLogo = data.hideLogo && workspacePlan !== "free";
   const logo =
     workspacePlan === "free"
-      ? DUB_QR_LOGO
-      : domainLogo || workspaceLogo || DUB_QR_LOGO;
+      ? Traaaction_QR_LOGO
+      : domainLogo || workspaceLogo || Traaaction_QR_LOGO;
 
   const { LinkQRModal, setShowLinkQRModal } = useLinkQRModal({
     props: {
@@ -78,7 +78,7 @@ export function QRCodePreview() {
           <h2 className="text-sm font-medium text-neutral-700">QR Code</h2>
           <InfoTooltip
             content={
-              "Set a custom QR code design to improve click-through rates. [Learn more.](https://dub.co/help/article/custom-qr-codes)"
+              "Set a custom QR code design to improve click-through rates. [Learn more.](https://traaaction.com/help/article/custom-qr-codes)"
             }
           />
         </div>

@@ -1,12 +1,12 @@
-"use client";
+﻿"use client";
 
 import { FRAUD_SEVERITY_CONFIG } from "@/lib/api/fraud/constants";
 import { getPlanCapabilities } from "@/lib/plan-capabilities";
 import { usePartnerApplicationRisks } from "@/lib/swr/use-partner-application-risks";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { EnrolledPartnerExtendedProps, FraudSeverity } from "@/lib/types";
-import { Button, ShieldKeyhole } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Button, ShieldKeyhole } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import Link from "next/link";
 import { usePartnersUpgradeModal } from "../partners-upgrade-modal";
 import { PartnerApplicationFraudSeverityIndicator } from "./partner-application-fraud-severity-indicator";
@@ -179,7 +179,7 @@ export function PartnerApplicationRiskSummaryUpsell({
             <p className="text-content-default max-w-72 text-center text-xs font-medium">
               Application risk review and event detection are Advanced plan{" "}
               <Link
-                href="https://dub.co/help"
+                href="https://traaaction.com/help"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="underline underline-offset-2 hover:text-neutral-800"

@@ -1,8 +1,8 @@
 // @ts-nocheck
 
 import { createLink } from "@/lib/api/links";
-import { prisma } from "@dub/prisma";
-import { DEFAULT_LINK_PROPS } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { DEFAULT_LINK_PROPS } from "@traaaction/utils";
 import "dotenv-flow/config";
 
 async function main() {

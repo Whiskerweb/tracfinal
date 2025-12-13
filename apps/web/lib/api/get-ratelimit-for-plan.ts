@@ -1,4 +1,4 @@
-import { FREE_PLAN, PLANS } from "@dub/utils";
+import { FREE_PLAN, PLANS } from "@traaaction/utils";
 
 export const getRatelimitForPlan = (plan: string) => {
   const currentPlanName = plan.toLowerCase().split(" ")[0]; // to account for old Business plans (e.g. "Business Plus")

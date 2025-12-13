@@ -1,4 +1,4 @@
-import { mutatePrefix } from "@/lib/swr/mutate";
+﻿import { mutatePrefix } from "@/lib/swr/mutate";
 import useCurrentFolderId from "@/lib/swr/use-current-folder-id";
 import { useCheckFolderPermission } from "@/lib/swr/use-folder-permissions";
 import { ExpandedLinkProps } from "@/lib/types";
@@ -11,15 +11,15 @@ import {
   Popover,
   useCopyToClipboard,
   useKeyboardShortcut,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import {
   BoxArchive,
   CircleCheck,
   Copy,
   FolderBookmark,
   QRCode,
-} from "@dub/ui/icons";
-import { cn, isDubDomain, nanoid } from "@dub/utils";
+} from "@traaaction/ui/icons";
+import { cn, isDubDomain, nanoid } from "@traaaction/utils";
 import { CopyPlus, Delete, FolderInput } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
 import { useCallback } from "react";
@@ -321,7 +321,7 @@ export function LinkControls({
                   className="h-9 px-2 font-medium"
                   disabledTooltip={
                     !isDubDomain(link.domain)
-                      ? "Since this is a custom domain link, you can only transfer it to another workspace if you transfer the domain as well. [Learn more.](https://dub.co/help/article/how-to-transfer-domains)"
+                      ? "Since this is a custom domain link, you can only transfer it to another workspace if you transfer the domain as well. [Learn more.](https://traaaction.com/help/article/how-to-transfer-domains)"
                       : !canManageLink
                         ? "You don't have permission to transfer this link."
                         : undefined

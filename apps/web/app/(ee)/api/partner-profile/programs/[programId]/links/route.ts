@@ -1,4 +1,4 @@
-import { DubApiError, ErrorCodes } from "@/lib/api/errors";
+﻿import { TraaactionApiError, ErrorCodes } from "@/lib/api/errors";
 import { createLink, processLink } from "@/lib/api/links";
 import { validatePartnerLinkUrl } from "@/lib/api/links/validate-partner-link-url";
 import { getProgramEnrollmentOrThrow } from "@/lib/api/programs/get-program-enrollment-or-throw";
@@ -7,7 +7,7 @@ import { extractUtmParams } from "@/lib/api/utm/extract-utm-params";
 import { withPartnerProfile } from "@/lib/auth/partner";
 import { PartnerProfileLinkSchema } from "@/lib/zod/schemas/partner-profile";
 import { createPartnerLinkSchema } from "@/lib/zod/schemas/partners";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -63,14 +63,14 @@ export const POST = withPartnerProfile(
     });
 
     if (["banned", "deactivated", "rejected"].includes(status)) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
         message: `You cannot create links in this program because you have been ${status}`,
       });
     }
 
     if (!program.domain || !program.url) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message:
           "This program needs a domain and URL set before creating a link.",
@@ -78,7 +78,7 @@ export const POST = withPartnerProfile(
     }
 
     if (!group) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
         message:
           "You’re not part of any group yet. Please reach out to the program owner to be added.",
@@ -86,7 +86,7 @@ export const POST = withPartnerProfile(
     }
 
     if (links.length >= group.maxPartnerLinks) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: `You have reached this program's limit of ${group.maxPartnerLinks} partner links.`,
       });
@@ -128,7 +128,7 @@ export const POST = withPartnerProfile(
     });
 
     if (error != null) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: code as ErrorCodes,
         message: error,
       });

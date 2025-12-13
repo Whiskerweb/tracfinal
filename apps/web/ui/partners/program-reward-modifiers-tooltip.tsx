@@ -10,13 +10,13 @@ import {
   rewardConditionsArraySchema,
   rewardConditionsSchema,
 } from "@/lib/zod/schemas/rewards";
-import { InfoTooltip, useScrollProgress } from "@dub/ui";
+import { InfoTooltip, useScrollProgress } from "@traaaction/ui";
 import {
   COUNTRIES,
   capitalize,
   currencyFormatter,
   pluralize,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { useRef } from "react";
 import { z } from "zod";
 

@@ -4,8 +4,8 @@ import { calculateSaleEarnings } from "@/lib/api/sales/calculate-sale-earnings";
 import { determinePartnerReward } from "@/lib/partners/determine-partner-reward";
 import { getRewardAmount } from "@/lib/partners/get-reward-amount";
 import { SaleEvent } from "@/lib/types";
-import { prisma } from "@dub/prisma";
-import { EventType } from "@dub/prisma/client";
+import { prisma } from "@traaaction/prisma";
+import { EventType } from "@traaaction/prisma/client";
 import { getProgramEnrollmentOrThrow } from "../programs/get-program-enrollment-or-throw";
 import { syncTotalCommissions } from "./sync-total-commissions";
 

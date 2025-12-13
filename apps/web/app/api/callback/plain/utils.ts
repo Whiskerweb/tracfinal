@@ -1,4 +1,4 @@
-import { nFormatter } from "@dub/utils";
+import { nFormatter } from "@traaaction/utils";
 import { uiComponent } from "@team-plain/typescript-sdk";
 
 export const plainDivider = uiComponent.divider({

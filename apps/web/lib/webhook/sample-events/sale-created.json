@@ -1,11 +1,11 @@
-{
+﻿{
   "eventName": "Subscription",
   "customer": {
     "id": "cm25onzuv0001s1bbxchrc0ae",
     "externalId": "cus_jTrfVKYN3Buc3F80JoqBiY0g",
     "name": "Rural Red Goldfish",
     "email": "rural.red.goldfish@example.com",
-    "avatar": "https://api.dub.co/og/avatar/cus_jTrfVKYN3Buc3F80JoqBiY0g",
+    "avatar": "https://api.traaaction.com/og/avatar/cus_jTrfVKYN3Buc3F80JoqBiY0g",
     "createdAt": "2024-10-12T04:55:36.007Z"
   },
   "click": {
@@ -56,7 +56,7 @@
     "webhookIds": [],
     "comments": null,
     "shortLink": "https://dub.sh/track-test",
-    "qrCode": "https://api.dub.co/qr?url=https://dub.sh/track-test?qr=1",
+    "qrCode": "https://api.traaaction.com/qr?url=https://dub.sh/track-test?qr=1",
     "utm_source": null,
     "utm_medium": null,
     "utm_campaign": null,

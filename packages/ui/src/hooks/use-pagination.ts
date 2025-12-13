@@ -1,4 +1,4 @@
-import { DEFAULT_PAGINATION_LIMIT } from "@dub/utils";
+import { DEFAULT_PAGINATION_LIMIT } from "@traaaction/utils";
 import { useEffect, useMemo } from "react";
 import { useTablePagination } from "../table/use-table-pagination";
 import { useRouterStuff } from "./use-router-stuff";

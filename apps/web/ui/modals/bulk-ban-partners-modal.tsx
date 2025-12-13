@@ -6,8 +6,8 @@ import {
   BAN_PARTNER_REASONS,
   bulkBanPartnersSchema,
 } from "@/lib/zod/schemas/partners";
-import { Button, Modal } from "@dub/ui";
-import { cn, OG_AVATAR_URL, pluralize } from "@dub/utils";
+import { Button, Modal } from "@traaaction/ui";
+import { cn, OG_AVATAR_URL, pluralize } from "@traaaction/utils";
 import { useAction } from "next-safe-action/hooks";
 import {
   Dispatch,

@@ -1,5 +1,5 @@
-import { createId } from "@/lib/api/create-id";
-import { DubApiError } from "@/lib/api/errors";
+﻿import { createId } from "@/lib/api/create-id";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { parseRequestBody } from "@/lib/api/utils";
 import { withWorkspace } from "@/lib/auth";
@@ -8,9 +8,9 @@ import {
   createEmailDomainBodySchema,
   EmailDomainSchema,
 } from "@/lib/zod/schemas/email-domains";
-import { resend } from "@dub/email/resend";
-import { prisma } from "@dub/prisma";
-import { APP_DOMAIN_WITH_NGROK } from "@dub/utils";
+import { resend } from "@traaaction/email/resend";
+import { prisma } from "@traaaction/prisma";
+import { APP_DOMAIN_WITH_NGROK } from "@traaaction/utils";
 import { Prisma } from "@prisma/client";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
@@ -51,7 +51,7 @@ export const POST = withWorkspace(
     });
 
     if (existingEmailDomain) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "conflict",
         message:
           "An email domain has already been configured for this program. Each program can only have one email domain.",
@@ -59,7 +59,7 @@ export const POST = withWorkspace(
     }
 
     if (!resend) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "internal_server_error",
         message: "Resend is not configured.",
       });
@@ -71,7 +71,7 @@ export const POST = withWorkspace(
       });
 
     if (resendError) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "unprocessable_entity",
         message: resendError.message,
       });
@@ -123,14 +123,14 @@ export const POST = withWorkspace(
 
       if (error instanceof Prisma.PrismaClientKnownRequestError) {
         if (error.code === "P2002") {
-          throw new DubApiError({
+          throw new TraaactionApiError({
             code: "conflict",
             message: `This ${slug} domain has been registered already by another program.`,
           });
         }
       }
 
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "internal_server_error",
         message: error.message,
       });

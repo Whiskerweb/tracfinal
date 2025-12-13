@@ -1,11 +1,11 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { parseRequestBody } from "@/lib/api/utils";
 import { withSession } from "@/lib/auth";
 import { hashPassword, validatePassword } from "@/lib/auth/password";
 import { updatePasswordSchema } from "@/lib/zod/schemas/auth";
-import { sendEmail } from "@dub/email";
-import PasswordUpdated from "@dub/email/templates/password-updated";
-import { prisma } from "@dub/prisma";
+import { sendEmail } from "@traaaction/email";
+import PasswordUpdated from "@traaaction/email/templates/password-updated";
+import { prisma } from "@traaaction/prisma";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
@@ -25,7 +25,7 @@ export const PATCH = withSession(async ({ req, session }) => {
   });
 
   if (!passwordHash) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message: "You don't have a password set. Please set a password first.",
     });
@@ -37,7 +37,7 @@ export const PATCH = withSession(async ({ req, session }) => {
   });
 
   if (!passwordMatch) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "unauthorized",
       message: "The password you entered is incorrect.",
     });

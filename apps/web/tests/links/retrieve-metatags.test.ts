@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+﻿import { expect, test } from "vitest";
 import { IntegrationHarness } from "../utils/integration";
 
 test("GET /links/metatags", async (ctx) => {
@@ -8,7 +8,7 @@ test("GET /links/metatags", async (ctx) => {
   const { status, data: metatags } = await http.get({
     path: "/links/metatags",
     query: {
-      url: "https://dub.co",
+      url: "https://traaaction.com",
     },
   });
 

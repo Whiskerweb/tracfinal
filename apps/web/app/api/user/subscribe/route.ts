@@ -1,7 +1,7 @@
 import { withSession } from "@/lib/auth";
-import { subscribe } from "@dub/email/resend/subscribe";
-import { unsubscribe } from "@dub/email/resend/unsubscribe";
-import { prisma } from "@dub/prisma";
+import { subscribe } from "@traaaction/email/resend/subscribe";
+import { unsubscribe } from "@traaaction/email/resend/unsubscribe";
+import { prisma } from "@traaaction/prisma";
 import { NextResponse } from "next/server";
 
 // GET /api/user/subscribe – get a specific user

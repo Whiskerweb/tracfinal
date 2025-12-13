@@ -1,8 +1,8 @@
-import { DubApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { TraaactionApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { verifyQstashSignature } from "@/lib/cron/verify-qstash";
 import { redis } from "@/lib/upstash";
-import { prisma } from "@dub/prisma";
-import { log } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { log } from "@traaaction/utils";
 import { NextResponse } from "next/server";
 import { importLinksFromRebrandly, importTagsFromRebrandly } from "./utils";
 
@@ -22,7 +22,7 @@ export async function POST(req: Request) {
       );
 
       if (!rebrandlyApiKey) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "bad_request",
           message: "Rebrandly API key not found",
         });
@@ -78,7 +78,7 @@ export async function POST(req: Request) {
           slug: true,
         },
       });
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: `Workspace: ${workspace?.slug || workspaceId}$. Error: ${error.message}`,
       });

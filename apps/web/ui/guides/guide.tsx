@@ -1,7 +1,7 @@
 "use client";
 
-import { Button, buttonVariants, ChevronLeft } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Button, buttonVariants, ChevronLeft } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
 import { GuideActionButton } from "./guide-action-button";

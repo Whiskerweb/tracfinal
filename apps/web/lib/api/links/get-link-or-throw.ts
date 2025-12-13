@@ -1,6 +1,6 @@
-import { prisma } from "@dub/prisma";
-import { Link } from "@dub/prisma/client";
-import { DubApiError } from "../errors";
+﻿import { prisma } from "@traaaction/prisma";
+import { Link } from "@traaaction/prisma/client";
+import { TraaactionApiError } from "../errors";
 import { prefixWorkspaceId } from "../workspaces/workspace-id";
 import {
   decodeLinkIfCaseSensitive,
@@ -78,20 +78,20 @@ export const getLinkOrThrow = async (params: GetLinkParams) => {
 
   if (!link) {
     if (externalId && !externalId.startsWith("ext_")) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: "Invalid externalId. Did you forget to prefix it with `ext_`?",
       });
     }
 
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message: "Link not found.",
     });
   }
 
   if (link.projectId !== workspaceId) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "unauthorized",
       message: `Link does not belong to workspace ${prefixWorkspaceId(workspaceId)}.`,
     });

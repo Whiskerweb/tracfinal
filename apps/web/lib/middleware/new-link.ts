@@ -1,4 +1,4 @@
-import { APP_DOMAIN } from "@dub/utils";
+import { APP_DOMAIN } from "@traaaction/utils";
 import { NextRequest, NextResponse } from "next/server";
 import { UserProps } from "../types";
 import { parse } from "./utils";

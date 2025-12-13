@@ -2,12 +2,12 @@ import { updateDiscoveredPartnerAction } from "@/lib/actions/partners/update-dis
 import { mutatePrefix } from "@/lib/swr/mutate";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { NetworkPartnerProps } from "@/lib/types";
-import { Button } from "@dub/ui";
-import { Star, StarFill } from "@dub/ui/icons";
+import { Button } from "@traaaction/ui";
+import { Star, StarFill } from "@traaaction/ui/icons";
 import { useAction } from "next-safe-action/hooks";
 import { toast } from "sonner";
 import { mutate } from "swr";
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 
 type PartnerStarButtonProps = {
   partner: NetworkPartnerProps;

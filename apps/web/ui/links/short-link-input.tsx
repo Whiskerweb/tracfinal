@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import useWorkspace from "@/lib/swr/use-workspace";
 import { LinkProps } from "@/lib/types";
@@ -15,17 +15,17 @@ import {
   Tooltip,
   Twitter,
   useKeyboardShortcut,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import {
   cn,
-  DUB_DOMAINS,
+  Traaaction_DOMAINS,
   getApexDomain,
   getDomainWithoutWWW,
   linkConstructor,
   nanoid,
   punycode,
   truncate,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { useCompletion } from "ai/react";
 import { TriangleAlert } from "lucide-react";
 import { useParams, usePathname } from "next/navigation";
@@ -415,7 +415,7 @@ function DefaultDomainPrompt({
 
   const urlDomain = getDomainWithoutWWW(url);
   const apexDomain = getApexDomain(url);
-  const hostnameFor = DUB_DOMAINS.find((domain) => {
+  const hostnameFor = Traaaction_DOMAINS.find((domain) => {
     if (domain?.allowedHostnames) {
       return (
         (urlDomain && domain.allowedHostnames.includes(urlDomain)) ||

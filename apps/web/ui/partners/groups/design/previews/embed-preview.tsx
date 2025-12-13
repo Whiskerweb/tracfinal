@@ -1,8 +1,8 @@
-"use client";
+﻿"use client";
 
 import { constructPartnerLink } from "@/lib/partners/construct-partner-link";
 import { GroupWithProgramProps } from "@/lib/types";
-import { getPrettyUrl, OG_AVATAR_URL } from "@dub/utils";
+import { getPrettyUrl, OG_AVATAR_URL } from "@traaaction/utils";
 import { CSSProperties, useId } from "react";
 import { useWatch } from "react-hook-form";
 import { useBrandingFormContext } from "../branding-form";
@@ -1150,7 +1150,7 @@ export function EmbedPreview({ group }: { group: GroupWithProgramProps }) {
                     style={{ whiteSpace: "pre" }}
                   >
                     <tspan x="82.126" y="733.091">
-                      Sharing is caring! Recommend Dub{" "}
+                      Sharing is caring! Recommend Traaaction{" "}
                     </tspan>
                     <tspan x="80.556" y="753.091">
                       to all your friends, family, and social{" "}

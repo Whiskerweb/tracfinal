@@ -3,7 +3,7 @@
 import { constructRewardAmount } from "@/lib/api/sales/construct-reward-amount";
 import { getRewardAmount } from "@/lib/partners/get-reward-amount";
 import { DiscountProps, RewardProps } from "@/lib/types";
-import { Gift, Tooltip } from "@dub/ui";
+import { Gift, Tooltip } from "@traaaction/ui";
 import { HelpCircle } from "lucide-react";
 import { memo } from "react";
 import { REWARD_EVENTS } from "./constants";

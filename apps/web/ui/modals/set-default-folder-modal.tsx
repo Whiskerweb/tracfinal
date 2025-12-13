@@ -1,7 +1,7 @@
-import { setDefaultFolderAction } from "@/lib/actions/folders/set-default-folder";
+﻿import { setDefaultFolderAction } from "@/lib/actions/folders/set-default-folder";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { FolderSummary } from "@/lib/types";
-import { Button, Modal } from "@dub/ui";
+import { Button, Modal } from "@traaaction/ui";
 import { useAction } from "next-safe-action/hooks";
 import {
   Dispatch,
@@ -62,7 +62,7 @@ function SetDefaultFolderModal({
           This will make this folder the default folder for your links
           dashboard.{" "}
           <a
-            href="https://dub.co/help/article/link-folders#setting-a-default-folder"
+            href="https://traaaction.com/help/article/link-folders#setting-a-default-folder"
             className="underline"
             target="_blank"
             rel="noreferrer"

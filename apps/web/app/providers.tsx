@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { PosthogPageview } from "@/ui/layout/posthog-pageview";
 // Traaaction: Use our own analytics SDK instead of @dub/analytics
@@ -7,7 +7,7 @@ import {
   KeyboardShortcutProvider,
   TooltipProvider,
   useRemoveGAParams,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import PlausibleProvider from "next-plausible";
 import posthog from "posthog-js";
 import { PostHogProvider } from "posthog-js/react";
@@ -28,7 +28,7 @@ export default function RootProviders({ children }: { children: ReactNode }) {
 
   return (
     <PostHogProvider client={posthog}>
-      <PlausibleProvider domain="dub.co" revenue />
+      <PlausibleProvider domain="traaaction.com" revenue />
       <TooltipProvider>
         <KeyboardShortcutProvider>
           <Toaster className="pointer-events-auto" closeButton />

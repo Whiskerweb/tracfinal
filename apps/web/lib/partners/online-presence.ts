@@ -1,4 +1,4 @@
-import type { Icon } from "@dub/ui/icons";
+import type { Icon } from "@traaaction/ui/icons";
 import {
   Globe,
   Instagram,
@@ -6,8 +6,8 @@ import {
   TikTok,
   Twitter,
   YouTube,
-} from "@dub/ui/icons";
-import { getPrettyUrl, nFormatter } from "@dub/utils";
+} from "@traaaction/ui/icons";
+import { getPrettyUrl, nFormatter } from "@traaaction/utils";
 import { EnrolledPartnerExtendedProps } from "../types";
 
 export type PartnerOnlinePresenceFields =

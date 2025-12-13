@@ -1,5 +1,5 @@
 import { qstash } from "@/lib/cron";
-import { APP_DOMAIN_WITH_NGROK, chunk } from "@dub/utils";
+import { APP_DOMAIN_WITH_NGROK, chunk } from "@traaaction/utils";
 
 const queue = qstash.queue({
   queueName: "delete-discount-code",

@@ -1,4 +1,4 @@
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import "dotenv-flow/config";
 import Stripe from "stripe";
 import { stripeAppClient } from "../../lib/stripe";

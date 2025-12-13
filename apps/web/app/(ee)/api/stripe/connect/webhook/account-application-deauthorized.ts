@@ -1,4 +1,4 @@
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import type Stripe from "stripe";
 
 export async function accountApplicationDeauthorized(event: Stripe.Event) {

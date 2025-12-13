@@ -1,10 +1,10 @@
-import { handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { verifyQstashSignature } from "@/lib/cron/verify-qstash";
-import { sendEmail } from "@dub/email";
-import { subscribe } from "@dub/email/resend/subscribe";
-import WelcomeEmail from "@dub/email/templates/welcome-email";
-import WelcomeEmailPartner from "@dub/email/templates/welcome-email-partner";
-import { prisma } from "@dub/prisma";
+import { sendEmail } from "@traaaction/email";
+import { subscribe } from "@traaaction/email/resend/subscribe";
+import WelcomeEmail from "@traaaction/email/templates/welcome-email";
+import WelcomeEmailPartner from "@traaaction/email/templates/welcome-email-partner";
+import { prisma } from "@traaaction/prisma";
 
 export const dynamic = "force-dynamic";
 
@@ -44,8 +44,8 @@ export async function POST(req: Request) {
     await Promise.allSettled([
       sendEmail({
         to: user.email,
-        replyTo: isPartner ? "noreply" : "steven.tey@dub.co",
-        subject: `Welcome to Dub${isPartner ? " Partners" : ""}!`,
+        replyTo: isPartner ? "noreply" : "steven.tey@traaaction.com",
+        subject: `Welcome to Traaaction${isPartner ? " Partners" : ""}!`,
         react: isPartner
           ? WelcomeEmailPartner({
               email: user.email,

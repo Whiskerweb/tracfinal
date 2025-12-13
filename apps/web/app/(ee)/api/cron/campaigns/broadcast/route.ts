@@ -5,11 +5,11 @@ import { renderCampaignEmailHTML } from "@/lib/api/workflows/render-campaign-ema
 import { qstash } from "@/lib/cron";
 import { verifyQstashSignature } from "@/lib/cron/verify-qstash";
 import { TiptapNode } from "@/lib/types";
-import { sendBatchEmail } from "@dub/email";
-import CampaignEmail from "@dub/email/templates/campaign-email";
-import { prisma } from "@dub/prisma";
-import { NotificationEmailType } from "@dub/prisma/client";
-import { APP_DOMAIN_WITH_NGROK, log } from "@dub/utils";
+import { sendBatchEmail } from "@traaaction/email";
+import CampaignEmail from "@traaaction/email/templates/campaign-email";
+import { prisma } from "@traaaction/prisma";
+import { NotificationEmailType } from "@traaaction/prisma/client";
+import { APP_DOMAIN_WITH_NGROK, log } from "@traaaction/utils";
 import { differenceInMinutes } from "date-fns";
 import { headers } from "next/headers";
 import { z } from "zod";

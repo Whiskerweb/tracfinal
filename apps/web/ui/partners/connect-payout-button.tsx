@@ -4,12 +4,12 @@ import { generatePaypalOAuthUrl } from "@/lib/actions/partners/generate-paypal-o
 import { generateStripeAccountLink } from "@/lib/actions/partners/generate-stripe-account-link";
 import { hasPermission } from "@/lib/auth/partner-users/partner-user-permissions";
 import usePartnerProfile from "@/lib/swr/use-partner-profile";
-import { Button, ButtonProps, TooltipContent } from "@dub/ui";
+import { Button, ButtonProps, TooltipContent } from "@traaaction/ui";
 import {
   CONNECT_SUPPORTED_COUNTRIES,
   COUNTRIES,
   PAYPAL_SUPPORTED_COUNTRIES,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { useAction } from "next-safe-action/hooks";
 import { useRouter } from "next/navigation";
 import { useCallback, useMemo } from "react";

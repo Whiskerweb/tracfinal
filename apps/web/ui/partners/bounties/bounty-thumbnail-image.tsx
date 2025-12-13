@@ -1,5 +1,5 @@
 import { BountyProps } from "@/lib/types";
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 
 export function BountyThumbnailImage({
   bounty,

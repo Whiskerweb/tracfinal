@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 

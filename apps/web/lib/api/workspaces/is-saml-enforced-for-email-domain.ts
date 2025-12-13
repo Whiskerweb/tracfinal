@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { APP_HOSTNAMES } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { APP_HOSTNAMES } from "@traaaction/utils";
 import { headers } from "next/headers";
 import { isGenericEmail } from "../../is-generic-email";
 

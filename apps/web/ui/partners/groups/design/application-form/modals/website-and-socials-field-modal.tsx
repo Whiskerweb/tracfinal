@@ -14,7 +14,7 @@ import {
   TikTok,
   Twitter,
   YouTube,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import { motion } from "motion/react";
 import { Dispatch, SetStateAction, useCallback, useId } from "react";
 import { useForm } from "react-hook-form";

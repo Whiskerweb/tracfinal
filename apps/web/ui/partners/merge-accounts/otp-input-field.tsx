@@ -1,4 +1,4 @@
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { OTPInput } from "input-otp";
 
 interface OTPInputFieldProps {

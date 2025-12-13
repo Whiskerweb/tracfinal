@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatedSizeContainer } from "@dub/ui";
+import { AnimatedSizeContainer } from "@traaaction/ui";
 import { AuthMethodsSeparator } from "../auth-methods-separator";
 import { SignUpEmail } from "./signup-email";
 import { SignUpOAuth } from "./signup-oauth";

@@ -1,4 +1,4 @@
-import useCurrentFolderId from "@/lib/swr/use-current-folder-id";
+﻿import useCurrentFolderId from "@/lib/swr/use-current-folder-id";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { ImportedDomainCountProps } from "@/lib/types";
 import {
@@ -11,8 +11,8 @@ import {
   buttonVariants,
   useMediaQuery,
   useRouterStuff,
-} from "@dub/ui";
-import { cn, fetcher, nFormatter } from "@dub/utils";
+} from "@traaaction/ui";
+import { cn, fetcher, nFormatter } from "@traaaction/utils";
 import { ArrowRight, ServerOff } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -211,7 +211,7 @@ function ImportShortModal({
                 import your links.
               </p>
               <a
-                href="mailto:support@dub.co?subject=I%20need%20help%20with%20importing%20my%20Short.io%20links"
+                href="mailto:support@traaaction.com?subject=I%20need%20help%20with%20importing%20my%20Short.io%20links"
                 className={cn(
                   buttonVariants({ variant: "secondary" }),
                   "flex h-8 items-center justify-center rounded-md border px-4 text-sm",
@@ -253,7 +253,7 @@ function ImportShortModal({
                   Short.io API Key
                 </h2>
                 <InfoTooltip
-                  content={`Your Short.io API Key can be found in your Short.io account under "Integrations & API". [Read the guide.](https://dub.co/help/article/migrating-from-short)`}
+                  content={`Your Short.io API Key can be found in your Short.io account under "Integrations & API". [Read the guide.](https://traaaction.com/help/article/migrating-from-short)`}
                 />
               </div>
               <input

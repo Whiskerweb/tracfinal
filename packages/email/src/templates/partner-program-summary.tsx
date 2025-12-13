@@ -4,7 +4,7 @@ import {
   DUB_WORDMARK,
   formatDate,
   nFormatter,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import {
   Body,
   Column,

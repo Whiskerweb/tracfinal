@@ -22,12 +22,12 @@
 
 **Dans `apps/web/package.json`** :
 ```json
-"@dub/email": "workspace:*",
-"@dub/embed-react": "workspace:*",
-"@dub/prisma": "workspace:*",
-"@dub/tailwind-config": "workspace:*",
-"@dub/ui": "workspace:*",
-"@dub/utils": "workspace:*",
+"@traaaction/email": "workspace:*",
+"@traaaction/embed-react": "workspace:*",
+"@traaaction/prisma": "workspace:*",
+"@traaaction/tailwind-config": "workspace:*",
+"@traaaction/ui": "workspace:*",
+"@traaaction/utils": "workspace:*",
 ```
 
 **Impact** : Le projet dépend de 6 packages Dub internes
@@ -71,9 +71,9 @@
 
 **3,153 occurrences** dans le code :
 ```typescript
-import { prisma } from "@dub/prisma";
-import { getSearchParams } from "@dub/utils";
-import { Button } from "@dub/ui";
+import { prisma } from "@traaaction/prisma";
+import { getSearchParams } from "@traaaction/utils";
+import { Button } from "@traaaction/ui";
 // etc.
 ```
 
@@ -85,17 +85,17 @@ import { Button } from "@dub/ui";
 
 ### PHASE 1 : Renommer Packages (CRITIQUE)
 
-#### 1.1 Renommer @dub/utils → @traaaction/utils
+#### 1.1 Renommer @traaaction/utils → @traaaction/utils
 
 **Fichiers à modifier** :
 - `packages/utils/package.json` : `name: "@traaaction/utils"`
-- Tous les imports dans `apps/web` : `@dub/utils` → `@traaaction/utils`
+- Tous les imports dans `apps/web` : `@traaaction/utils` → `@traaaction/utils`
 
 **Commande** :
 ```powershell
 # Find & Replace dans tous les fichiers
 Get-ChildItem -Recurse -Include *.ts,*.tsx | ForEach-Object {
-    (Get-Content $_.FullName) -replace '@dub/utils', '@traaaction/utils' | Set-Content $_.FullName
+    (Get-Content $_.FullName) -replace '@traaaction/utils', '@traaaction/utils' | Set-Content $_.FullName
 }
 ```
 
@@ -103,47 +103,47 @@ Get-ChildItem -Recurse -Include *.ts,*.tsx | ForEach-Object {
 
 ---
 
-#### 1.2 Renommer @dub/prisma → @traaaction/prisma
+#### 1.2 Renommer @traaaction/prisma → @traaaction/prisma
 
 **Fichiers à modifier** :
 - `packages/prisma/package.json`
-- Tous les imports : `@dub/prisma` → `@traaaction/prisma`
+- Tous les imports : `@traaaction/prisma` → `@traaaction/prisma`
 
 **Estimation** : 200+ fichiers
 
 ---
 
-#### 1.3 Renommer @dub/ui → @traaaction/ui
+#### 1.3 Renommer @traaaction/ui → @traaaction/ui
 
 **Fichiers à modifier** :
 - `packages/ui/package.json`
-- Tous les imports : `@dub/ui` → `@traaaction/ui`
+- Tous les imports : `@traaaction/ui` → `@traaaction/ui`
 
 **Estimation** : 1,000+ fichiers
 
 ---
 
-#### 1.4 Renommer @dub/email → @traaaction/email
+#### 1.4 Renommer @traaaction/email → @traaaction/email
 
 **Fichiers à modifier** :
 - `packages/email/package.json`
-- Tous les imports : `@dub/email` → `@traaaction/email`
+- Tous les imports : `@traaaction/email` → `@traaaction/email`
 
 **Estimation** : 50+ fichiers
 
 ---
 
-#### 1.5 Renommer @dub/embed-react → @traaaction/embed-react
+#### 1.5 Renommer @traaaction/embed-react → @traaaction/embed-react
 
 **Fichiers à modifier** :
 - `packages/embed-react/package.json`
-- Tous les imports : `@dub/embed-react` → `@traaaction/embed-react`
+- Tous les imports : `@traaaction/embed-react` → `@traaaction/embed-react`
 
 **Estimation** : 20+ fichiers
 
 ---
 
-#### 1.6 Renommer @dub/tailwind-config → @traaaction/tailwind-config
+#### 1.6 Renommer @traaaction/tailwind-config → @traaaction/tailwind-config
 
 **Fichiers à modifier** :
 - `packages/tailwind-config/package.json`
@@ -265,12 +265,12 @@ Get-ChildItem -Recurse -Include *.ts,*.tsx,*.md,*.json | ForEach-Object {
 ## 📋 CHECKLIST COMPLÈTE
 
 ### Packages
-- [ ] Renommer @dub/utils → @traaaction/utils
-- [ ] Renommer @dub/prisma → @traaaction/prisma
-- [ ] Renommer @dub/ui → @traaaction/ui
-- [ ] Renommer @dub/email → @traaaction/email
-- [ ] Renommer @dub/embed-react → @traaaction/embed-react
-- [ ] Renommer @dub/tailwind-config → @traaaction/tailwind-config
+- [ ] Renommer @traaaction/utils → @traaaction/utils
+- [ ] Renommer @traaaction/prisma → @traaaction/prisma
+- [ ] Renommer @traaaction/ui → @traaaction/ui
+- [ ] Renommer @traaaction/email → @traaaction/email
+- [ ] Renommer @traaaction/embed-react → @traaaction/embed-react
+- [ ] Renommer @traaaction/tailwind-config → @traaaction/tailwind-config
 - [ ] Mettre à jour apps/web/package.json
 - [ ] Mettre à jour pnpm-workspace.yaml
 

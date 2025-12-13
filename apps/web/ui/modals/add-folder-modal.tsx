@@ -1,6 +1,6 @@
 import useWorkspace from "@/lib/swr/use-workspace";
 import { FolderSummary } from "@/lib/types";
-import { Button, Modal, TooltipContent, useKeyboardShortcut } from "@dub/ui";
+import { Button, Modal, TooltipContent, useKeyboardShortcut } from "@traaaction/ui";
 import {
   Dispatch,
   SetStateAction,

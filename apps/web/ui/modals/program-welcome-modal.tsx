@@ -1,10 +1,10 @@
-import {
+﻿import {
   Button,
   Modal,
   STAGGER_CHILD_VARIANTS,
   useRouterStuff,
   useScrollProgress,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import { motion } from "motion/react";
 import { useParams } from "next/navigation";
 import {
@@ -37,11 +37,11 @@ function ProgramWelcomeModal({
     },
     {
       text: "Set up a bank account for partner payouts",
-      href: "https://dub.co/help/article/how-to-set-up-bank-account",
+      href: "https://traaaction.com/help/article/how-to-set-up-bank-account",
     },
     {
       text: "Invite more partners to your program",
-      href: "https://dub.co/help/article/inviting-partners",
+      href: "https://traaaction.com/help/article/inviting-partners",
     },
     {
       text: "Set up click, lead, and sale-based rewards",

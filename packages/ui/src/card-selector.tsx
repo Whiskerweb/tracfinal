@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { ReactNode } from "react";
 import { AnimatedSizeContainer } from "./animated-size-container";
 import { CircleCheckFill } from "./icons";

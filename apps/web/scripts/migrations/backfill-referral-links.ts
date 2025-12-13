@@ -1,6 +1,6 @@
-import { prefixWorkspaceId } from "@/lib/api/workspaces/workspace-id";
+﻿import { prefixWorkspaceId } from "@/lib/api/workspaces/workspace-id";
 import { dub } from "@/lib/dub";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import "dotenv-flow/config";
 
 async function main() {
@@ -30,9 +30,9 @@ async function main() {
 
   const res = await dub.links.createMany(
     workspaces.map((workspace) => ({
-      domain: "refer.dub.co",
+      domain: "refer.traaaction.com",
       key: workspace.slug,
-      url: "https://dub.co",
+      url: "https://traaaction.com",
       externalId: prefixWorkspaceId(workspace.id), // attaching the workspace ID as the externalId for easy updates later on: https://d.to/externalId
       tagIds: ["cm000srqx0004o6ldehod07zc"], // tagging these links with the "Referral links" tag
       trackConversion: true, // enable conversion tracking for these links

@@ -1,7 +1,7 @@
-import { sendEmail } from "@dub/email";
-import PartnerPaypalPayoutFailed from "@dub/email/templates/partner-paypal-payout-failed";
-import { prisma } from "@dub/prisma";
-import { log } from "@dub/utils";
+import { sendEmail } from "@traaaction/email";
+import PartnerPaypalPayoutFailed from "@traaaction/email/templates/partner-paypal-payout-failed";
+import { prisma } from "@traaaction/prisma";
+import { log } from "@traaaction/utils";
 import { payoutsItemSchema } from "./utils";
 
 const PAYPAL_TO_DUB_STATUS = {

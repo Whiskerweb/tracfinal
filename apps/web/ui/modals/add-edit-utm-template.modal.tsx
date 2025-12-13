@@ -6,7 +6,7 @@ import {
   useKeyboardShortcut,
   useMediaQuery,
   UTMBuilder,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import posthog from "posthog-js";
 import {
   Dispatch,

@@ -18,8 +18,8 @@ import {
   TimestampTooltip,
   Twitter,
   useTable,
-} from "@dub/ui";
-import { formatDateTimeSmart } from "@dub/utils";
+} from "@traaaction/ui";
+import { formatDateTimeSmart } from "@traaaction/utils";
 import Link from "next/link";
 import { z } from "zod";
 

@@ -1,6 +1,6 @@
 import { TagProps } from "@/lib/types";
-import { CardList, Tooltip, useRouterStuff } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { CardList, Tooltip, useRouterStuff } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { useSearchParams } from "next/navigation";
 import {
   memo,

@@ -1,9 +1,9 @@
-import { handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { verifyVercelSignature } from "@/lib/cron/verify-vercel";
-import { sendBatchEmail } from "@dub/email";
-import ConnectPayoutReminder from "@dub/email/templates/connect-payout-reminder";
-import { prisma } from "@dub/prisma";
-import { ACME_PROGRAM_ID, chunk } from "@dub/utils";
+import { sendBatchEmail } from "@traaaction/email";
+import ConnectPayoutReminder from "@traaaction/email/templates/connect-payout-reminder";
+import { prisma } from "@traaaction/prisma";
+import { ACME_PROGRAM_ID, chunk } from "@traaaction/utils";
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
@@ -127,7 +127,7 @@ export async function GET(req: Request) {
       await sendBatchEmail(
         partnerProgramsChunk.map(({ partner, programs }) => ({
           to: partner.email,
-          subject: "Connect your payout details on Dub Partners",
+          subject: "Connect your payout details on Traaaction Partners",
           variant: "notifications",
           react: ConnectPayoutReminder({
             email: partner.email,

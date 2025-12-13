@@ -1,6 +1,6 @@
 import { EnrolledPartnerProps } from "@/lib/types";
-import { CopyButton, Tooltip } from "@dub/ui";
-import { COUNTRIES, OG_AVATAR_URL } from "@dub/utils";
+import { CopyButton, Tooltip } from "@traaaction/ui";
+import { COUNTRIES, OG_AVATAR_URL } from "@traaaction/utils";
 import { PropsWithChildren } from "react";
 import { PartnerStatusBadgeWithTooltip } from "./partner-status-badge-with-tooltip";
 

@@ -1,9 +1,9 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { getSession } from "@/lib/auth";
 import { bitlyOAuthProvider } from "@/lib/integrations/bitly/oauth";
 import { redis } from "@/lib/upstash";
-import { prisma } from "@dub/prisma";
-import { APP_DOMAIN } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { APP_DOMAIN } from "@traaaction/utils";
 import { NextResponse } from "next/server";
 
 // GET /api/callback/bitly – bitly OAuth callback
@@ -12,7 +12,7 @@ export async function GET(req: Request) {
     const session = await getSession();
 
     if (!session?.user.id) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "unauthorized",
         message: "Unauthorized.",
       });

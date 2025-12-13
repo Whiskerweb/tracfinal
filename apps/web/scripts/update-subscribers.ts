@@ -1,4 +1,4 @@
-import { prisma } from "@dub/prisma";
+﻿import { prisma } from "@traaaction/prisma";
 import "dotenv-flow/config";
 
 async function main() {
@@ -26,7 +26,7 @@ async function main() {
     }
 
     console.log(
-      `Subscribed ${user.email} to partners.traaaction.com and unsubscribed from app.dub.co`,
+      `Subscribed ${user.email} to partners.traaaction.com and unsubscribed from app.traaaction.com`,
     );
   }
 }

@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { normalizeUrl } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { normalizeUrl } from "@traaaction/utils";
 import "dotenv-flow/config";
 
 // special script for checking if acme default links are set up properly

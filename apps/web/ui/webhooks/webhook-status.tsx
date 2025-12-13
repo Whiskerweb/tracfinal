@@ -1,5 +1,5 @@
 import { WebhookProps } from "@/lib/types";
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 
 export const WebhookStatus = ({
   webhook,

@@ -16,8 +16,8 @@ import {
   useMediaQuery,
   useScroll,
   Wordmark,
-} from "@dub/ui";
-import { cn, PARTNERS_DOMAIN } from "@dub/utils";
+} from "@traaaction/ui";
+import { cn, PARTNERS_DOMAIN } from "@traaaction/utils";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import {
   CSSProperties,

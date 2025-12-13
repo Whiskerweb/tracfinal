@@ -4,7 +4,7 @@ import {
   DUB_THUMBNAIL,
   DUB_WORDMARK,
   getPrettyUrl,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import {
   Body,
   Column,

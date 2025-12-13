@@ -1,8 +1,8 @@
-import { sendEmail } from "@dub/email";
-import WebhookDisabled from "@dub/email/templates/webhook-disabled";
-import WebhookFailed from "@dub/email/templates/webhook-failed";
-import { prisma } from "@dub/prisma";
-import { Webhook } from "@dub/prisma/client";
+import { sendEmail } from "@traaaction/email";
+import WebhookDisabled from "@traaaction/email/templates/webhook-disabled";
+import WebhookFailed from "@traaaction/email/templates/webhook-failed";
+import { prisma } from "@traaaction/prisma";
+import { Webhook } from "@traaaction/prisma/client";
 import { webhookCache } from "./cache";
 import {
   WEBHOOK_FAILURE_DISABLE_THRESHOLD,

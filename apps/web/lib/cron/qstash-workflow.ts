@@ -1,4 +1,4 @@
-import { APP_DOMAIN_WITH_NGROK, log } from "@dub/utils";
+import { APP_DOMAIN_WITH_NGROK, log } from "@traaaction/utils";
 import { Client } from "@upstash/workflow";
 
 const client = new Client({

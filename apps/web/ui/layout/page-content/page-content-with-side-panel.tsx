@@ -1,7 +1,7 @@
 "use client";
 
 import { X } from "@/ui/shared/icons";
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import {
   Dispatch,
   PropsWithChildren,

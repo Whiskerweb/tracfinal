@@ -1,4 +1,4 @@
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 
 export function ChatGPT({ className }: { className?: string }) {
   return (

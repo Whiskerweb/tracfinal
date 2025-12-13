@@ -1,9 +1,9 @@
-"use client";
+﻿"use client";
 
 import useWorkspaces from "@/lib/swr/use-workspaces";
 import { ModalContext } from "@/ui/modals/modal-provider";
-import { Button, TooltipContent } from "@dub/ui";
-import { FREE_WORKSPACES_LIMIT } from "@dub/utils";
+import { Button, TooltipContent } from "@traaaction/ui";
+import { FREE_WORKSPACES_LIMIT } from "@traaaction/utils";
 import { useContext } from "react";
 
 export default function CreateWorkspaceButton() {
@@ -22,7 +22,7 @@ export default function CreateWorkspaceButton() {
               href={
                 freeWorkspaces
                   ? `/${freeWorkspaces[0].slug}/upgrade`
-                  : "https://dub.co/pricing"
+                  : "https://traaaction.com/pricing"
               }
             />
           ) : undefined

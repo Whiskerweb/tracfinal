@@ -1,4 +1,4 @@
-import { Project, User } from "@dub/prisma/client";
+import { Project, User } from "@traaaction/prisma/client";
 import { type TestContext } from "vitest";
 import { z } from "zod";
 import { env, integrationTestEnv } from "./env";

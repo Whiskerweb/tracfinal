@@ -1,6 +1,6 @@
-import { mergePartnerAccountsAction } from "@/lib/actions/partners/merge-partner-accounts";
+﻿import { mergePartnerAccountsAction } from "@/lib/actions/partners/merge-partner-accounts";
 import useUser from "@/lib/swr/use-user";
-import { Button } from "@dub/ui";
+import { Button } from "@traaaction/ui";
 import { AlertTriangle, ArrowDown } from "lucide-react";
 import { signOut } from "next-auth/react";
 import { useAction } from "next-safe-action/hooks";
@@ -58,7 +58,7 @@ export function MergeAccountForm({
             <img
               src={
                 sourceAccount.avatarUrl ||
-                `https://api.dub.co/og/avatar/${sourceAccount.email}`
+                `https://api.traaaction.com/og/avatar/${sourceAccount.email}`
               }
               alt={sourceAccount.name}
               className="size-12 rounded-full object-cover"
@@ -83,7 +83,7 @@ export function MergeAccountForm({
             <img
               src={
                 targetAccount.avatarUrl ||
-                `https://api.dub.co/og/avatar/${targetAccount.email}`
+                `https://api.traaaction.com/og/avatar/${targetAccount.email}`
               }
               alt={targetAccount.name}
               className="size-12 rounded-full object-cover"

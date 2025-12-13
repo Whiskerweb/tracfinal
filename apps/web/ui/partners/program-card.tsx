@@ -1,8 +1,8 @@
 import { constructPartnerLink } from "@/lib/partners/construct-partner-link";
 import { usePartnerEarningsTimeseries } from "@/lib/swr/use-partner-earnings-timeseries";
 import { ProgramEnrollmentProps } from "@/lib/types";
-import { BlurImage, Link4, MiniAreaChart } from "@dub/ui";
-import { formatDate, getPrettyUrl, OG_AVATAR_URL } from "@dub/utils";
+import { BlurImage, Link4, MiniAreaChart } from "@traaaction/ui";
+import { formatDate, getPrettyUrl, OG_AVATAR_URL } from "@traaaction/utils";
 import NumberFlow from "@number-flow/react";
 import Link from "next/link";
 import { useMemo } from "react";

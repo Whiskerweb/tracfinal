@@ -1,6 +1,6 @@
-import { CAMPAIGN_ACTIVE_STATUSES } from "@/lib/api/campaigns/constants";
+﻿import { CAMPAIGN_ACTIVE_STATUSES } from "@/lib/api/campaigns/constants";
 import { getEmailDomainOrThrow } from "@/lib/api/domains/get-email-domain-or-throw";
-import { DubApiError } from "@/lib/api/errors";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { parseRequestBody } from "@/lib/api/utils";
 import { withWorkspace } from "@/lib/auth";
@@ -9,9 +9,9 @@ import {
   EmailDomainSchema,
   updateEmailDomainBodySchema,
 } from "@/lib/zod/schemas/email-domains";
-import { resend } from "@dub/email/resend";
-import { prisma } from "@dub/prisma";
-import { APP_DOMAIN_WITH_NGROK } from "@dub/utils";
+import { resend } from "@traaaction/email/resend";
+import { prisma } from "@traaaction/prisma";
+import { APP_DOMAIN_WITH_NGROK } from "@traaaction/utils";
 import { Prisma } from "@prisma/client";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
@@ -48,7 +48,7 @@ export const PATCH = withWorkspace(
       });
 
       if (activeCampaignsCount > 0) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "bad_request",
           message: `There are active campaigns using this email domain. You can not update it until all campaigns are completed or paused.`,
         });
@@ -59,7 +59,7 @@ export const PATCH = withWorkspace(
 
     if (domainChanged) {
       if (!resend) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "internal_server_error",
           message: "Resend is not configured.",
         });
@@ -74,7 +74,7 @@ export const PATCH = withWorkspace(
       });
 
       if (error) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "unprocessable_entity",
           message: error.message,
         });
@@ -129,14 +129,14 @@ export const PATCH = withWorkspace(
 
       if (error instanceof Prisma.PrismaClientKnownRequestError) {
         if (error.code === "P2002") {
-          throw new DubApiError({
+          throw new TraaactionApiError({
             code: "conflict",
             message: `This ${slug} domain has been registered already by another program.`,
           });
         }
       }
 
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "internal_server_error",
         message: error.message,
       });
@@ -173,7 +173,7 @@ export const DELETE = withWorkspace(
     });
 
     if (activeCampaignsCount > 0) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: `There are active campaigns using this email domain. You can not delete it until all campaigns are completed or paused.`,
       });

@@ -1,4 +1,4 @@
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { FraudRuleType } from "@prisma/client";
 import { createId } from "../create-id";
 import { createFraudEventGroupKey } from "./utils";

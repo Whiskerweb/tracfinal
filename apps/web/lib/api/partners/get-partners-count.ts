@@ -1,6 +1,6 @@
 import { partnersCountQuerySchema } from "@/lib/zod/schemas/partners";
-import { prisma, sanitizeFullTextSearch } from "@dub/prisma";
-import { Prisma, ProgramEnrollmentStatus } from "@dub/prisma/client";
+import { prisma, sanitizeFullTextSearch } from "@traaaction/prisma";
+import { Prisma, ProgramEnrollmentStatus } from "@traaaction/prisma/client";
 import { z } from "zod";
 
 type PartnersCountFilters = z.infer<typeof partnersCountQuerySchema> & {

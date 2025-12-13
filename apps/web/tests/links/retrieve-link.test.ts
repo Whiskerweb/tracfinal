@@ -1,5 +1,5 @@
-import { normalizeWorkspaceId } from "@/lib/api/workspaces/workspace-id";
-import { Link } from "@dub/prisma/client";
+﻿import { normalizeWorkspaceId } from "@/lib/api/workspaces/workspace-id";
+import { Link } from "@traaaction/prisma/client";
 import { expectedLink } from "tests/utils/schema";
 import { afterAll, describe, expect, test } from "vitest";
 import { randomId } from "../utils/helpers";
@@ -95,7 +95,7 @@ describe.sequential("GET /links/info", async () => {
       workspaceId,
       userId: user.id,
       shortLink: `https://${domain}/${key}`,
-      qrCode: `https://api.dub.co/qr?url=https://${domain}/${key}?qr=1`,
+      qrCode: `https://api.traaaction.com/qr?url=https://${domain}/${key}?qr=1`,
     });
   });
 

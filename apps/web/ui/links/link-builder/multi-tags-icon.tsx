@@ -1,6 +1,6 @@
 import { TagProps } from "@/lib/types";
 import { RESOURCE_COLORS_DATA } from "@/ui/colors";
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 
 export function MultiTagsIcon({ tags }: { tags: Pick<TagProps, "color">[] }) {
   return (

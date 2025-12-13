@@ -1,7 +1,7 @@
 "use client";
 
-import { BlurImage } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { BlurImage } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { CSSProperties, useId } from "react";
 
 const BG_INVERTED = "rgb(var(--bg-inverted))";

@@ -1,5 +1,5 @@
-import { useRouterStuff } from "@dub/ui";
-import { fetcher } from "@dub/utils";
+import { useRouterStuff } from "@traaaction/ui";
+import { fetcher } from "@traaaction/utils";
 import useSWR, { SWRConfiguration } from "swr";
 import { z } from "zod";
 import { getNetworkPartnersCountQuerySchema } from "../zod/schemas/partner-network";

@@ -1,5 +1,5 @@
-import { Link } from "@dub/prisma/client";
-import { nanoid } from "@dub/utils";
+import { Link } from "@traaaction/prisma/client";
+import { nanoid } from "@traaaction/utils";
 import { clickEventSchemaTB } from "../zod/schemas/clicks";
 import { recordClick } from "./record-click";
 

@@ -1,5 +1,5 @@
-import { CopyText } from "@dub/ui";
-import { getDomainWithoutWWW } from "@dub/utils";
+import { CopyText } from "@traaaction/ui";
+import { getDomainWithoutWWW } from "@traaaction/utils";
 import { PartnerProfileLinkProps } from "../types";
 
 export const QueryLinkStructureHelpText = ({

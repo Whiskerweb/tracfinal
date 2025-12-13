@@ -6,8 +6,8 @@ import {
   EnrolledPartnerExtendedProps,
   EnrolledPartnerProps,
 } from "@/lib/types";
-import { Button, CircleInfo, Modal, Switch } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Button, CircleInfo, Modal, Switch } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { useAction } from "next-safe-action/hooks";
 import {
   Dispatch,

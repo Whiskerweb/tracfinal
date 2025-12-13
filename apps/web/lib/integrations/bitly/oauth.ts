@@ -1,4 +1,4 @@
-import { APP_DOMAIN_WITH_NGROK } from "@dub/utils";
+import { APP_DOMAIN_WITH_NGROK } from "@traaaction/utils";
 import { z } from "zod";
 import { OAuthProvider } from "../oauth-provider";
 

@@ -1,11 +1,11 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { withWorkspace } from "@/lib/auth";
 import {
   rawFraudEventSchemas,
   rawFraudEventsQuerySchema,
 } from "@/lib/zod/schemas/fraud";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -34,7 +34,7 @@ export const GET = withWorkspace(
     const { type, partner } = fraudEvents[0];
 
     if (!partner) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: "Partner not found.",
       });

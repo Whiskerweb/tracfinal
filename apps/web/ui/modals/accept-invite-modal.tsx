@@ -1,6 +1,6 @@
 import { mutatePrefix } from "@/lib/swr/mutate";
 import useWorkspace from "@/lib/swr/use-workspace";
-import { Button, Logo, Modal } from "@dub/ui";
+import { Button, Logo, Modal } from "@traaaction/ui";
 import { useSession } from "next-auth/react";
 import { useParams, useRouter } from "next/navigation";
 import posthog from "posthog-js";

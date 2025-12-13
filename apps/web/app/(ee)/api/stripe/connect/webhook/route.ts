@@ -1,5 +1,5 @@
 import { stripe } from "@/lib/stripe";
-import { log } from "@dub/utils";
+import { log } from "@traaaction/utils";
 import { logAndRespond } from "app/(ee)/api/cron/utils";
 import Stripe from "stripe";
 import { accountApplicationDeauthorized } from "./account-application-deauthorized";

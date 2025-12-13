@@ -1,5 +1,5 @@
 import { CustomerActivityResponse, CustomerProps } from "@/lib/types";
-import { CopyButton, TimestampTooltip, UTM_PARAMETERS } from "@dub/ui";
+import { CopyButton, TimestampTooltip, UTM_PARAMETERS } from "@traaaction/ui";
 import {
   capitalize,
   cn,
@@ -7,7 +7,7 @@ import {
   currencyFormatter,
   getParamsFromURL,
   getPrettyUrl,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { useParams } from "next/navigation";
 import { Fragment, HTMLProps, useMemo } from "react";
 import { DeviceIcon } from "../analytics/device-icon";

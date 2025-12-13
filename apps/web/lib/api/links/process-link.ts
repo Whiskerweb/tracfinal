@@ -3,8 +3,8 @@ import { verifyFolderAccess } from "@/lib/folder/permissions";
 import { checkIfUserExists, getRandomKey } from "@/lib/planetscale";
 import { isNotHostedImage } from "@/lib/storage";
 import { NewLinkProps, ProcessedLinkProps } from "@/lib/types";
-import { prisma } from "@dub/prisma";
-import { Project, WorkspaceRole } from "@dub/prisma/client";
+import { prisma } from "@traaaction/prisma";
+import { Project, WorkspaceRole } from "@traaaction/prisma/client";
 import {
   DUB_DOMAINS,
   UTMTags,
@@ -16,7 +16,7 @@ import {
   isValidUrl,
   parseDateTime,
   pluralize,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { combineTagIds } from "../tags/combine-tag-ids";
 import { businessFeaturesCheck, proFeaturesCheck } from "./plan-features-check";
 import { keyChecks, processKey } from "./utils";

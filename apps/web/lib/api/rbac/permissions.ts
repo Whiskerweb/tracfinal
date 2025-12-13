@@ -1,4 +1,4 @@
-import { WorkspaceRole } from "@dub/prisma/client";
+import { WorkspaceRole } from "@traaaction/prisma/client";
 
 export const PERMISSION_ACTIONS = [
   "workspaces.read",

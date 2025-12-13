@@ -1,4 +1,4 @@
-import { capitalize } from "@dub/utils";
+import { capitalize } from "@traaaction/utils";
 
 // Generates a sanitized filename for exports with a timestamp
 // Example: "Dub Partners Export - 2025-10-27-15-49-12.csv"

@@ -1,7 +1,7 @@
 "use client";
 
-import { Flask } from "@dub/ui/icons";
-import { cn } from "@dub/utils";
+import { Flask } from "@traaaction/ui/icons";
+import { cn } from "@traaaction/utils";
 import * as HoverCard from "@radix-ui/react-hover-card";
 import { useLinkCardContext } from "./link-card";
 import { ResponseLink } from "./links-container";

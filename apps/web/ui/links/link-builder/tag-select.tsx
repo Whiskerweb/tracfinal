@@ -1,4 +1,4 @@
-import useTags from "@/lib/swr/use-tags";
+﻿import useTags from "@/lib/swr/use-tags";
 import useTagsCount from "@/lib/swr/use-tags-count";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { TagProps } from "@/lib/types";
@@ -12,8 +12,8 @@ import {
   Magic,
   Tag,
   Tooltip,
-} from "@dub/ui";
-import { cn } from "@dub/utils";
+} from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { useCompletion } from "ai/react";
 import posthog from "posthog-js";
 import { memo, useEffect, useMemo, useState } from "react";
@@ -156,7 +156,7 @@ export const TagSelect = memo(() => {
         <div className="flex items-center gap-2">
           <p className="text-sm font-medium text-neutral-700">Tags</p>
           <InfoTooltip
-            content={`Tags are used to organize your links in your ${process.env.NEXT_PUBLIC_APP_NAME} dashboard. [Learn more.](https://dub.co/help/article/how-to-use-tags)`}
+            content={`Tags are used to organize your links in your ${process.env.NEXT_PUBLIC_APP_NAME} dashboard. [Learn more.](https://traaaction.com/help/article/how-to-use-tags)`}
           />
         </div>
         <a

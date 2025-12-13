@@ -1,4 +1,4 @@
-import { getApexDomain, getDomainWithoutWWW } from "@dub/utils";
+import { getApexDomain, getDomainWithoutWWW } from "@traaaction/utils";
 import { getVercelDomainResponse } from "./get-domain-response";
 import { CustomResponse } from "./utils";
 

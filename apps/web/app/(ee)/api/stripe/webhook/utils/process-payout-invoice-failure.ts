@@ -1,13 +1,13 @@
-import {
+﻿import {
   DIRECT_DEBIT_PAYMENT_METHOD_TYPES,
   PAYOUT_FAILURE_FEE_CENTS,
 } from "@/lib/constants/payouts";
 import { createPaymentIntent } from "@/lib/stripe/create-payment-intent";
-import { sendBatchEmail } from "@dub/email";
-import PartnerPayoutFailed from "@dub/email/templates/partner-payout-failed";
-import { prisma } from "@dub/prisma";
-import { Invoice } from "@dub/prisma/client";
-import { log } from "@dub/utils";
+import { sendBatchEmail } from "@traaaction/email";
+import PartnerPayoutFailed from "@traaaction/email/templates/partner-payout-failed";
+import { prisma } from "@traaaction/prisma";
+import { Invoice } from "@traaaction/prisma/client";
+import { log } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import Stripe from "stripe";
 
@@ -89,8 +89,8 @@ export async function processPayoutInvoiceFailure({
       const { paymentIntent, paymentMethod } = await createPaymentIntent({
         stripeId: workspace.stripeId,
         amount: PAYOUT_FAILURE_FEE_CENTS,
-        description: `Dub Partners payout failure fee for invoice ${invoice.id}`,
-        statementDescriptor: "Dub Partners",
+        description: `Traaaction Partners payout failure fee for invoice ${invoice.id}`,
+        statementDescriptor: "Traaaction Partners",
       });
 
       if (paymentIntent) {

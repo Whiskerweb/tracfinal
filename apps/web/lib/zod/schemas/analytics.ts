@@ -1,4 +1,4 @@
-import {
+﻿import {
   DATE_RANGE_INTERVAL_PRESETS,
   EVENT_TYPES,
   OLD_ANALYTICS_ENDPOINTS,
@@ -13,7 +13,7 @@ import {
   DUB_FOUNDING_DATE,
   capitalize,
   formatDate,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { booleanQuerySchema } from "./misc";
 import { parseDateSchema } from "./utils";
 import { UTMTemplateSchema } from "./utm";
@@ -201,7 +201,7 @@ export const analyticsQuerySchema = z
       .string()
       .optional()
       .describe("The full referer URL to retrieve analytics for.")
-      .openapi({ example: "https://dub.co/blog" }),
+      .openapi({ example: "https://traaaction.com/blog" }),
     url: z.string().optional().describe("The URL to retrieve analytics for."),
     tagIds: z
       .union([z.string(), z.array(z.string())])

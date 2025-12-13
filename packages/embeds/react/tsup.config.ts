@@ -16,7 +16,7 @@ export default defineConfig({
   dts: true,
   minify: true,
   external: ["react"],
-  noExternal: ["@dub/embed-core"],
+  noExternal: ["@traaaction/embed-core"],
   clean: true,
   splitting: false,
 });

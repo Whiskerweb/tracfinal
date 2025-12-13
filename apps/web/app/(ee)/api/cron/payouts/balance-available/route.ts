@@ -1,16 +1,16 @@
-import { handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { qstash } from "@/lib/cron";
 import { verifyQstashSignature } from "@/lib/cron/verify-qstash";
 import { stripe } from "@/lib/stripe";
-import { sendEmail } from "@dub/email";
-import PartnerPayoutWithdrawalInitiated from "@dub/email/templates/partner-payout-withdrawal-initiated";
-import { prisma } from "@dub/prisma";
+import { sendEmail } from "@traaaction/email";
+import PartnerPayoutWithdrawalInitiated from "@traaaction/email/templates/partner-payout-withdrawal-initiated";
+import { prisma } from "@traaaction/prisma";
 import {
   APP_DOMAIN_WITH_NGROK,
   currencyFormatter,
   formatDate,
   log,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { z } from "zod";
 import { logAndRespond } from "../../utils";
 export const dynamic = "force-dynamic";
@@ -99,8 +99,8 @@ export async function POST(req: Request) {
       {
         amount: availableBalance,
         currency,
-        // example: "Dub Partners auto-withdrawal (Aug 1, 2025)"
-        description: `Dub Partners auto-withdrawal (${formatDate(new Date(), { month: "short" })})`,
+        // example: "Traaaction Partners auto-withdrawal (Aug 1, 2025)"
+        description: `Traaaction Partners auto-withdrawal (${formatDate(new Date(), { month: "short" })})`,
         method: "standard",
       },
       {
@@ -141,7 +141,7 @@ export async function POST(req: Request) {
     if (partner.email) {
       const sentEmail = await sendEmail({
         variant: "notifications",
-        subject: `Your ${currencyFormatter(stripePayout.amount, { currency: stripePayout.currency })} auto-withdrawal from Dub is on its way to your bank`,
+        subject: `Your ${currencyFormatter(stripePayout.amount, { currency: stripePayout.currency })} auto-withdrawal from Traaaction is on its way to your bank`,
         to: partner.email,
         react: PartnerPayoutWithdrawalInitiated({
           email: partner.email,

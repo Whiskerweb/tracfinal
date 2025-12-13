@@ -1,8 +1,8 @@
 import { handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { linkCache } from "@/lib/api/links/cache";
 import { verifyQstashSignature } from "@/lib/cron/verify-qstash";
-import { prisma } from "@dub/prisma";
-import { chunk } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { chunk } from "@traaaction/utils";
 import { z } from "zod";
 import { logAndRespond } from "../../utils";
 

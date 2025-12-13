@@ -1,6 +1,6 @@
 import { FraudEventContext } from "@/lib/types";
-import { prisma } from "@dub/prisma";
-import { FraudEvent, Prisma } from "@dub/prisma/client";
+import { prisma } from "@traaaction/prisma";
+import { FraudEvent, Prisma } from "@traaaction/prisma/client";
 import { fraudEventContext } from "../../zod/schemas/schemas";
 import { createId } from "../create-id";
 import { executeFraudRule } from "./execute-fraud-rule";

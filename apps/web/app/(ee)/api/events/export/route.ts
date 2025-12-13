@@ -9,7 +9,7 @@ import { withWorkspace } from "@/lib/auth";
 import { verifyFolderAccess } from "@/lib/folder/permissions";
 import { ClickEvent, LeadEvent, SaleEvent } from "@/lib/types";
 import { eventsQuerySchema } from "@/lib/zod/schemas/analytics";
-import { COUNTRIES, capitalize } from "@dub/utils";
+import { COUNTRIES, capitalize } from "@traaaction/utils";
 import { z } from "zod";
 
 type Row = ClickEvent | LeadEvent | SaleEvent;

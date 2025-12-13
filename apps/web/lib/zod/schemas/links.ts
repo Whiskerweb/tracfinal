@@ -1,6 +1,6 @@
-import { ErrorCode } from "@/lib/api/error-codes";
+﻿import { ErrorCode } from "@/lib/api/error-codes";
 import z from "@/lib/zod";
-import { DUB_FOUNDING_DATE, formatDate, validDomainRegex } from "@dub/utils";
+import { DUB_FOUNDING_DATE, formatDate, validDomainRegex } from "@traaaction/utils";
 import {
   base64ImageSchema,
   booleanQuerySchema,
@@ -740,7 +740,7 @@ export const LinkSchema = z
       .string()
       .url()
       .describe(
-        "The full URL of the QR code for the short link (e.g. `https://api.dub.co/qr?url=https://dub.sh/try`).",
+        "The full URL of the QR code for the short link (e.g. `https://api.traaaction.com/qr?url=https://dub.sh/try`).",
       ),
     utm_source: z
       .string()

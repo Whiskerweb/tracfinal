@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+﻿import { describe, expect, test } from "vitest";
 import { IntegrationHarness } from "../utils/integration";
 import { E2E_LINK, E2E_TRACK_CLICK_HEADERS } from "../utils/resource";
 
@@ -172,7 +172,7 @@ describe("POST /track/click", async () => {
   //     expect(response.data).toStrictEqual({
   //       error: {
   //         code: "forbidden",
-  //         message: `Request origin 'not-allowed.com' is not included in the allowed hostnames for this workspace (${E2E_LINK.domain}). Update your allowed hostnames here: https://app.dub.co/settings/analytics`,
+  //         message: `Request origin 'not-allowed.com' is not included in the allowed hostnames for this workspace (${E2E_LINK.domain}). Update your allowed hostnames here: https://app.traaaction.com/settings/analytics`,
   //         doc_url: "https://dub.co/docs/api-reference/errors#forbidden",
   //       },
   //     });

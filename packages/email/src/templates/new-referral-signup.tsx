@@ -1,4 +1,4 @@
-import { DUB_WORDMARK, getPrettyUrl } from "@dub/utils";
+import { DUB_WORDMARK, getPrettyUrl } from "@traaaction/utils";
 import {
   Body,
   Container,

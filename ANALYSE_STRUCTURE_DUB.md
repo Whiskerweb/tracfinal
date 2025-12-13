@@ -42,11 +42,11 @@ Le repo Dub est un **monorepo Turborepo** organisé en deux parties principales 
 - Gestion de partenaires : `apps/web/ui/partners/` et `apps/web/app/(ee)/partners.dub.co/`
 
 ### 🔗 Dépendances Internes
-- **`@dub/ui`** : Package UI partagé (packages/ui)
-- **`@dub/utils`** : Utilitaires partagés (packages/utils)
-- **`@dub/prisma`** : Client Prisma (packages/prisma)
-- **`@dub/email`** : Templates email (packages/email)
-- **`@dub/tailwind-config`** : Configuration Tailwind partagée
+- **`@traaaction/ui`** : Package UI partagé (packages/ui)
+- **`@traaaction/utils`** : Utilitaires partagés (packages/utils)
+- **`@traaaction/prisma`** : Client Prisma (packages/prisma)
+- **`@traaaction/email`** : Templates email (packages/email)
+- **`@traaaction/tailwind-config`** : Configuration Tailwind partagée
 
 ### 📋 Fichiers Clés
 - `apps/web/package.json` : Dépendances principales
@@ -105,8 +105,8 @@ Le repo Dub est un **monorepo Turborepo** organisé en deux parties principales 
   - `apps/web/lib/api/analytics/` : Logique pour analytics
 
 ### 🔗 Dépendances Internes
-- **`@dub/prisma`** : Accès à la base de données
-- **`@dub/utils`** : Utilitaires partagés
+- **`@traaaction/prisma`** : Accès à la base de données
+- **`@traaaction/utils`** : Utilitaires partagés
 - **`@dub/analytics`** : Package analytics externe
 - **PlanetScale** : Connexion directe via `@planetscale/database` pour certaines opérations
 
@@ -169,7 +169,7 @@ Le repo Dub est un **monorepo Turborepo** organisé en deux parties principales 
    - Géotargeting → URL selon pays/appareil
 
 ### 🔗 Dépendances Internes
-- **`@dub/utils`** : Constantes et utilitaires
+- **`@traaaction/utils`** : Constantes et utilitaires
 - **`lib/tinybird`** : Enregistrement des clics
 - **`lib/upstash`** : Cache Redis
 - **`lib/planetscale`** : Requêtes base de données
@@ -238,7 +238,7 @@ Le repo Dub est un **monorepo Turborepo** organisé en deux parties principales 
 ### 📋 Fichiers Clés
 - `packages/prisma/package.json` : Scripts de génération
 - `packages/prisma/schema/` : 31 fichiers de schéma
-- Utilisation : Import via `@dub/prisma` dans le code
+- Utilisation : Import via `@traaaction/prisma` dans le code
 
 ---
 
@@ -343,7 +343,7 @@ Le repo Dub est un **monorepo Turborepo** organisé en deux parties principales 
 
 ### **`packages/prisma/`**
 - Schémas et client Prisma
-- Exporté comme `@dub/prisma`
+- Exporté comme `@traaaction/prisma`
 
 ### **`packages/email/`**
 - Templates email React Email

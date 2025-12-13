@@ -1,9 +1,9 @@
-import { DubApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { TraaactionApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { keyChecks, processKey } from "@/lib/api/links/utils";
 import { getWorkspaceViaEdge } from "@/lib/planetscale";
 import { domainKeySchema } from "@/lib/zod/schemas/links";
 import { workspaceIdSchema } from "@/lib/zod/schemas/workspaces";
-import { getSearchParams } from "@dub/utils";
+import { getSearchParams } from "@traaaction/utils";
 import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "edge";
@@ -19,7 +19,7 @@ export const GET = async (req: NextRequest) => {
 
     const processedKey = processKey({ domain, key });
     if (processedKey === null) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "unprocessable_entity",
         message: "Invalid key.",
       });
@@ -31,7 +31,7 @@ export const GET = async (req: NextRequest) => {
     });
 
     if (!workspace) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: "Workspace not found.",
       });
@@ -44,7 +44,7 @@ export const GET = async (req: NextRequest) => {
     });
 
     if (response.error && response.code) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: response.code,
         message: response.error,
       });

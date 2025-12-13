@@ -1,10 +1,10 @@
-import { prisma } from "@dub/prisma";
+﻿import { prisma } from "@traaaction/prisma";
 import "dotenv-flow/config";
 
 async function main() {
   const domains = await prisma.domain.updateMany({
     where: {
-      placeholder: "https://dub.co/help/article/what-is-dub",
+      placeholder: "https://traaaction.com/help/article/what-is-dub",
     },
     data: {
       placeholder: null,

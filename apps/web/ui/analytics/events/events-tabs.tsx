@@ -1,6 +1,6 @@
 import { editQueryString } from "@/lib/analytics/utils";
-import { MiniAreaChart, useMediaQuery, useRouterStuff } from "@dub/ui";
-import { capitalize, cn, fetcher } from "@dub/utils";
+import { MiniAreaChart, useMediaQuery, useRouterStuff } from "@traaaction/ui";
+import { capitalize, cn, fetcher } from "@traaaction/utils";
 import NumberFlow from "@number-flow/react";
 import { useCallback, useContext, useEffect } from "react";
 import useSWRImmutable from "swr/immutable";

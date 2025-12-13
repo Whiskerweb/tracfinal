@@ -1,7 +1,7 @@
 import { getRewardAmount } from "@/lib/partners/get-reward-amount";
 import { RewardProps } from "@/lib/types";
 import { rewardConditionsArraySchema } from "@/lib/zod/schemas/rewards";
-import { currencyFormatter } from "@dub/utils";
+import { currencyFormatter } from "@traaaction/utils";
 
 export const constructRewardAmount = (
   reward: Pick<

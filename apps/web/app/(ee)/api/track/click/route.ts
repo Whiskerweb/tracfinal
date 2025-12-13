@@ -1,10 +1,10 @@
-import { allowedHostnamesCache } from "@/lib/analytics/allowed-hostnames-cache";
+﻿import { allowedHostnamesCache } from "@/lib/analytics/allowed-hostnames-cache";
 import {
   getHostnameFromRequest,
   verifyAnalyticsAllowedHostnames,
 } from "@/lib/analytics/verify-analytics-allowed-hostnames";
 import { COMMON_CORS_HEADERS } from "@/lib/api/cors";
-import { DubApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
+import { TraaactionApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { linkCache } from "@/lib/api/links/cache";
 import { recordClickCache } from "@/lib/api/links/record-click-cache";
 import { parseRequestBody } from "@/lib/api/utils";
@@ -17,7 +17,7 @@ import { RedisLinkProps } from "@/lib/types";
 import { formatRedisLink, redis } from "@/lib/upstash";
 import { DiscountSchema } from "@/lib/zod/schemas/discount";
 import { PartnerSchema } from "@/lib/zod/schemas/partners";
-import { isValidUrl, nanoid } from "@dub/utils";
+import { isValidUrl, nanoid } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 import { z } from "zod";
@@ -74,7 +74,7 @@ export const POST = withAxiom(async (req) => {
       });
 
       if (!link) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "not_found",
           message: `Link not found for domain: ${domain} and key: ${key}.`,
         });
@@ -86,7 +86,7 @@ export const POST = withAxiom(async (req) => {
     }
 
     if (!cachedLink.projectId) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: "Link does not belong to a workspace.",
       });
@@ -123,9 +123,9 @@ export const POST = withAxiom(async (req) => {
       });
 
       if (!allowRequest) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "forbidden",
-          message: `Request origin '${getHostnameFromRequest(req)}' is not included in the allowed hostnames for this workspace. Update your allowed hostnames here: https://app.dub.co/settings/analytics`,
+          message: `Request origin '${getHostnameFromRequest(req)}' is not included in the allowed hostnames for this workspace. Update your allowed hostnames here: https://app.traaaction.com/settings/analytics`,
         });
       }
 

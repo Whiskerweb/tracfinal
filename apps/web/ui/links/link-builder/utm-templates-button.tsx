@@ -7,9 +7,9 @@ import {
   ButtonTooltip,
   Popover,
   useMediaQuery,
-} from "@dub/ui";
-import { DiamondTurnRight, LoadingSpinner, Note } from "@dub/ui/icons";
-import { fetcher } from "@dub/utils";
+} from "@traaaction/ui";
+import { DiamondTurnRight, LoadingSpinner, Note } from "@traaaction/ui/icons";
+import { fetcher } from "@traaaction/utils";
 import { useState } from "react";
 import { useFormContext } from "react-hook-form";
 import useSWR from "swr";

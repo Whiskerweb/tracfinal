@@ -15,8 +15,8 @@ import {
   ToggleGroup,
   useMediaQuery,
   useRouterStuff,
-} from "@dub/ui";
-import { cn, currencyFormatter, fetcher } from "@dub/utils";
+} from "@traaaction/ui";
+import { cn, currencyFormatter, fetcher } from "@traaaction/utils";
 import { Command } from "cmdk";
 import { ArrowRight, ServerOff, Users } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";

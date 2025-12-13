@@ -11,15 +11,15 @@ import {
   Switch,
   Tick,
   useCopyToClipboard,
-} from "@dub/ui";
-import { ArrowTurnRight2, Globe } from "@dub/ui/icons";
+} from "@traaaction/ui";
+import { ArrowTurnRight2, Globe } from "@traaaction/ui/icons";
 import {
   APP_DOMAIN,
   fetcher,
   getApexDomain,
   getPrettyUrl,
   linkConstructor,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";

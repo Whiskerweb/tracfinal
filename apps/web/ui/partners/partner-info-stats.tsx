@@ -1,6 +1,6 @@
 import { EnrolledPartnerProps } from "@/lib/types";
-import { ArrowUpRight2 } from "@dub/ui";
-import { cn, currencyFormatter, nFormatter } from "@dub/utils";
+import { ArrowUpRight2 } from "@traaaction/ui";
+import { cn, currencyFormatter, nFormatter } from "@traaaction/utils";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 

@@ -1,7 +1,7 @@
 import useWorkspace from "@/lib/swr/use-workspace";
 import { ExpandedLinkProps } from "@/lib/types";
-import { Button, LinkLogo } from "@dub/ui";
-import { getApexDomain, getPrettyUrl, pluralize } from "@dub/utils";
+import { Button, LinkLogo } from "@traaaction/ui";
+import { getApexDomain, getPrettyUrl, pluralize } from "@traaaction/utils";
 import { FormEvent, useState } from "react";
 import { toast } from "sonner";
 import { mutate } from "swr";

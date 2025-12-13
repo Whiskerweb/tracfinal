@@ -1,10 +1,10 @@
-"use client";
+﻿"use client";
 
 import { MergePartnerAccountsFormProvider } from "@/ui/partners/merge-accounts/form-context";
 import { MergeAccountForm } from "@/ui/partners/merge-accounts/merge-account-form";
 import { SendVerificationCodeForm } from "@/ui/partners/merge-accounts/send-verification-code-form";
 import { VerifyCodeForm } from "@/ui/partners/merge-accounts/verify-code-form";
-import { InfoTooltip, Modal } from "@dub/ui";
+import { InfoTooltip, Modal } from "@traaaction/ui";
 import { AnimatePresence, motion, Variants } from "motion/react";
 import {
   Dispatch,
@@ -72,7 +72,7 @@ function MergePartnerAccountsModalInner({
     <div>
       <div className="flex items-center gap-2 border-b border-neutral-200 p-4 sm:p-6">
         <h3 className="text-lg font-medium leading-none">Merge accounts</h3>
-        <InfoTooltip content="Learn how to merge one of your student accounts with another, to keep things organized and better managed. [Learn more](https://dub.co/help/article/merging-partner-accounts)" /> {/* Traaaction: Changed "partner accounts" to "student accounts" */}
+        <InfoTooltip content="Learn how to merge one of your student accounts with another, to keep things organized and better managed. [Learn more](https://traaaction.com/help/article/merging-partner-accounts)" /> {/* Traaaction: Changed "partner accounts" to "student accounts" */}
       </div>
 
       <div className="flex flex-col gap-2 bg-neutral-50 p-4 sm:p-6">

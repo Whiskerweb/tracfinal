@@ -1,4 +1,4 @@
-import { UpgradePlanButton } from "@/ui/workspaces/upgrade-plan-button";
+﻿import { UpgradePlanButton } from "@/ui/workspaces/upgrade-plan-button";
 import {
   Button,
   Check,
@@ -8,8 +8,8 @@ import {
   Switch,
   Tooltip,
   useRouterStuff,
-} from "@dub/ui";
-import { cn, INFINITY_NUMBER, nFormatter, PLANS } from "@dub/utils";
+} from "@traaaction/ui";
+import { cn, INFINITY_NUMBER, nFormatter, PLANS } from "@traaaction/utils";
 import NumberFlow from "@number-flow/react";
 import Link from "next/link";
 import { Dispatch, ReactNode, SetStateAction, useMemo, useState } from "react";
@@ -98,7 +98,7 @@ export function PartnersUpgradeModal({
               title:
                 "Send marketing and transactional emails to your partners to increase engagement and drive conversions.",
               cta: "Learn more.",
-              href: "https://dub.co/help/article/email-campaigns",
+              href: "https://traaaction.com/help/article/email-campaigns",
             },
           },
           {
@@ -108,7 +108,7 @@ export function PartnersUpgradeModal({
               title:
                 "Learn how you can create partner groups to segment partners by rewards, discounts, performance, location, and more.",
               cta: "Learn more.",
-              href: "https://dub.co/help/article/partner-groups",
+              href: "https://traaaction.com/help/article/partner-groups",
             },
           },
           {
@@ -128,7 +128,7 @@ export function PartnersUpgradeModal({
               title:
                 "Enable single sign-on (SSO) for your entire organization using SAML.",
               cta: "Learn more.",
-              href: "https://dub.co/help/category/saml-sso",
+              href: "https://traaaction.com/help/category/saml-sso",
             },
           },
           {
@@ -263,7 +263,7 @@ export function PartnersUpgradeModal({
             />
           ) : (
             <Link
-              href="https://dub.co/contact/sales"
+              href="https://traaaction.com/contact/sales"
               target="_blank"
               className={cn(
                 "flex h-10 w-full items-center justify-center rounded-md text-center text-sm transition-all duration-200 ease-in-out",

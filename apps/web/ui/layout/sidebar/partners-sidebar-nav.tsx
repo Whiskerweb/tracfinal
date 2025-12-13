@@ -4,7 +4,7 @@ import usePartnerProgramBounties from "@/lib/swr/use-partner-program-bounties";
 import useProgramEnrollment from "@/lib/swr/use-program-enrollment";
 import useProgramEnrollmentsCount from "@/lib/swr/use-program-enrollments-count";
 import { useProgramMessagesCount } from "@/lib/swr/use-program-messages-count";
-import { useRouterStuff } from "@dub/ui";
+import { useRouterStuff } from "@traaaction/ui";
 import {
   Bell,
   CircleDollar,
@@ -19,7 +19,7 @@ import {
   Trophy,
   UserCheck,
   Users2,
-} from "@dub/ui/icons";
+} from "@traaaction/ui/icons";
 import { useParams, usePathname } from "next/navigation";
 import { ReactNode, useMemo } from "react";
 import { CursorRays } from "./icons/cursor-rays";

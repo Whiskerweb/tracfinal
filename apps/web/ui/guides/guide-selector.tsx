@@ -1,6 +1,6 @@
-import { Popover } from "@dub/ui";
-import { Check2 } from "@dub/ui/icons";
-import { cn } from "@dub/utils";
+import { Popover } from "@traaaction/ui";
+import { Check2 } from "@traaaction/ui/icons";
+import { cn } from "@traaaction/utils";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { IntegrationGuide } from "./integrations";

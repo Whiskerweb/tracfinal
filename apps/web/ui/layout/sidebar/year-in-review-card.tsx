@@ -1,7 +1,7 @@
 "use client";
 
 import useWorkspace from "@/lib/swr/use-workspace";
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";

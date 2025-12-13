@@ -1,4 +1,4 @@
-import { RESERVED_SLUGS } from "@dub/utils";
+import { RESERVED_SLUGS } from "@traaaction/utils";
 import { getWorkspaceProduct } from "./get-workspace-product";
 
 const APP_REDIRECTS = {

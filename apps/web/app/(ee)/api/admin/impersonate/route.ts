@@ -1,6 +1,6 @@
 import { hashToken, withAdmin } from "@/lib/auth";
-import { prisma } from "@dub/prisma";
-import { APP_DOMAIN, PARTNERS_DOMAIN } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { APP_DOMAIN, PARTNERS_DOMAIN } from "@traaaction/utils";
 import { randomBytes } from "crypto";
 import { NextResponse } from "next/server";
 

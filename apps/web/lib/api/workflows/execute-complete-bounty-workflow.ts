@@ -1,10 +1,10 @@
 import { WorkflowConditionAttribute, WorkflowContext } from "@/lib/types";
 import { WORKFLOW_ACTION_TYPES } from "@/lib/zod/schemas/workflows";
-import { sendBatchEmail, sendEmail } from "@dub/email";
-import BountyCompleted from "@dub/email/templates/bounty-completed";
-import NewBountySubmission from "@dub/email/templates/bounty-new-submission";
-import { prisma } from "@dub/prisma";
-import { Workflow, WorkspaceRole } from "@dub/prisma/client";
+import { sendBatchEmail, sendEmail } from "@traaaction/email";
+import BountyCompleted from "@traaaction/email/templates/bounty-completed";
+import NewBountySubmission from "@traaaction/email/templates/bounty-new-submission";
+import { prisma } from "@traaaction/prisma";
+import { Workflow, WorkspaceRole } from "@traaaction/prisma/client";
 import { createId } from "../create-id";
 import { getWorkspaceUsers } from "../get-workspace-users";
 import { evaluateWorkflowCondition } from "./execute-workflows";

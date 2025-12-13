@@ -1,5 +1,5 @@
-import { getConversionScore } from "@/lib/actions/partners/get-conversion-score";
-import { DubApiError } from "@/lib/api/errors";
+﻿import { getConversionScore } from "@/lib/actions/partners/get-conversion-score";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { calculatePartnerRanking } from "@/lib/api/network/calculate-partner-ranking";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { withWorkspace } from "@/lib/auth";
@@ -8,8 +8,8 @@ import {
   NetworkPartnerSchema,
   getNetworkPartnersQuerySchema,
 } from "@/lib/zod/schemas/partner-network";
-import { prisma } from "@dub/prisma";
-import { PreferredEarningStructure, SalesChannel } from "@dub/prisma/client";
+import { prisma } from "@traaaction/prisma";
+import { PreferredEarningStructure, SalesChannel } from "@traaaction/prisma/client";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -38,7 +38,7 @@ export const GET = withWorkspace(
     });
 
     if (!program.partnerNetworkEnabledAt) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
         message: "Partner network is not enabled for this program.",
       });

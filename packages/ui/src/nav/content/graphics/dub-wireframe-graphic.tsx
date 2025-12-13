@@ -1,4 +1,4 @@
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { SVGProps, useId } from "react";
 
 export function DubWireframeGraphic({

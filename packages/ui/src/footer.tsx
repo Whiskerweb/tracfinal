@@ -1,6 +1,6 @@
-"use client";
+﻿"use client";
 
-import { cn, createHref } from "@dub/utils";
+import { cn, createHref } from "@traaaction/utils";
 import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -110,7 +110,7 @@ export function Footer({
   staticDomain?: string;
   className?: string;
 }) {
-  let { domain = "dub.co" } = useParams() as { domain: string };
+  let { domain = "traaaction.com" } = useParams() as { domain: string };
   if (staticDomain) {
     domain = staticDomain;
   }

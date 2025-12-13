@@ -34,7 +34,7 @@ SQL >
             event_id,
             event_name,
             metadata
-        FROM dub_lead_events_mv
+        FROM traaaction_lead_events_mv
         WHERE
             customer_id
             = {{
@@ -78,7 +78,7 @@ SQL >
             CONCAT(country, '-', region) as region_processed,
             splitByString('?', referer_url)[1] as referer_url_processed,
             'click' as event
-        FROM dub_click_events_id
+        FROM traaaction_click_events_id
         WHERE
             click_id IN (SELECT DISTINCT click_id FROM lead_events)
             {% if defined(linkIds) %} AND link_id IN ({{ Array(linkIds, 'link_id') }}) {% end %}
@@ -119,7 +119,7 @@ SQL >
             amount as saleAmount,
             invoice_id,
             payment_processor
-        FROM dub_sale_events_mv
+        FROM traaaction_sale_events_mv
         WHERE
             customer_id
             = {{

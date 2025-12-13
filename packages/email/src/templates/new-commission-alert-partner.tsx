@@ -1,4 +1,4 @@
-import { currencyFormatter, DUB_WORDMARK, getPrettyUrl } from "@dub/utils";
+﻿import { currencyFormatter, DUB_WORDMARK, getPrettyUrl } from "@traaaction/utils";
 import {
   Body,
   Container,
@@ -29,7 +29,7 @@ export default function NewCommissionAlertPartner({
     amount: 25000,
     earnings: 6900,
   },
-  shortLink = "https://refer.dub.co/steven",
+  shortLink = "https://refer.traaaction.com/steven",
 }: {
   email: string;
   program: {

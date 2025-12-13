@@ -3,8 +3,8 @@
 import { clientAccessCheck } from "@/lib/client-access-check";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { useDeleteWorkspaceModal } from "@/ui/modals/delete-workspace-modal";
-import { Button } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Button } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 
 export default function DeleteWorkspace() {
   const { setShowDeleteWorkspaceModal, DeleteWorkspaceModal } =

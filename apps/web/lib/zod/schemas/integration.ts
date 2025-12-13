@@ -1,4 +1,4 @@
-import { R2_URL } from "@dub/utils";
+import { R2_URL } from "@traaaction/utils";
 import { z } from "zod";
 import { uploadedImageSchema } from "./misc";
 

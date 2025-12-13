@@ -1,7 +1,7 @@
 import { constructDiscountAmount } from "@/lib/api/sales/construct-discount-amount";
 import { constructRewardAmount } from "@/lib/api/sales/construct-reward-amount";
 import { DiscountProps, RewardProps } from "@/lib/types";
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { ProgramRewardModifiersTooltip } from "./program-reward-modifiers-tooltip";
 
 export function ProgramRewardDescription({

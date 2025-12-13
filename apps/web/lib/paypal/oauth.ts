@@ -1,4 +1,4 @@
-import { PARTNERS_DOMAIN_WITH_NGROK } from "@dub/utils";
+import { PARTNERS_DOMAIN_WITH_NGROK } from "@traaaction/utils";
 import {
   OAuthProvider,
   OAuthProviderConfig,

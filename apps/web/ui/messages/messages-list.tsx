@@ -1,4 +1,4 @@
-import { OG_AVATAR_URL, cn, timeAgo } from "@dub/utils";
+import { OG_AVATAR_URL, cn, timeAgo } from "@traaaction/utils";
 import Link from "next/link";
 import { useMessagesContext } from "./messages-context";
 

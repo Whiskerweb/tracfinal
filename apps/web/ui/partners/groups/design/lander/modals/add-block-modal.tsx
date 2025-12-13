@@ -1,8 +1,8 @@
 "use client";
 
 import { programLanderBlockSchema } from "@/lib/zod/schemas/program-lander";
-import { Calculator, Icon, Modal } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Calculator, Icon, Modal } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { Dispatch, Fragment, ReactNode, SetStateAction, useState } from "react";
 import { useWatch } from "react-hook-form";
 import { v4 as uuid } from "uuid";

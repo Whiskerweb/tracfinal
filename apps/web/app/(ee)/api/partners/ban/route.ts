@@ -1,11 +1,11 @@
-import { banPartner } from "@/lib/actions/partners/ban-partner";
-import { DubApiError } from "@/lib/api/errors";
+﻿import { banPartner } from "@/lib/actions/partners/ban-partner";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { parseRequestBody } from "@/lib/api/utils";
 import { withWorkspace } from "@/lib/auth";
 import { throwIfNoPartnerIdOrTenantId } from "@/lib/partners/throw-if-no-partnerid-tenantid";
 import { banPartnerApiSchema } from "@/lib/zod/schemas/partners";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { NextResponse } from "next/server";
 
 // POST /api/partners/ban – Ban a partner via API
@@ -33,7 +33,7 @@ export const POST = withWorkspace(
       });
 
       if (!programEnrollment) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "not_found",
           message: `Partner with tenantId ${tenantId} not found in program.`,
         });

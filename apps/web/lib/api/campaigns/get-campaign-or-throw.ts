@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { DubApiError } from "../errors";
+﻿import { prisma } from "@traaaction/prisma";
+import { TraaactionApiError } from "../errors";
 
 export const getCampaignOrThrow = async ({
   campaignId,
@@ -23,14 +23,14 @@ export const getCampaignOrThrow = async ({
   });
 
   if (!campaign) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message: "Campaign not found.",
     });
   }
 
   if (campaign.programId !== programId) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "forbidden",
       message: "You are not authorized to access this campaign.",
     });

@@ -1,5 +1,5 @@
 "use client";
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { VariantProps, cva } from "class-variance-authority";
 import { LucideIcon } from "lucide-react";
 import { toast } from "sonner";

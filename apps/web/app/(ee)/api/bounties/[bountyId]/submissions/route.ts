@@ -1,12 +1,12 @@
-import { getBountySubmissions } from "@/lib/api/bounties/get-bounty-submissions";
-import { DubApiError } from "@/lib/api/errors";
+﻿import { getBountySubmissions } from "@/lib/api/bounties/get-bounty-submissions";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { withWorkspace } from "@/lib/auth";
 import {
   BountySubmissionExtendedSchema,
   getBountySubmissionsQuerySchema,
 } from "@/lib/zod/schemas/bounties";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -26,7 +26,7 @@ export const GET = withWorkspace(
     });
 
     if (bounty.programId !== programId) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: `Bounty ${bountyId} not found.`,
       });

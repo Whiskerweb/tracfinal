@@ -1,4 +1,4 @@
-import { ACME_PROGRAM_ID, currencyFormatter } from "@dub/utils";
+import { ACME_PROGRAM_ID, currencyFormatter } from "@traaaction/utils";
 import { LARGE_PROGRAM_IDS } from "../constants/program";
 import { EnrolledPartnerProps, PartnerProps } from "../types";
 import {

@@ -6,7 +6,7 @@ import {
   ExpandingArrow,
   useIntersectionObserver,
   useRouterStuff,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {

@@ -1,12 +1,12 @@
-"use client";
+﻿"use client";
 
 import useCurrentFolderId from "@/lib/swr/use-current-folder-id";
 import useLinks from "@/lib/swr/use-links";
 import useLinksCount from "@/lib/swr/use-links-count";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { ExpandedLinkProps, UserProps } from "@/lib/types";
-import { CardList } from "@dub/ui";
-import { CursorRays, Hyperlink } from "@dub/ui/icons";
+import { CardList } from "@traaaction/ui";
+import { CursorRays, Hyperlink } from "@traaaction/ui/icons";
 import { useSearchParams } from "next/navigation";
 import {
   createContext,
@@ -141,7 +141,7 @@ function LinksList({
                   <CreateLinkButton />
                 </div>
               ),
-              learnMoreHref: "https://dub.co/help/article/how-to-create-link",
+              learnMoreHref: "https://traaaction.com/help/article/how-to-create-link",
               learnMoreClassName: "h-10",
             })}
           />

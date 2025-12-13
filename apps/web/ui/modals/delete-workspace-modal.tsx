@@ -1,6 +1,6 @@
 import useWorkspace from "@/lib/swr/use-workspace";
-import { Button, Logo, Modal, useMediaQuery } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Button, Logo, Modal, useMediaQuery } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { useSession } from "next-auth/react";
 import { useParams, useRouter } from "next/navigation";
 import {

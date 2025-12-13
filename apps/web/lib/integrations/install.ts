@@ -1,6 +1,6 @@
-import { sendEmail } from "@dub/email";
-import IntegrationInstalled from "@dub/email/templates/integration-installed";
-import { prisma } from "@dub/prisma";
+import { sendEmail } from "@traaaction/email";
+import IntegrationInstalled from "@traaaction/email/templates/integration-installed";
+import { prisma } from "@traaaction/prisma";
 import { waitUntil } from "@vercel/functions";
 
 interface InstallIntegration {

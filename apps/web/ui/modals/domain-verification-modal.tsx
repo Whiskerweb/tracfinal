@@ -1,6 +1,6 @@
 import { verifyDomainAction } from "@/lib/actions/partners/verify-domain";
 import usePartnerProfile from "@/lib/swr/use-partner-profile";
-import { Button, CopyButton, Modal } from "@dub/ui";
+import { Button, CopyButton, Modal } from "@traaaction/ui";
 import { X } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import {

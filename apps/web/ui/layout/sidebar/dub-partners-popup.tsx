@@ -1,10 +1,10 @@
-"use client";
+﻿"use client";
 
 import { getPlanCapabilities } from "@/lib/plan-capabilities";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { useWorkspaceStore } from "@/lib/swr/use-workspace-store";
 import { X } from "@/ui/shared/icons";
-import { BlurImage, useMediaQuery } from "@dub/ui";
+import { BlurImage, useMediaQuery } from "@traaaction/ui";
 import {
   arrow,
   autoUpdate,
@@ -18,7 +18,7 @@ import { Play } from "lucide-react";
 import Link from "next/link";
 import { useRef } from "react";
 
-export function DubPartnersPopup({
+export function TraaactionPartnersPopup({
   referenceElement,
 }: {
   referenceElement: HTMLElement | null;
@@ -61,7 +61,7 @@ export function DubPartnersPopup({
   );
 }
 
-function DubPartnersPopupInner({
+function TraaactionPartnersPopupInner({
   referenceElement,
   onDismiss,
 }: {

@@ -1,5 +1,5 @@
 import { ExpandedLinkProps } from "@/lib/types";
-import { DEFAULT_LINK_PROPS, PLANS } from "@dub/utils";
+import { DEFAULT_LINK_PROPS, PLANS } from "@traaaction/utils";
 import {
   createContext,
   Dispatch,

@@ -1,12 +1,12 @@
-import { Session, hashToken } from "@/lib/auth";
+﻿import { Session, hashToken } from "@/lib/auth";
 import { WorkspaceWithUsers } from "@/lib/types";
-import { sendEmail } from "@dub/email";
-import WorkspaceInvite from "@dub/email/templates/workspace-invite";
-import { prisma } from "@dub/prisma";
-import { WorkspaceRole } from "@dub/prisma/client";
-import { TWO_WEEKS_IN_SECONDS } from "@dub/utils";
+import { sendEmail } from "@traaaction/email";
+import WorkspaceInvite from "@traaaction/email/templates/workspace-invite";
+import { prisma } from "@traaaction/prisma";
+import { WorkspaceRole } from "@traaaction/prisma/client";
+import { TWO_WEEKS_IN_SECONDS } from "@traaaction/utils";
 import { randomBytes } from "crypto";
-import { DubApiError } from "./errors";
+import { TraaactionApiError } from "./errors";
 
 export async function inviteUser({
   email,
@@ -37,7 +37,7 @@ export async function inviteUser({
     });
   } catch (error) {
     if (error.code === "P2002") {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "conflict",
         message: `User ${email} has already been invited to this workspace.`,
       });

@@ -1,10 +1,10 @@
-import { DubApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { TraaactionApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { parseRequestBody, ratelimitOrThrow } from "@/lib/api/utils";
 import { hashPassword, validatePassword } from "@/lib/auth/password";
 import { resetPasswordSchema } from "@/lib/zod/schemas/auth";
-import { sendEmail } from "@dub/email";
-import PasswordUpdated from "@dub/email/templates/password-updated";
-import { prisma } from "@dub/prisma";
+import { sendEmail } from "@traaaction/email";
+import PasswordUpdated from "@traaaction/email/templates/password-updated";
+import { prisma } from "@traaaction/prisma";
 import { waitUntil } from "@vercel/functions";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
     });
 
     if (!tokenFound) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message:
           "Password reset token not found or expired. Please request a new one.",
@@ -58,7 +58,7 @@ export async function POST(req: NextRequest) {
       });
 
       if (isSamePassword) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "unprocessable_entity",
           message:
             "Your new password cannot be the same as your current password.",

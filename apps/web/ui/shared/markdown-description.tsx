@@ -1,4 +1,4 @@
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import ReactMarkdown from "react-markdown";
 
 export const MarkdownDescription = ({

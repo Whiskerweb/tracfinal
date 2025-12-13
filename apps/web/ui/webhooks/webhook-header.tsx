@@ -14,7 +14,7 @@ import {
   TabSelect,
   TokenAvatar,
   useCopyToClipboard,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import { CircleX, Send, Trash } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import { redirect, useRouter, useSelectedLayoutSegment } from "next/navigation";

@@ -1,4 +1,4 @@
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { LinearGradient } from "@visx/gradient";
 import { Group } from "@visx/group";
 import { Area, AreaClosed, Circle } from "@visx/shape";

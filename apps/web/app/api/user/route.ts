@@ -1,10 +1,10 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { withSession } from "@/lib/auth";
 import { confirmEmailChange } from "@/lib/auth/confirm-email-change";
 import { storage } from "@/lib/storage";
 import { uploadedImageSchema } from "@/lib/zod/schemas/misc";
-import { unsubscribe } from "@dub/email/resend/unsubscribe";
-import { prisma } from "@dub/prisma";
+import { unsubscribe } from "@traaaction/email/resend/unsubscribe";
+import { prisma } from "@traaaction/prisma";
 import {
   APP_DOMAIN,
   APP_HOSTNAMES,
@@ -12,7 +12,7 @@ import {
   R2_URL,
   nanoid,
   trim,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 import { z } from "zod";
@@ -88,7 +88,7 @@ export const PATCH = withSession(async ({ req, session }) => {
     });
 
     if (!workspaceUser) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
         message: `You don't have access to the workspace ${defaultWorkspace}.`,
       });
@@ -104,7 +104,7 @@ export const PATCH = withSession(async ({ req, session }) => {
     });
 
     if (userWithEmail) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "conflict",
         message: "Email is already in use.",
       });

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Github, Google } from "@dub/ui";
+import { Button, Github, Google } from "@traaaction/ui";
 import { signIn } from "next-auth/react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";

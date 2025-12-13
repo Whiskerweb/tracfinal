@@ -5,8 +5,8 @@ import {
   RAINBOW_CONIC_GRADIENT,
   RESOURCE_COLORS_DATA,
 } from "@/ui/colors";
-import { Popover, Tooltip } from "@dub/ui";
-import { capitalize, cn } from "@dub/utils";
+import { Popover, Tooltip } from "@traaaction/ui";
+import { capitalize, cn } from "@traaaction/utils";
 import { useState } from "react";
 
 export function GroupColorPicker({

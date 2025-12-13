@@ -1,5 +1,5 @@
 import { FolderUser } from "@/lib/types";
-import { fetcher } from "@dub/utils";
+import { fetcher } from "@traaaction/utils";
 import useSWR, { SWRConfiguration } from "swr";
 import { getPlanCapabilities } from "../plan-capabilities";
 import useWorkspace from "./use-workspace";

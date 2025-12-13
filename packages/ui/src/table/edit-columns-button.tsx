@@ -1,4 +1,4 @@
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { Table } from "@tanstack/react-table";
 import { Command } from "cmdk";
 import { useState } from "react";

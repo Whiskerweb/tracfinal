@@ -1,5 +1,5 @@
 import { parse } from "@/lib/middleware/utils";
-import { APP_DOMAIN, getUrlFromString } from "@dub/utils";
+import { APP_DOMAIN, getUrlFromString } from "@traaaction/utils";
 import { NextRequest, NextResponse } from "next/server";
 
 export function CreateLinkMiddleware(req: NextRequest) {

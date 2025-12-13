@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { DubApiError } from "../api/errors";
+﻿import { prisma } from "@traaaction/prisma";
+import { TraaactionApiError } from "../api/errors";
 
 export const getFolderOrThrow = async ({
   workspaceId,
@@ -33,14 +33,14 @@ export const getFolderOrThrow = async ({
   });
 
   if (!folder) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message: "Folder not found.",
     });
   }
 
   if (folder.projectId !== workspaceId) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message: "Folder does not belong to the workspace.",
     });

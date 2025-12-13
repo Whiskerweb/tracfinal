@@ -3,9 +3,9 @@ import { tokenCache } from "@/lib/auth/token-cache";
 import { getPlanCapabilities } from "@/lib/plan-capabilities";
 import { WorkspaceProps } from "@/lib/types";
 import { webhookCache } from "@/lib/webhook/cache";
-import { prisma } from "@dub/prisma";
-import { getPlanAndTierFromPriceId } from "@dub/utils";
-import { NEW_BUSINESS_PRICE_IDS } from "@dub/utils/src";
+import { prisma } from "@traaaction/prisma";
+import { getPlanAndTierFromPriceId } from "@traaaction/utils";
+import { NEW_BUSINESS_PRICE_IDS } from "@traaaction/utils/src";
 
 export async function updateWorkspacePlan({
   workspace,

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { mutatePrefix } from "@/lib/swr/mutate";
 import useCurrentFolderId from "@/lib/swr/use-current-folder-id";
@@ -9,8 +9,8 @@ import {
   Logo,
   Modal,
   useRouterStuff,
-} from "@dub/ui";
-import { TableIcon } from "@dub/ui/icons";
+} from "@traaaction/ui";
+import { TableIcon } from "@traaaction/ui/icons";
 import { ArrowRight } from "lucide-react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import {
@@ -156,11 +156,11 @@ function ImportCsvModal({
         </div>
         <h3 className="text-lg font-medium">Import Links From a CSV File</h3>
         <p className="text-balance text-center text-sm text-neutral-500">
-          Easily import your links into Dub with just a few clicks.
+          Easily import your links into Traaaction with just a few clicks.
           <br />
           Make sure your CSV file matches the{" "}
           <a
-            href="https://dub.co/help/article/how-to-import-csv"
+            href="https://traaaction.com/help/article/how-to-import-csv"
             target="_blank"
             className="cursor-help font-medium underline decoration-dotted underline-offset-2 transition-colors hover:text-neutral-800"
           >
@@ -175,7 +175,7 @@ function ImportCsvModal({
           <div className="absolute inset-x-0 -top-6 mx-4 grid grid-cols-[1fr_min-content_1fr] items-center gap-x-4 gap-y-2 rounded-md border border-neutral-200 bg-white p-2 text-center text-sm font-medium uppercase text-neutral-600 sm:mx-12">
             <p>CSV data column</p>
             <ArrowRight className="size-4 text-neutral-500" />
-            <p>Dub data field</p>
+            <p>Traaaction data field</p>
           </div>
         )}
 

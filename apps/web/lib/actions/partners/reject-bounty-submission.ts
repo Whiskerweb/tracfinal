@@ -7,9 +7,9 @@ import {
   BountySubmissionSchema,
   rejectBountySubmissionSchema,
 } from "@/lib/zod/schemas/bounties";
-import { sendEmail } from "@dub/email";
-import BountyRejected from "@dub/email/templates/bounty-rejected";
-import { prisma } from "@dub/prisma";
+import { sendEmail } from "@traaaction/email";
+import BountyRejected from "@traaaction/email/templates/bounty-rejected";
+import { prisma } from "@traaaction/prisma";
 import { waitUntil } from "@vercel/functions";
 import { authActionClient } from "../safe-action";
 

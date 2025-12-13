@@ -1,4 +1,4 @@
-import { confirmPayoutsAction } from "@/lib/actions/partners/confirm-payouts";
+﻿import { confirmPayoutsAction } from "@/lib/actions/partners/confirm-payouts";
 import { clientAccessCheck } from "@/lib/client-access-check";
 import {
   CUTOFF_PERIOD_MAX_PAYOUTS,
@@ -37,7 +37,7 @@ import {
   useRouterStuff,
   useTable,
   useTablePagination,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import {
   capitalize,
   cn,
@@ -46,7 +46,7 @@ import {
   formatDate,
   nFormatter,
   truncate,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { useAction } from "next-safe-action/hooks";
 import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
@@ -471,7 +471,7 @@ function ConfirmPayoutsSheetContent() {
                     <CircleArrowRight className="size-3.5 text-neutral-500" />
                   </div>
                 ),
-              tooltipContent: `Payouts that are processed externally via the \`payout.confirmed\` [webhook event](${`/${slug}/settings/webhooks`}). [Learn more about external payouts](http://dub.co/docs/partners/external-payouts).`,
+              tooltipContent: `Payouts that are processed externally via the \`payout.confirmed\` [webhook event](${`/${slug}/settings/webhooks`}). [Learn more about external payouts](http://traaaction.com/docs/partners/external-payouts).`,
             },
           ]
         : []),

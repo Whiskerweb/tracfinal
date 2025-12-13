@@ -1,4 +1,4 @@
-import { FunnelChart } from "@dub/ui/charts";
+import { FunnelChart } from "@traaaction/ui/charts";
 import { useContext, useMemo } from "react";
 import { AnalyticsLoadingSpinner } from "./analytics-loading-spinner";
 import { AnalyticsContext } from "./analytics-provider";

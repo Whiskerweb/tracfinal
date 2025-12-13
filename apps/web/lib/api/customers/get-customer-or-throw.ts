@@ -1,6 +1,6 @@
-import { prisma } from "@dub/prisma";
-import { OG_AVATAR_URL } from "@dub/utils";
-import { DubApiError } from "../errors";
+﻿import { prisma } from "@traaaction/prisma";
+import { OG_AVATAR_URL } from "@traaaction/utils";
+import { TraaactionApiError } from "../errors";
 import { CustomerWithLink } from "./transform-customer";
 
 export const getCustomerOrThrow = async (
@@ -47,7 +47,7 @@ export const getCustomerOrThrow = async (
   });
 
   if (!customer || customer.projectId !== workspaceId) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message:
         "Customer not found. Make sure you're using the correct customer ID (e.g. `cus_3TagGjzRzmsFJdH8od2BNCsc`) or external ID (has to be prefixed with `ext_`).",

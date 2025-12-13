@@ -1,4 +1,4 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { parseRequestBody } from "@/lib/api/utils";
 import { withWorkspace } from "@/lib/auth";
 import {
@@ -7,7 +7,7 @@ import {
   PAYMENT_METHOD_TYPES,
 } from "@/lib/constants/payouts";
 import { stripe } from "@/lib/stripe";
-import { APP_DOMAIN } from "@dub/utils";
+import { APP_DOMAIN } from "@traaaction/utils";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { z } from "zod";
@@ -45,7 +45,7 @@ export const GET = withWorkspace(async ({ workspace }) => {
 // POST /api/workspaces/[idOrSlug]/billing/payment-methods - add a payment method for the workspace
 export const POST = withWorkspace(async ({ workspace, req }) => {
   if (!workspace.stripeId) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message: "Workspace does not have a Stripe ID.",
     });
@@ -66,7 +66,7 @@ export const POST = withWorkspace(async ({ workspace, req }) => {
   }
 
   if (method === "sepa_debit" && workspace.plan !== "enterprise") {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "forbidden",
       message: "SEPA Debit is only available on the Enterprise plan.",
     });

@@ -1,6 +1,6 @@
 import useWorkspace from "@/lib/swr/use-workspace";
 import { OAuthAppProps } from "@/lib/types";
-import { BlurImage, Button, Logo, Modal, useMediaQuery } from "@dub/ui";
+import { BlurImage, Button, Logo, Modal, useMediaQuery } from "@traaaction/ui";
 import { useRouter } from "next/navigation";
 import {
   Dispatch,

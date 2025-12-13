@@ -1,4 +1,4 @@
-import { DubApiError, ErrorCodes } from "@/lib/api/errors";
+﻿import { TraaactionApiError, ErrorCodes } from "@/lib/api/errors";
 import {
   createLink,
   processLink,
@@ -14,8 +14,8 @@ import {
   createLinkBodySchemaAsync,
   linkEventSchema,
 } from "@/lib/zod/schemas/links";
-import { prisma } from "@dub/prisma";
-import { deepEqual } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { deepEqual } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
@@ -107,7 +107,7 @@ export const PUT = withWorkspace(
       }
 
       if (updatedLink.projectId !== link?.projectId) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "forbidden",
           message:
             "Transferring links to another workspace is only allowed via the /links/[linkId]/transfer endpoint.",
@@ -137,7 +137,7 @@ export const PUT = withWorkspace(
       });
 
       if (error) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: code as ErrorCodes,
           message: error,
         });
@@ -165,7 +165,7 @@ export const PUT = withWorkspace(
           headers,
         });
       } catch (error) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "unprocessable_entity",
           message: error.message,
         });
@@ -179,7 +179,7 @@ export const PUT = withWorkspace(
       });
 
       if (error != null) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: code as ErrorCodes,
           message: error,
         });
@@ -189,7 +189,7 @@ export const PUT = withWorkspace(
         const response = await createLink(link);
         return NextResponse.json(response, { headers });
       } catch (error) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "unprocessable_entity",
           message: error.message,
         });

@@ -1,5 +1,5 @@
 import { WorkflowCondition } from "@/lib/types";
-import { currencyFormatter, nFormatter } from "@dub/utils";
+import { currencyFormatter, nFormatter } from "@traaaction/utils";
 import { isCurrencyAttribute } from "../workflows/utils";
 import { PERFORMANCE_BOUNTY_SCOPE_ATTRIBUTES } from "./performance-bounty-scope-attributes";
 

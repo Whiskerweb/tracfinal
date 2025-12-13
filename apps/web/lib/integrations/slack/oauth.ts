@@ -1,5 +1,5 @@
-import { DubApiError } from "@/lib/api/errors";
-import { APP_DOMAIN_WITH_NGROK } from "@dub/utils";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
+import { APP_DOMAIN_WITH_NGROK } from "@traaaction/utils";
 import { InstalledIntegration } from "@prisma/client";
 import { OAuthProvider, OAuthProviderConfig } from "../oauth-provider";
 import { SlackAuthToken } from "../types";
@@ -30,7 +30,7 @@ class SlackOAuthProvider extends OAuthProvider<typeof slackAuthTokenSchema> {
     if (!data.ok) {
       console.error("[Slack]", data);
 
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: "Failed to remove the app from the Slack workspace.",
       });

@@ -1,5 +1,5 @@
-import { normalizeWorkspaceId } from "@/lib/api/workspaces/workspace-id";
-import { Link } from "@dub/prisma/client";
+﻿import { normalizeWorkspaceId } from "@/lib/api/workspaces/workspace-id";
+import { Link } from "@traaaction/prisma/client";
 import { expect, onTestFinished, test } from "vitest";
 import { IntegrationHarness } from "../utils/integration";
 import { E2E_LINK } from "../utils/resource";
@@ -37,6 +37,6 @@ test("GET /links", async (ctx) => {
     projectId,
     workspaceId,
     shortLink: `https://${domain}/${firstLink.key}`,
-    qrCode: `https://api.dub.co/qr?url=https://${domain}/${firstLink.key}?qr=1`,
+    qrCode: `https://api.traaaction.com/qr?url=https://${domain}/${firstLink.key}?qr=1`,
   });
 });

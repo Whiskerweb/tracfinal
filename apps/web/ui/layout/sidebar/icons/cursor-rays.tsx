@@ -1,4 +1,4 @@
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { SVGProps, useEffect, useRef } from "react";
 
 export function CursorRays({

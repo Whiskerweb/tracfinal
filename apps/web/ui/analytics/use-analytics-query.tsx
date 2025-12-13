@@ -1,5 +1,5 @@
-import {
-  DUB_LINKS_ANALYTICS_INTERVAL,
+﻿import {
+  Traaaction_LINKS_ANALYTICS_INTERVAL,
   EVENT_TYPES,
   VALID_ANALYTICS_FILTERS,
 } from "@/lib/analytics/constants";
@@ -14,7 +14,7 @@ export function useAnalyticsQuery({
   defaultEvent = "clicks",
   domain: domainParam,
   defaultKey,
-  defaultInterval = DUB_LINKS_ANALYTICS_INTERVAL,
+  defaultInterval = Traaaction_LINKS_ANALYTICS_INTERVAL,
 }: {
   defaultEvent?: EventType;
   domain?: string;

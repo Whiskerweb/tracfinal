@@ -1,4 +1,4 @@
-import { DubApiError, ErrorCodes } from "@/lib/api/errors";
+﻿import { TraaactionApiError, ErrorCodes } from "@/lib/api/errors";
 import { createLink, processLink } from "@/lib/api/links";
 import { validatePartnerLinkUrl } from "@/lib/api/links/validate-partner-link-url";
 import { parseRequestBody } from "@/lib/api/utils";
@@ -8,8 +8,8 @@ import { sendWorkspaceWebhook } from "@/lib/webhook/publish";
 import { linkEventSchema } from "@/lib/zod/schemas/links";
 import { createPartnerLinkSchema } from "@/lib/zod/schemas/partners";
 import { ReferralsEmbedLinkSchema } from "@/lib/zod/schemas/referrals-embed";
-import { prisma } from "@dub/prisma";
-import { constructURLFromUTMParams } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { constructURLFromUTMParams } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
@@ -28,14 +28,14 @@ export const POST = withReferralsEmbedToken(
       .parse(await parseRequestBody(req));
 
     if (["banned", "deactivated"].includes(programEnrollment.status)) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
         message: `You are ${programEnrollment.status} from this program hence cannot create links.`,
       });
     }
 
     if (!program.domain || !program.url) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message:
           "This program needs a domain and URL set before creating a link.",
@@ -43,7 +43,7 @@ export const POST = withReferralsEmbedToken(
     }
 
     if (links.length >= group.maxPartnerLinks) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: `You have reached the limit of ${group.maxPartnerLinks} program links.`,
       });
@@ -83,7 +83,7 @@ export const POST = withReferralsEmbedToken(
 
     // shouldn't happen but just in case
     if (!partnerGroup) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: "This partner is not part of a partner group.",
       });
@@ -116,7 +116,7 @@ export const POST = withReferralsEmbedToken(
     });
 
     if (error != null) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: code as ErrorCodes,
         message: error,
       });

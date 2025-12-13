@@ -1,0 +1,41 @@
+[12:52:38] ========================================
+[12:52:38] PHASE 6: TESTS COMPLETS
+[12:52:38] ========================================
+[12:52:38] 
+[12:52:38] TEST 1: Vérifier packages package.json...
+[12:52:38]   ✅ packages/utils/package.json - OK
+[12:52:38]   ✅ packages/prisma/package.json - OK
+[12:52:38]   ✅ packages/ui/package.json - OK
+[12:52:38]   ✅ packages/email/package.json - OK
+[12:52:38]   ✅ packages/embeds/react/package.json - OK
+[12:52:38]   ✅ packages/embeds/core/package.json - OK
+[12:52:38]   ✅ packages/tailwind-config/package.json - OK
+[12:52:38] 
+[12:52:38] TEST 2: Vérifier apps/web/package.json...
+[12:52:39]   ✅ apps/web/package.json - OK (11 packages @traaaction/*)
+[12:52:39] 
+[12:52:39] TEST 3: Vérifier publishableKey...
+[12:52:39]   ✅ apps/web/lib/auth/publishable-key.ts - OK
+[12:52:39]   ⚠️  apps/web/app/app.traaaction.com/(dashboard)/[slug]/settings/analytics/publishable-key-form.tsx - INTROUVABLE
+[12:52:39]   ⚠️  apps/web/app/api/workspaces/[idOrSlug]/route.ts - INTROUVABLE
+[12:52:39] 
+[12:52:39] TEST 4: Vérifier routes...
+[12:52:39]   ✅ apps/web/app/app.traaaction.com - EXISTE
+[12:52:39]   ✅ apps/web/app/(ee)/app.traaaction.com - EXISTE
+[12:52:39]   ✅ apps/web/app/(ee)/partners.traaaction.com - EXISTE
+[12:52:39]   ✅ apps/web/app/(ee)/admin.traaaction.com - EXISTE
+[12:52:39] 
+[12:52:39] TEST 5: Vérifier références code...
+[12:52:39]   ⚠️  @dub/ packages: 1 occurrences restantes
+[12:52:39]   ✅ dub_pk_: 0 occurrences
+[12:52:39]   ✅ DubApiError: 0 occurrences
+[12:52:39] 
+[12:52:39] ========================================
+[12:52:39] RÉSULTATS
+[12:52:39] ========================================
+[12:52:39] 
+[12:52:39] ⚠️  CERTAINS TESTS ONT ÉCHOUÉ
+[12:52:39]    Vérifier les erreurs ci-dessus
+[12:52:39] 
+[12:52:39] Log complet: C:\Users\Lucas\Desktop\track\PHASE6_TEST_RESULTS.txt
+[12:52:39] 

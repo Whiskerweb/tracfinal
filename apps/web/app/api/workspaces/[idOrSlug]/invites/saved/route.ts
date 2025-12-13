@@ -1,4 +1,4 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { withWorkspace } from "@/lib/auth";
 import { redis } from "@/lib/upstash";
 import { Invite, inviteTeammatesSchema } from "@/lib/zod/schemas/invites";
@@ -23,7 +23,7 @@ export const POST = withWorkspace(
     const { teammates } = inviteTeammatesSchema.parse(await req.json());
 
     if (teammates.length > 4) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: "You can only save up to 4 teammate invitations at a time.",
       });

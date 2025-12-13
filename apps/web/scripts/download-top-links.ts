@@ -1,6 +1,6 @@
 import { getAnalytics } from "@/lib/analytics/get-analytics";
-import { prisma } from "@dub/prisma";
-import { linkConstructor } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { linkConstructor } from "@traaaction/utils";
 import "dotenv-flow/config";
 import * as fs from "fs";
 import * as Papa from "papaparse";

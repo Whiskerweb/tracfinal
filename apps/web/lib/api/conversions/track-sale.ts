@@ -1,6 +1,6 @@
-import { convertCurrency } from "@/lib/analytics/convert-currency";
+﻿import { convertCurrency } from "@/lib/analytics/convert-currency";
 import { isFirstConversion } from "@/lib/analytics/is-first-conversion";
-import { DubApiError } from "@/lib/api/errors";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { detectAndRecordFraudEvent } from "@/lib/api/fraud/detect-record-fraud-event";
 import { includeTags } from "@/lib/api/links/include-tags";
 import { generateRandomName } from "@/lib/names";
@@ -24,9 +24,9 @@ import {
   trackSaleRequestSchema,
   trackSaleResponseSchema,
 } from "@/lib/zod/schemas/sales";
-import { prisma } from "@dub/prisma";
-import { Customer, WorkflowTrigger } from "@dub/prisma/client";
-import { nanoid, pick, R2_URL } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { Customer, WorkflowTrigger } from "@traaaction/prisma/client";
+import { nanoid, pick, R2_URL } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { z } from "zod";
 import { createId } from "../create-id";
@@ -53,6 +53,9 @@ export const trackSale = async ({
   rawBody,
   workspace,
 }: TrackSaleParams) => {
+  // Generate requestId for traceability across logs and responses
+  const requestId = nanoid(16);
+
   let existingCustomer: Customer | null = null;
   let newCustomer: Customer | null = null;
   let leadEventData: LeadEventTB | null = null;
@@ -96,16 +99,18 @@ export const trackSale = async ({
       if (!cachedLeadEvent) {
         const errorMessage = `Lead event not found for externalId: ${customerExternalId} and leadEventName: ${leadEventName}`;
 
+        console.error(`[trackSale] ${requestId}: ${errorMessage}`);
+
         waitUntil(
           logConversionEvent({
             workspace_id: workspace.id,
             path: "/track/sale",
             body: JSON.stringify(rawBody),
-            error: errorMessage,
+            error: `${requestId}: ${errorMessage}`,
           }),
         );
 
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "not_found",
           message: errorMessage,
         });
@@ -148,9 +153,11 @@ export const trackSale = async ({
     });
 
     if (!clickData) {
-      throw new DubApiError({
+      const errorMessage = `Click event not found for clickId: ${clickId}`;
+      console.error(`[trackSale] ${requestId}: ${errorMessage}`);
+      throw new TraaactionApiError({
         code: "not_found",
-        message: `Click event not found for clickId: ${clickId}`,
+        message: errorMessage,
       });
     }
 
@@ -167,21 +174,21 @@ export const trackSale = async ({
     });
 
     if (!link) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: `Link not found for clickId: ${clickData.click_id}`,
       });
     }
 
     if (link.projectId !== workspace.id) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: `Link ${link.id} for clickId ${clickData.click_id} does not belong to the workspace`,
       });
     }
 
     if (link.disabledAt) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: `Link ${link.id} for clickId ${clickData.click_id} is disabled, sale not tracked`,
       });
@@ -268,13 +275,14 @@ export const trackSale = async ({
 
   const [_, trackedSale] = await Promise.all([
     newCustomer &&
-      _trackLead({
-        workspace,
-        leadEventData,
-        customer: newCustomer,
-      }),
+    _trackLead({
+      workspace,
+      leadEventData,
+      customer: newCustomer,
+    }),
 
     _trackSale({
+      requestId, // Pass requestId to helper
       amount,
       currency,
       eventName,
@@ -301,7 +309,7 @@ const _trackLead = async ({
   customer: Customer;
 }) => {
   if (!leadEventData) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message: `Lead event data not found for the customer ${customer.id}`,
     });
@@ -379,15 +387,15 @@ const _trackLead = async ({
           }),
 
           webhookPartner &&
-            detectAndRecordFraudEvent({
-              program: { id: link.programId },
-              partner: pick(webhookPartner, ["id", "email", "name"]),
-              customer: pick(customer, ["id", "email", "name"]),
-              commission: { id: commission?.id },
-              link: pick(link, ["id"]),
-              click: pick(leadEventData, ["url", "referer"]),
-              event: { id: leadEventData.event_id },
-            }),
+          detectAndRecordFraudEvent({
+            program: { id: link.programId },
+            partner: pick(webhookPartner, ["id", "email", "name"]),
+            customer: pick(customer, ["id", "email", "name"]),
+            commission: { id: commission?.id },
+            link: pick(link, ["id"]),
+            click: pick(leadEventData, ["url", "referer"]),
+            event: { id: leadEventData.event_id },
+          }),
         ]);
       }
 
@@ -409,6 +417,7 @@ const _trackLead = async ({
 
 // Track the sale event
 const _trackSale = async ({
+  requestId, // For traceability
   amount,
   currency = "usd",
   eventName,
@@ -420,11 +429,12 @@ const _trackSale = async ({
   leadEventData,
   customer,
 }: Omit<TrackSaleParams, "customerExternalId"> & {
+  requestId: string;
   leadEventData: LeadEventTB | null;
   customer: Customer;
 }) => {
   if (!leadEventData) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message: `Lead event data not found for the customer ${customer.id}`,
     });
@@ -591,15 +601,15 @@ const _trackSale = async ({
           }),
 
           webhookPartner &&
-            detectAndRecordFraudEvent({
-              program: { id: link.programId },
-              partner: pick(webhookPartner, ["id", "email", "name"]),
-              customer: pick(customer, ["id", "email", "name"]),
-              commission: { id: createdCommission.commission?.id },
-              link: pick(link, ["id"]),
-              click: pick(saleData, ["url", "referer"]),
-              event: { id: saleData.event_id },
-            }),
+          detectAndRecordFraudEvent({
+            program: { id: link.programId },
+            partner: pick(webhookPartner, ["id", "email", "name"]),
+            customer: pick(customer, ["id", "email", "name"]),
+            commission: { id: createdCommission.commission?.id },
+            link: pick(link, ["id"]),
+            click: pick(saleData, ["url", "referer"]),
+            event: { id: saleData.event_id },
+          }),
         ]);
       }
 
@@ -622,6 +632,7 @@ const _trackSale = async ({
   );
 
   const trackSaleResponse = trackSaleResponseSchema.parse({
+    requestId, // Add requestId for traceability
     eventName,
     customer,
     sale: {
@@ -645,5 +656,6 @@ const _trackSale = async ({
     );
   }
 
+  console.log(`[trackSale] ${requestId}: Sale tracked successfully for customer ${customer.id}`);
   return trackSaleResponse;
 };

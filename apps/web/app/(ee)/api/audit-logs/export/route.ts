@@ -1,6 +1,6 @@
 import { convertToCSV } from "@/lib/analytics/utils";
 import { getAuditLogs } from "@/lib/api/audit-logs/get-audit-logs";
-import { DubApiError } from "@/lib/api/errors";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { parseRequestBody } from "@/lib/api/utils";
 import { withWorkspace } from "@/lib/auth";
@@ -20,7 +20,7 @@ export const POST = withWorkspace(
     );
 
     if (!start || !end) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: "Must provide start and end dates.",
       });
@@ -29,7 +29,7 @@ export const POST = withWorkspace(
     const { canExportAuditLogs } = getPlanCapabilities(workspace.plan);
 
     if (!canExportAuditLogs) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
         message: "You are not authorized to export audit logs.",
       });

@@ -1,9 +1,9 @@
-import { getEmailDomainOrThrow } from "@/lib/api/domains/get-email-domain-or-throw";
-import { DubApiError } from "@/lib/api/errors";
+﻿import { getEmailDomainOrThrow } from "@/lib/api/domains/get-email-domain-or-throw";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { withWorkspace } from "@/lib/auth";
-import { resend } from "@dub/email/resend";
-import { prisma } from "@dub/prisma";
+import { resend } from "@traaaction/email/resend";
+import { prisma } from "@traaaction/prisma";
 import { NextResponse } from "next/server";
 
 // GET /api/email-domains/[domain]/verify - verify an email domain
@@ -18,14 +18,14 @@ export const GET = withWorkspace(
     });
 
     if (!resend) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "internal_server_error",
         message: "Resend is not configured.",
       });
     }
 
     if (!emailDomain.resendDomainId) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: "Resend domain ID is not found for this domain.",
       });
@@ -37,7 +37,7 @@ export const GET = withWorkspace(
     ]);
 
     if (verificationResponse.error || domainResponse.error) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "internal_server_error",
         message:
           verificationResponse.error?.message ||

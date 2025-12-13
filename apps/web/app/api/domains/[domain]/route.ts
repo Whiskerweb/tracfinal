@@ -1,18 +1,18 @@
-import { addDomainToVercel } from "@/lib/api/domains/add-domain-vercel";
+﻿import { addDomainToVercel } from "@/lib/api/domains/add-domain-vercel";
 import { getDomainOrThrow } from "@/lib/api/domains/get-domain-or-throw";
 import { markDomainAsDeleted } from "@/lib/api/domains/mark-domain-deleted";
 import { queueDomainUpdate } from "@/lib/api/domains/queue-domain-update";
 import { removeDomainFromVercel } from "@/lib/api/domains/remove-domain-vercel";
 import { transformDomain } from "@/lib/api/domains/transform-domain";
 import { validateDomain } from "@/lib/api/domains/utils";
-import { DubApiError } from "@/lib/api/errors";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { parseRequestBody } from "@/lib/api/utils";
 import { withWorkspace } from "@/lib/auth";
 import { setRenewOption } from "@/lib/dynadot/set-renew-option";
 import { storage } from "@/lib/storage";
 import { updateDomainBodySchema } from "@/lib/zod/schemas/domains";
-import { prisma } from "@dub/prisma";
-import { combineWords, nanoid, R2_URL } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { combineWords, nanoid, R2_URL } from "@traaaction/utils";
 import { Prisma } from "@prisma/client";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
@@ -29,7 +29,7 @@ export const GET = withWorkspace(
     const domainRecord = await getDomainOrThrow({
       workspace,
       domain: params.domain,
-      dubDomainChecks: true,
+      TraaactionDomainChecks: true,
     });
 
     return NextResponse.json(transformDomain(domainRecord));
@@ -50,7 +50,7 @@ export const PATCH = withWorkspace(
     } = await getDomainOrThrow({
       workspace,
       domain: params.domain,
-      dubDomainChecks: true,
+      TraaactionDomainChecks: true,
     });
 
     const {
@@ -88,7 +88,7 @@ export const PATCH = withWorkspace(
           ].filter(Boolean) as string[],
         );
 
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "forbidden",
           message: `You can only set ${proFeaturesString} on a Pro plan and above. Upgrade to Pro to use these features.`,
         });
@@ -100,15 +100,15 @@ export const PATCH = withWorkspace(
 
     if (domainUpdated) {
       if (registeredDomain) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "forbidden",
-          message: "You cannot update a Dub-provisioned domain.",
+          message: "You cannot update a Traaaction-provisioned domain.",
         });
       }
 
       const validDomain = await validateDomain(newDomain);
       if (validDomain.error && validDomain.code) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: validDomain.code,
           message: validDomain.error,
         });
@@ -116,7 +116,7 @@ export const PATCH = withWorkspace(
 
       const vercelResponse = await addDomainToVercel(newDomain);
       if (vercelResponse.error) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "unprocessable_entity",
           message: vercelResponse.error.message,
         });
@@ -226,13 +226,13 @@ export const DELETE = withWorkspace(
     const { slug: domain, registeredDomain } = await getDomainOrThrow({
       workspace,
       domain: params.domain,
-      dubDomainChecks: true,
+      TraaactionDomainChecks: true,
     });
 
     if (registeredDomain) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
-        message: "You cannot delete a Dub-provisioned domain.",
+        message: "You cannot delete a Traaaction-provisioned domain.",
       });
     }
 

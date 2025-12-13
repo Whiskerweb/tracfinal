@@ -1,7 +1,7 @@
 import { mutatePrefix } from "@/lib/swr/mutate";
 import { PartnerUserProps } from "@/lib/types";
-import { PartnerRole } from "@dub/prisma/client";
-import { Avatar, Button, Modal, useMediaQuery } from "@dub/ui";
+import { PartnerRole } from "@traaaction/prisma/client";
+import { Avatar, Button, Modal, useMediaQuery } from "@traaaction/ui";
 import { useSearchParams } from "next/navigation";
 import {
   Dispatch,

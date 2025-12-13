@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { chunk } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { chunk } from "@traaaction/utils";
 import "dotenv-flow/config";
 
 // One time script to combine old payouts for a partner

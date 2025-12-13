@@ -3,9 +3,9 @@
 import { recordAuditLog } from "@/lib/api/audit-logs/record-audit-log";
 import { getPartnerInviteRewardsAndBounties } from "@/lib/api/partners/get-partner-invite-rewards-and-bounties";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
-import { sendEmail } from "@dub/email";
-import ProgramInvite from "@dub/email/templates/program-invite";
-import { prisma } from "@dub/prisma";
+import { sendEmail } from "@traaaction/email";
+import ProgramInvite from "@traaaction/email/templates/program-invite";
+import { prisma } from "@traaaction/prisma";
 import z from "../../zod";
 import { authActionClient } from "../safe-action";
 

@@ -1,6 +1,6 @@
 import useWorkspace from "@/lib/swr/use-workspace";
-import { Folder } from "@dub/prisma/client";
-import { Button, Modal, useMediaQuery } from "@dub/ui";
+import { Folder } from "@traaaction/prisma/client";
+import { Button, Modal, useMediaQuery } from "@traaaction/ui";
 import { FormEvent, useCallback, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { mutate } from "swr";

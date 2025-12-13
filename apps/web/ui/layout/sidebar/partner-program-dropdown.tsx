@@ -8,9 +8,9 @@ import {
   BlurImage,
   Popover,
   ScrollContainer,
-} from "@dub/ui";
-import { Check2, GridIcon, Magnifier } from "@dub/ui/icons";
-import { cn, OG_AVATAR_URL } from "@dub/utils";
+} from "@traaaction/ui";
+import { Check2, GridIcon, Magnifier } from "@traaaction/ui/icons";
+import { cn, OG_AVATAR_URL } from "@traaaction/utils";
 import { Command } from "cmdk";
 import { ChevronsUpDown } from "lucide-react";
 import Link from "next/link";

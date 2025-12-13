@@ -2,8 +2,8 @@ import { clientAccessCheck } from "@/lib/client-access-check";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { DomainProps } from "@/lib/types";
 import { AddEditDomainForm } from "@/ui/domains/add-edit-domain-form";
-import { Button, ButtonProps, Modal, TooltipContent } from "@dub/ui";
-import { capitalize, pluralize } from "@dub/utils";
+import { Button, ButtonProps, Modal, TooltipContent } from "@traaaction/ui";
+import { capitalize, pluralize } from "@traaaction/utils";
 import {
   Dispatch,
   SetStateAction,

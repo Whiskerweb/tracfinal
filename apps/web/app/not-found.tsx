@@ -1,5 +1,5 @@
 import { NewBackground } from "@/ui/shared/new-background";
-import { Wordmark } from "@dub/ui";
+import { Wordmark } from "@traaaction/ui";
 import Link from "next/link";
 import { NotFoundHint } from "./not-found-hint";
 

@@ -2,7 +2,7 @@ import { mutatePrefix } from "@/lib/swr/mutate";
 import useWorkspace from "@/lib/swr/use-workspace";
 import useWorkspaces from "@/lib/swr/use-workspaces";
 import { DomainProps } from "@/lib/types";
-import { Button, Globe, Modal, useMediaQuery } from "@dub/ui";
+import { Button, Globe, Modal, useMediaQuery } from "@traaaction/ui";
 import {
   Dispatch,
   SetStateAction,

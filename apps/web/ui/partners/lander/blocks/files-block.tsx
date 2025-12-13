@@ -1,6 +1,6 @@
 import { GroupProps } from "@/lib/types";
 import { programLanderFilesBlockSchema } from "@/lib/zod/schemas/program-lander";
-import { ArrowUpRight, Download } from "@dub/ui/icons";
+import { ArrowUpRight, Download } from "@traaaction/ui/icons";
 import { z } from "zod";
 import { BlockTitle } from "./block-title";
 

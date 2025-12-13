@@ -1,4 +1,4 @@
-import { capitalize, currencyFormatter, DUB_WORDMARK } from "@dub/utils";
+﻿import { capitalize, currencyFormatter, DUB_WORDMARK } from "@traaaction/utils";
 import {
   Body,
   Column,
@@ -35,7 +35,7 @@ export default function NewSaleAlertProgramOwner({
   partner = {
     id: "pn_OfewI1Faaf5pV8QH3mha8L7S",
     name: "Steven",
-    email: "steven@dub.co",
+    email: "steven@traaaction.com",
   },
   commission = {
     amount: 1330,

@@ -4,7 +4,7 @@ import { resolveFraudEvents } from "@/lib/api/fraud/resolve-fraud-events";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { getPlanCapabilities } from "@/lib/plan-capabilities";
 import { resolveFraudEventsSchema } from "@/lib/zod/schemas/fraud";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { authActionClient } from "../safe-action";
 
 export const resolveFraudEventsAction = authActionClient

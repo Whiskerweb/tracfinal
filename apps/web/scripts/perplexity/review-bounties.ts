@@ -1,8 +1,8 @@
 import { createId } from "@/lib/api/create-id";
-import BountyApproved from "@dub/email/templates/bounty-approved";
-import { prisma } from "@dub/prisma";
-import { Prisma } from "@dub/prisma/client";
-import { chunk } from "@dub/utils";
+import BountyApproved from "@traaaction/email/templates/bounty-approved";
+import { prisma } from "@traaaction/prisma";
+import { Prisma } from "@traaaction/prisma/client";
+import { chunk } from "@traaaction/utils";
 import "dotenv-flow/config";
 import { syncTotalCommissions } from "../../lib/api/partners/sync-total-commissions";
 import { queueBatchEmail } from "../../lib/email/queue-batch-email";

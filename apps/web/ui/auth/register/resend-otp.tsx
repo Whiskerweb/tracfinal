@@ -1,8 +1,8 @@
 "use client";
 
 import { sendOtpAction } from "@/lib/actions/send-otp";
-import { LoadingSpinner } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { LoadingSpinner } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { useAction } from "next-safe-action/hooks";
 import { useEffect, useState } from "react";
 

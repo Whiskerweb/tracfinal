@@ -1,5 +1,5 @@
 import { generateRandomName } from "@/lib/names";
-import { OG_AVATAR_URL, nanoid, randomValue } from "@dub/utils";
+import { OG_AVATAR_URL, nanoid, randomValue } from "@traaaction/utils";
 
 export const randomId = (length = 24) => nanoid(length);
 

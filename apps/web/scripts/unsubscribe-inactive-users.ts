@@ -1,7 +1,7 @@
 // @ts-nocheck – install resend lib before running this script
 
 import { limiter } from "@/lib/cron/limiter";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { Prisma } from "@prisma/client";
 import "dotenv-flow/config";
 import { Resend } from "resend";

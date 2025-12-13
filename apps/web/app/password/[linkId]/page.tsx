@@ -1,8 +1,8 @@
-import { Lock } from "@/ui/shared/icons";
+﻿import { Lock } from "@/ui/shared/icons";
 import { NewBackground } from "@/ui/shared/new-background";
-import { prismaEdge } from "@dub/prisma/edge";
-import { BlurImage, Wordmark } from "@dub/ui";
-import { constructMetadata, createHref, isDubDomain } from "@dub/utils";
+import { prismaEdge } from "@traaaction/prisma/edge";
+import { BlurImage, Wordmark } from "@traaaction/ui";
+import { constructMetadata, createHref, isDubDomain } from "@traaaction/utils";
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -42,7 +42,7 @@ export async function generateMetadata(props: {
   return constructMetadata({
     title:
       isDubDomain(link.domain) || link.project?.plan === "free"
-        ? `${title} - Dub`
+        ? `${title} - Traaaction`
         : title,
     description,
     image,
@@ -122,12 +122,12 @@ export default async function PasswordProtectedLinkPage(props: {
             utm_source: "Password Protected Link",
             utm_medium: "Link Password Page",
             utm_campaign: link.domain,
-            utm_content: "What is Dub?",
+            utm_content: "What is Traaaction?",
           })}
           target="_blank"
           className="mt-4 block text-sm font-medium text-neutral-600 underline transition-colors duration-75 hover:text-neutral-800"
         >
-          What is Dub?
+          What is Traaaction?
         </Link>
       </main>
     </>

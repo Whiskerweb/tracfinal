@@ -7,14 +7,14 @@ import {
   LinkLogo,
   LoadingSpinner,
   useRouterStuff,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import {
   currencyFormatter,
   fetcher,
   getApexDomain,
   getPrettyUrl,
   nFormatter,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import Link from "next/link";
 import { useContext } from "react";
 import useSWR from "swr";

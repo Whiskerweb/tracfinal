@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { ComponentProps } from "react";
 import { ContentProps, Drawer } from "vaul";
 

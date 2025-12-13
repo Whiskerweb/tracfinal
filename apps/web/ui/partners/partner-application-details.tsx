@@ -1,6 +1,6 @@
 import useProgram from "@/lib/swr/use-program";
 import useWorkspace from "@/lib/swr/use-workspace";
-import { fetcher } from "@dub/utils";
+import { fetcher } from "@traaaction/utils";
 import { ProgramApplication } from "@prisma/client";
 import Linkify from "linkify-react";
 import useSWRImmutable from "swr/immutable";

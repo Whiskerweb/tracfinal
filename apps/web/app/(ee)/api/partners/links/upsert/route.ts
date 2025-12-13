@@ -1,4 +1,4 @@
-import { DubApiError, ErrorCodes } from "@/lib/api/errors";
+﻿import { TraaactionApiError, ErrorCodes } from "@/lib/api/errors";
 import {
   createLink,
   processLink,
@@ -17,8 +17,8 @@ import { NewLinkProps } from "@/lib/types";
 import { sendWorkspaceWebhook } from "@/lib/webhook/publish";
 import { linkEventSchema } from "@/lib/zod/schemas/links";
 import { upsertPartnerLinkSchema } from "@/lib/zod/schemas/partners";
-import { prisma } from "@dub/prisma";
-import { constructURLFromUTMParams, deepEqual } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { constructURLFromUTMParams, deepEqual } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
@@ -38,7 +38,7 @@ export const PUT = withWorkspace(
     });
 
     if (!program.domain || !program.url) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message:
           "You need to set a domain and url for this program before creating a partner.",
@@ -60,7 +60,7 @@ export const PUT = withWorkspace(
     });
 
     if (!partner) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: "Partner not found.",
       });
@@ -70,7 +70,7 @@ export const PUT = withWorkspace(
 
     // shouldn't happen but just in case
     if (!partnerGroup) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: "This partner is not part of a partner group.",
       });
@@ -158,7 +158,7 @@ export const PUT = withWorkspace(
       });
 
       if (error) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: code as ErrorCodes,
           message: error,
         });
@@ -186,7 +186,7 @@ export const PUT = withWorkspace(
           headers,
         });
       } catch (error) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "unprocessable_entity",
           message: error.message,
         });
@@ -217,7 +217,7 @@ export const PUT = withWorkspace(
       });
 
       if (error != null) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: code as ErrorCodes,
           message: error,
         });

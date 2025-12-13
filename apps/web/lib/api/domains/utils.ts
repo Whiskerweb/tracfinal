@@ -1,10 +1,10 @@
-import { prisma } from "@dub/prisma";
-import { DubApiError } from "../errors";
+﻿import { prisma } from "@traaaction/prisma";
+import { TraaactionApiError } from "../errors";
 import { isValidDomain } from "./is-valid-domain";
 
 export const validateDomain = async (
   domain: string,
-): Promise<{ error: string | null; code?: DubApiError["code"] }> => {
+): Promise<{ error: string | null; code?: TraaactionApiError["code"] }> => {
   if (!domain || typeof domain !== "string") {
     return { error: "Missing domain", code: "unprocessable_entity" };
   }

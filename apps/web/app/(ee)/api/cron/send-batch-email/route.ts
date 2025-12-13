@@ -1,9 +1,9 @@
 import { handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { verifyQstashSignature } from "@/lib/cron/verify-qstash";
 import { EMAIL_TEMPLATES_MAP } from "@/lib/email/email-templates-map";
-import { sendBatchEmail } from "@dub/email";
-import { ResendEmailOptions } from "@dub/email/resend/types";
-import { log } from "@dub/utils";
+import { sendBatchEmail } from "@traaaction/email";
+import { ResendEmailOptions } from "@traaaction/email/resend/types";
+import { log } from "@traaaction/utils";
 import { NextResponse } from "next/server";
 import React from "react";
 import { z } from "zod";

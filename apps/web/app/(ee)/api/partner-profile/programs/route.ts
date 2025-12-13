@@ -1,7 +1,7 @@
 import { withPartnerProfile } from "@/lib/auth/partner";
 import { partnerProfileProgramsQuerySchema } from "@/lib/zod/schemas/partner-profile";
 import { ProgramEnrollmentSchema } from "@/lib/zod/schemas/programs";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { Reward } from "@prisma/client";
 import { NextResponse } from "next/server";
 import { z } from "zod";

@@ -1,6 +1,6 @@
 import { CommissionResponse, SaleEvent } from "@/lib/types";
-import { StatusBadge, TimestampTooltip } from "@dub/ui";
-import { currencyFormatter, formatDateTimeSmart, nFormatter } from "@dub/utils";
+import { StatusBadge, TimestampTooltip } from "@traaaction/ui";
+import { currencyFormatter, formatDateTimeSmart, nFormatter } from "@traaaction/utils";
 import {
   flexRender,
   getCoreRowModel,

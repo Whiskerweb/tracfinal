@@ -3,13 +3,13 @@ import useProgram from "@/lib/swr/use-program";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { PartnerProps } from "@/lib/types";
 import { AnalyticsContext } from "@/ui/analytics/analytics-provider";
-import { ArrowUpRight, LoadingSpinner } from "@dub/ui";
+import { ArrowUpRight, LoadingSpinner } from "@traaaction/ui";
 import {
   currencyFormatter,
   fetcher,
   nFormatter,
   OG_AVATAR_URL,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import Link from "next/link";
 import { useContext } from "react";
 import useSWR from "swr";

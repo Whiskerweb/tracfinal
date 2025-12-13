@@ -1,7 +1,7 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { withWorkspace } from "@/lib/auth";
 import { stripe } from "@/lib/stripe";
-import { APP_DOMAIN } from "@dub/utils";
+import { APP_DOMAIN } from "@traaaction/utils";
 import { NextResponse } from "next/server";
 
 // POST /api/workspaces/[idOrSlug]/billing/manage - create a Stripe billing portal session
@@ -16,7 +16,7 @@ export const POST = withWorkspace(async ({ workspace }) => {
     });
     return NextResponse.json(url);
   } catch (error) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message: error.raw.message,
     });

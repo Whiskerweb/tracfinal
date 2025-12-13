@@ -1,4 +1,4 @@
-import { combineWords } from "@dub/utils";
+import { combineWords } from "@traaaction/utils";
 import { WorkspaceRole } from "@prisma/client";
 import { PermissionAction, ROLE_PERMISSIONS } from "./api/rbac/permissions";
 

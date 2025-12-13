@@ -1,12 +1,12 @@
-import { getDomainOrThrow } from "@/lib/api/domains/get-domain-or-throw";
+﻿import { getDomainOrThrow } from "@/lib/api/domains/get-domain-or-throw";
 import { transformDomain } from "@/lib/api/domains/transform-domain";
-import { DubApiError } from "@/lib/api/errors";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { withWorkspace } from "@/lib/auth";
 import { qstash } from "@/lib/cron";
 import { ratelimit } from "@/lib/upstash";
 import { transferDomainBodySchema } from "@/lib/zod/schemas/domains";
-import { prisma } from "@dub/prisma";
-import { APP_DOMAIN_WITH_NGROK } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { APP_DOMAIN_WITH_NGROK } from "@traaaction/utils";
 import { NextResponse } from "next/server";
 
 // POST /api/domains/[domain]/transfer – transfer a domain to another workspace
@@ -15,20 +15,20 @@ export const POST = withWorkspace(
     const { slug: domain, registeredDomain } = await getDomainOrThrow({
       workspace,
       domain: params.domain,
-      dubDomainChecks: true,
+      TraaactionDomainChecks: true,
     });
 
     if (registeredDomain) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
-        message: "You cannot transfer a Dub-provisioned domain.",
+        message: "You cannot transfer a Traaaction-provisioned domain.",
       });
     }
 
     const { newWorkspaceId } = transferDomainBodySchema.parse(await req.json());
 
     if (newWorkspaceId === workspace.id) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: "You cannot transfer a domain to the same workspace.",
       });
@@ -40,7 +40,7 @@ export const POST = withWorkspace(
     );
 
     if (!success) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "rate_limit_exceeded",
         message: "Too many requests. Please try again later.",
       });
@@ -71,21 +71,21 @@ export const POST = withWorkspace(
     });
 
     if (!newWorkspace || newWorkspace.users.length === 0) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: "New workspace not found. Make sure you have access to it.",
       });
     }
 
     if (newWorkspace.domains.length >= newWorkspace.domainsLimit) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "exceeded_limit",
         message: `Workspace ${newWorkspace.name} has reached its domain limit (${newWorkspace.domainsLimit}). You need to upgrade it to accommodate more domains.`,
       });
     }
 
     if (newWorkspace.linksUsage >= newWorkspace.linksLimit) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "exceeded_limit",
         message: `Workspace ${newWorkspace.name} has reached its link limit.`,
       });
@@ -96,7 +96,7 @@ export const POST = withWorkspace(
     });
 
     if (newWorkspace.linksUsage + linksCount > newWorkspace.linksLimit) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "exceeded_limit",
         message: `Workspace ${newWorkspace.name} doesn't have enough space to accommodate the links of the domain ${domain}.`,
       });

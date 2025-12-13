@@ -3,7 +3,7 @@ import {
   COUNTRIES,
   PAYPAL_SUPPORTED_COUNTRIES,
   currencyFormatter,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import "dotenv-flow/config";
 
 async function main() {

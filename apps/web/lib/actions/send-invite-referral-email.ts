@@ -1,7 +1,7 @@
-"use server";
+﻿"use server";
 
-import { sendEmail } from "@dub/email";
-import ReferralInvite from "@dub/email/templates/referral-invite";
+import { sendEmail } from "@traaaction/email";
+import ReferralInvite from "@traaaction/email/templates/referral-invite";
 import { z } from "zod";
 import { ratelimit } from "../upstash";
 import { emailSchema } from "../zod/schemas/auth";
@@ -38,7 +38,7 @@ export const sendInviteReferralEmail = authActionClient
         to: email,
         react: ReferralInvite({
           email,
-          url: `https://refer.dub.co/${workspace.slug}`,
+          url: `https://refer.traaaction.com/${workspace.slug}`,
           workspaceUser: ctx.user.name || null,
           workspaceUserEmail: ctx.user.email || null,
         }),

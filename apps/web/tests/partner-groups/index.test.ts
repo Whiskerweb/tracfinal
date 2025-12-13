@@ -10,7 +10,7 @@ import {
   GroupSchema,
 } from "@/lib/zod/schemas/groups";
 import { RESOURCE_COLORS } from "@/ui/colors";
-import { randomValue } from "@dub/utils";
+import { randomValue } from "@traaaction/utils";
 import slugify from "@sindresorhus/slugify";
 import { describe, expect, test } from "vitest";
 import { IntegrationHarness } from "../utils/integration";

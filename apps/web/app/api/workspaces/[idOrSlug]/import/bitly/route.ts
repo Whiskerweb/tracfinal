@@ -1,20 +1,20 @@
-import { createId } from "@/lib/api/create-id";
+﻿import { createId } from "@/lib/api/create-id";
 import { addDomainToVercel } from "@/lib/api/domains/add-domain-vercel";
-import { DubApiError } from "@/lib/api/errors";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { bulkCreateLinks } from "@/lib/api/links";
 import { withWorkspace } from "@/lib/auth";
 import { qstash } from "@/lib/cron";
 import { BitlyGroupProps } from "@/lib/types";
 import { redis } from "@/lib/upstash";
-import { prisma } from "@dub/prisma";
-import { APP_DOMAIN_WITH_NGROK } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { APP_DOMAIN_WITH_NGROK } from "@traaaction/utils";
 import { NextResponse } from "next/server";
 
 // GET /api/workspaces/[idOrSlug]/import/bitly – get all bitly groups for a workspace
 export const GET = withWorkspace(async ({ workspace }) => {
   const accessToken = await redis.get(`import:bitly:${workspace.id}`);
   if (!accessToken) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message: "No Bitly access token found",
     });
@@ -27,7 +27,7 @@ export const GET = withWorkspace(async ({ workspace }) => {
   });
   const data = await response.json();
   if (data.message === "FORBIDDEN") {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "unauthorized",
       message: "Invalid Bitly access token",
     });

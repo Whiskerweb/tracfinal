@@ -1,6 +1,6 @@
 import { qstash } from "@/lib/cron";
 import { redis } from "@/lib/upstash";
-import { APP_DOMAIN_WITH_NGROK } from "@dub/utils";
+import { APP_DOMAIN_WITH_NGROK } from "@traaaction/utils";
 import { RewardfulCredentials, RewardfulImportPayload } from "./types";
 
 // Rewardful rate limit is 45 requests per 30 seconds

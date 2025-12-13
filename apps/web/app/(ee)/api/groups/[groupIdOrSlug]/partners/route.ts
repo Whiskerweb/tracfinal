@@ -1,5 +1,5 @@
-import { triggerDraftBountySubmissionCreation } from "@/lib/api/bounties/trigger-draft-bounty-submissions";
-import { DubApiError } from "@/lib/api/errors";
+﻿import { triggerDraftBountySubmissionCreation } from "@/lib/api/bounties/trigger-draft-bounty-submissions";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { getGroupOrThrow } from "@/lib/api/groups/get-group-or-throw";
 import { includeProgramEnrollment } from "@/lib/api/links/include-program-enrollment";
 import { includeTags } from "@/lib/api/links/include-tags";
@@ -8,8 +8,8 @@ import { parseRequestBody } from "@/lib/api/utils";
 import { withWorkspace } from "@/lib/auth";
 import { qstash } from "@/lib/cron";
 import { recordLink } from "@/lib/tinybird";
-import { prisma } from "@dub/prisma";
-import { APP_DOMAIN_WITH_NGROK } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { APP_DOMAIN_WITH_NGROK } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 import { z } from "zod";
@@ -36,7 +36,7 @@ export const POST = withWorkspace(
     partnerIds = [...new Set(partnerIds)];
 
     if (partnerIds.length === 0) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: "At least one partner ID is required.",
       });

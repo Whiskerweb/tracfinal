@@ -1,5 +1,5 @@
-import { Tag, useCopyToClipboard } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Tag, useCopyToClipboard } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { toast } from "sonner";
 
 export function DiscountCodeBadge({ code }: { code: string }) {

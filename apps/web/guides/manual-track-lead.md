@@ -1,4 +1,4 @@
-You can also use Dub's [server-side SDKs](https://dub.co/docs/sdks/overview) or [REST API](https://dub.co/docs/api-reference/introduction) to track a lead event manually.
+﻿You can also use Dub's [server-side SDKs](https://dub.co/docs/sdks/overview) or [REST API](https://dub.co/docs/api-reference/introduction) to track a lead event manually.
 
 The example below demonstrates how to track a lead using the [Dub TypeScript SDK](https://dub.co/docs/sdks/typescript) in Node.js.
 
@@ -23,7 +23,7 @@ await dub.track.lead({
 If you want to use the REST API instead, you can refer to the following example:
 
 ```javascript
-const response = await fetch("https://api.dub.co/track/lead", {
+const response = await fetch("https://api.traaaction.com/track/lead", {
   method: "POST",
   headers: {
     Authorization: "Bearer dub_xxxxxx",

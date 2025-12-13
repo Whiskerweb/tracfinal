@@ -1,4 +1,4 @@
-import { DUB_WORDMARK, formatDate } from "@dub/utils";
+import { DUB_WORDMARK, formatDate } from "@traaaction/utils";
 import {
   Body,
   Container,

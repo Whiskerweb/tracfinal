@@ -7,9 +7,9 @@ import { getNetworkInvitesUsage } from "@/lib/api/partners/get-network-invites-u
 import { getPartnerInviteRewardsAndBounties } from "@/lib/api/partners/get-partner-invite-rewards-and-bounties";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { invitePartnerFromNetworkSchema } from "@/lib/zod/schemas/partner-network";
-import { sendEmail } from "@dub/email";
-import ProgramNetworkInvite from "@dub/email/templates/program-network-invite";
-import { prisma } from "@dub/prisma";
+import { sendEmail } from "@traaaction/email";
+import ProgramNetworkInvite from "@traaaction/email/templates/program-network-invite";
+import { prisma } from "@traaaction/prisma";
 import { waitUntil } from "@vercel/functions";
 import { getProgramOrThrow } from "../../api/programs/get-program-or-throw";
 import { authActionClient } from "../safe-action";

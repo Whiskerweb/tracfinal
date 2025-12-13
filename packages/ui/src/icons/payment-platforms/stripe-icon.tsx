@@ -1,4 +1,4 @@
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { SVGProps } from "react";
 
 export function StripeIcon(props: SVGProps<SVGSVGElement>) {

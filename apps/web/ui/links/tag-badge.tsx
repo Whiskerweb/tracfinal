@@ -1,7 +1,7 @@
 import { ResourceColorsEnum } from "@/lib/types";
 import { RESOURCE_COLORS } from "@/ui/colors";
-import { useMediaQuery } from "@dub/ui";
-import { cn, randomValue, truncate } from "@dub/utils";
+import { useMediaQuery } from "@traaaction/ui";
+import { cn, randomValue, truncate } from "@traaaction/utils";
 import { Tag } from "lucide-react";
 
 export default function TagBadge({

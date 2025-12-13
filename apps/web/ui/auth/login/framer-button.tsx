@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Button } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { Framer } from "lucide-react";
 import { signIn } from "next-auth/react";
 import { useState } from "react";

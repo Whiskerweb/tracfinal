@@ -9,10 +9,10 @@ import { getProgramEnrollmentOrThrow } from "@/lib/api/programs/get-program-enro
 import { verifyQstashSignature } from "@/lib/cron/verify-qstash";
 import { recordLink } from "@/lib/tinybird";
 import { BAN_PARTNER_REASONS } from "@/lib/zod/schemas/partners";
-import { sendEmail } from "@dub/email";
-import PartnerBanned from "@dub/email/templates/partner-banned";
-import { prisma } from "@dub/prisma";
-import { log } from "@dub/utils";
+import { sendEmail } from "@traaaction/email";
+import PartnerBanned from "@traaaction/email/templates/partner-banned";
+import { prisma } from "@traaaction/prisma";
+import { log } from "@traaaction/utils";
 import { z } from "zod";
 import { logAndRespond } from "../../../utils";
 import { cancelCommissions } from "./cancel-commissions";

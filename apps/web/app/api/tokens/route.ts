@@ -1,16 +1,16 @@
-import { createId } from "@/lib/api/create-id";
-import { DubApiError } from "@/lib/api/errors";
+﻿import { createId } from "@/lib/api/create-id";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { scopesToName, validateScopesForRole } from "@/lib/api/tokens/scopes";
 import { parseRequestBody } from "@/lib/api/utils";
 import { hashToken, withWorkspace } from "@/lib/auth";
 import { generateRandomName } from "@/lib/names";
 import { ratelimit } from "@/lib/upstash";
 import { createTokenSchema, tokenSchema } from "@/lib/zod/schemas/token";
-import { sendEmail } from "@dub/email";
-import APIKeyCreated from "@dub/email/templates/api-key-created";
-import { prisma } from "@dub/prisma";
-import { Prisma, User } from "@dub/prisma/client";
-import { nanoid } from "@dub/utils";
+import { sendEmail } from "@traaaction/email";
+import APIKeyCreated from "@traaaction/email/templates/api-key-created";
+import { prisma } from "@traaaction/prisma";
+import { Prisma, User } from "@traaaction/prisma/client";
+import { nanoid } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
@@ -60,7 +60,7 @@ export const POST = withWorkspace(
     );
 
     if (!success) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "rate_limit_exceeded",
         message: "Too many requests. Please try again later.",
       });
@@ -86,14 +86,14 @@ export const POST = withWorkspace(
 
     // Only workspace owners can create machine users
     if (isMachine && role !== "owner") {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
         message: "Only workspace owners can create machine users.",
       });
     }
 
     if (!validateScopesForRole(scopes || [], role)) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "unprocessable_entity",
         message: "Some of the given scopes are not available for your role.",
       });
@@ -114,7 +114,7 @@ export const POST = withWorkspace(
         });
 
         if (totalTokens >= MAX_WORKSPACE_TOKENS) {
-          throw new DubApiError({
+          throw new TraaactionApiError({
             code: "forbidden",
             message: `You've reached your limit of ${MAX_WORKSPACE_TOKENS} API keys for this workspace. Please contact support to increase this limit.`,
           });
@@ -167,7 +167,7 @@ export const POST = withWorkspace(
     waitUntil(
       sendEmail({
         to: session.user.email,
-        subject: `A new API key has been created for your workspace ${workspace.name} on Dub`,
+        subject: `A new API key has been created for your workspace ${workspace.name} on Traaaction`,
         react: APIKeyCreated({
           email: session.user.email,
           token: {

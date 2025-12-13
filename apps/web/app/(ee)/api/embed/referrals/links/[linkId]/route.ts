@@ -1,4 +1,4 @@
-import { DubApiError, ErrorCodes } from "@/lib/api/errors";
+﻿import { TraaactionApiError, ErrorCodes } from "@/lib/api/errors";
 import { processLink, updateLink } from "@/lib/api/links";
 import { validatePartnerLinkUrl } from "@/lib/api/links/validate-partner-link-url";
 import { parseRequestBody } from "@/lib/api/utils";
@@ -7,8 +7,8 @@ import { sendWorkspaceWebhook } from "@/lib/webhook/publish";
 import { linkEventSchema } from "@/lib/zod/schemas/links";
 import { createPartnerLinkSchema } from "@/lib/zod/schemas/partners";
 import { ReferralsEmbedLinkSchema } from "@/lib/zod/schemas/referrals-embed";
-import { prisma } from "@dub/prisma";
-import { getPrettyUrl } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { getPrettyUrl } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
@@ -22,7 +22,7 @@ export const PATCH = withReferralsEmbedToken(
     if (
       ["banned", "deactivated", "rejected"].includes(programEnrollment.status)
     ) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
         message: `You are ${programEnrollment.status} from this program hence cannot create links.`,
       });
@@ -31,14 +31,14 @@ export const PATCH = withReferralsEmbedToken(
     const link = links.find((link) => link.id === params.linkId);
 
     if (!link) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: "Link not found.",
       });
     }
 
     if (!program.domain || !program.url) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message:
           "This program needs a domain and URL set before creating a link.",
@@ -49,7 +49,7 @@ export const PATCH = withReferralsEmbedToken(
       const linkUrlChanged = getPrettyUrl(link.url) !== getPrettyUrl(url);
 
       if (linkUrlChanged) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "forbidden",
           message:
             "You cannot update the destination URL of your default link.",
@@ -86,7 +86,7 @@ export const PATCH = withReferralsEmbedToken(
     });
 
     if (error != null) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: code as ErrorCodes,
         message: error,
       });

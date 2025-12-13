@@ -1,11 +1,11 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { queueFolderDeletion } from "@/lib/api/folders/queue-folder-deletion";
 import { parseRequestBody } from "@/lib/api/utils";
 import { withWorkspace } from "@/lib/auth";
 import { verifyFolderAccess } from "@/lib/folder/permissions";
 import { getPlanCapabilities } from "@/lib/plan-capabilities";
 import { FolderSchema, updateFolderSchema } from "@/lib/zod/schemas/folders";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
@@ -53,7 +53,7 @@ export const PATCH = withWorkspace(
 
       // accessLevel is only allowed to be set on Business plans and above otherwise it should be always "write"
       if (!canManageFolderPermissions && accessLevel !== "write") {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "forbidden",
           message:
             "You can only set access levels for folders on Business plans and above. Upgrade to Business to continue.",
@@ -84,7 +84,7 @@ export const PATCH = withWorkspace(
       return NextResponse.json(FolderSchema.parse(updatedFolder));
     } catch (error) {
       if (error.code === "P2002") {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "conflict",
           message: `A folder with the name "${name}" already exists.`,
         });

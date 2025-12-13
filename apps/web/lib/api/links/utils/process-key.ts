@@ -3,7 +3,7 @@ import {
   isUnsupportedKey,
   punyEncode,
   validKeyRegex,
-} from "@dub/utils";
+} from "@traaaction/utils";
 
 export function processKey({ domain, key }: { domain: string; key: string }) {
   // Skip if root domain

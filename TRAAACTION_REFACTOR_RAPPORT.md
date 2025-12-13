@@ -11,7 +11,7 @@ Corriger les erreurs Prisma Edge Runtime et rendre l'app Traaaction 100% fonctio
 ### 1. `/apps/web/lib/planetscale/check-if-user-exists.ts`
 
 **Problème initial:**
-- Importait directement `@dub/prisma` (client Node), causant des erreurs en Edge Runtime
+- Importait directement `@traaaction/prisma` (client Node), causant des erreurs en Edge Runtime
 - Erreur: `PrismaClient failed to initialize because it wasn't configured to run in this environment (Edge Runtime…)`
 
 **Solution:**
@@ -31,10 +31,10 @@ const isEdgeRuntime =
   process.env.NEXT_RUNTIME === "edge";
 
 if (isEdgeRuntime) {
-  const { prismaEdge } = await import("@dub/prisma/edge");
+  const { prismaEdge } = await import("@traaaction/prisma/edge");
   // ... utilise prismaEdge
 } else {
-  const { prisma } = await import("@dub/prisma");
+  const { prisma } = await import("@traaaction/prisma");
   // ... utilise prisma standard
 }
 ```
@@ -87,7 +87,7 @@ if (hasPlanetScaleHttpUrl) {
 
 ## 🔍 Audit Effectué
 
-### Middleware - Aucun import `@dub/prisma` détecté ✅
+### Middleware - Aucun import `@traaaction/prisma` détecté ✅
 
 Fichiers vérifiés:
 - `apps/web/middleware.ts`
@@ -135,7 +135,7 @@ pnpm dev --filter web
 
 ### 2. Middleware Compilation
 
-- Aucune erreur `Module not found: Can't resolve '@dub/prisma'`
+- Aucune erreur `Module not found: Can't resolve '@traaaction/prisma'`
 - Aucune erreur `PrismaClient failed to initialize`
 - Le middleware se compile correctement avec les mocks
 - Warnings informatifs (attendus) sur le mock Prisma Edge

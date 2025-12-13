@@ -1,9 +1,9 @@
 import { mutatePrefix } from "@/lib/swr/mutate";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { UserProps } from "@/lib/types";
-import { Avatar, Button, Modal, useMediaQuery } from "@dub/ui";
-import { TriangleWarning } from "@dub/ui/icons";
-import { timeAgo } from "@dub/utils";
+import { Avatar, Button, Modal, useMediaQuery } from "@traaaction/ui";
+import { TriangleWarning } from "@traaaction/ui/icons";
+import { timeAgo } from "@traaaction/utils";
 import { useSession } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 

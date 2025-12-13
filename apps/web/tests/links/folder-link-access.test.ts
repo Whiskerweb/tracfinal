@@ -1,4 +1,4 @@
-import { Link } from "@dub/prisma/client";
+﻿import { Link } from "@traaaction/prisma/client";
 import { IntegrationHarnessMember } from "tests/utils/integration-member";
 import { expectedLink } from "tests/utils/schema";
 import { describe, expect, test } from "vitest";
@@ -41,7 +41,7 @@ describe.concurrent("Folder access permissions", async () => {
             ),
             qrCode: expect.stringMatching(
               new RegExp(
-                `https://api.dub.co/qr\\?url=https://${domain}/.*\\?qr=1`,
+                `https://api.traaaction.com/qr\\?url=https://${domain}/.*\\?qr=1`,
               ),
             ),
           },

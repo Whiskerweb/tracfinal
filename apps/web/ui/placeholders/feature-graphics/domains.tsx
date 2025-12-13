@@ -1,5 +1,5 @@
-import { CursorRays, FlagWavy, LinkLogo } from "@dub/ui";
-import { cn } from "@dub/utils";
+﻿import { CursorRays, FlagWavy, LinkLogo } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { CSSProperties } from "react";
 
 const DOMAINS = [
@@ -35,7 +35,7 @@ export function Domains() {
               style={{ "--idx": idx } as CSSProperties}
             >
               <div className="flex-none rounded-full border border-neutral-200 bg-gradient-to-t from-neutral-100 p-2">
-                <LinkLogo apexDomain="dub.co" className="size-6 sm:size-6" />
+                <LinkLogo apexDomain="traaaction.com" className="size-6 sm:size-6" />
               </div>
 
               <span className="text-base font-medium text-neutral-900">

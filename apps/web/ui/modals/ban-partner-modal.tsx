@@ -6,8 +6,8 @@ import {
   BAN_PARTNER_REASONS,
   banPartnerSchema,
 } from "@/lib/zod/schemas/partners";
-import { Button, Modal } from "@dub/ui";
-import { cn, OG_AVATAR_URL } from "@dub/utils";
+import { Button, Modal } from "@traaaction/ui";
+import { cn, OG_AVATAR_URL } from "@traaaction/utils";
 import { useAction } from "next-safe-action/hooks";
 import {
   Dispatch,

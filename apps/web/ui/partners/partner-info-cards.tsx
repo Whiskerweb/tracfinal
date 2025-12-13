@@ -15,7 +15,7 @@ import {
   Heart,
   OfficeBuilding,
   Trophy,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import {
   COUNTRIES,
   OG_AVATAR_URL,
@@ -23,7 +23,7 @@ import {
   fetcher,
   formatDate,
   timeAgo,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import Link from "next/link";
 import useSWR from "swr";
 import { ConversionScoreIcon } from "./conversion-score-icon";

@@ -261,7 +261,7 @@ Pour du code **universel** (browser + Node.js) :
 ### Puis
 
 5. ⏳ Intégrer dans React (déjà fait)
-6. ⏳ Tester avec Next.js (quand @dub/utils fixé)
+6. ⏳ Tester avec Next.js (quand @traaaction/utils fixé)
 7. ⏳ Déployer en production
 
 ---

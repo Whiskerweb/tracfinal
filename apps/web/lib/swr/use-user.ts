@@ -1,4 +1,4 @@
-import { fetcher } from "@dub/utils";
+import { fetcher } from "@traaaction/utils";
 import useSWRImmutable from "swr/immutable";
 import { UserProps } from "../types";
 

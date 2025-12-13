@@ -1,4 +1,4 @@
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { WorkspaceRole } from "@prisma/client";
 import { z } from "zod";
 import { notificationTypes } from "../zod/schemas/workspaces";

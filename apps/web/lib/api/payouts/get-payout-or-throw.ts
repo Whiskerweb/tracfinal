@@ -1,6 +1,6 @@
-import { PayoutSchema } from "@/lib/zod/schemas/payouts";
-import { prisma } from "@dub/prisma";
-import { DubApiError } from "../errors";
+﻿import { PayoutSchema } from "@/lib/zod/schemas/payouts";
+import { prisma } from "@traaaction/prisma";
+import { TraaactionApiError } from "../errors";
 
 export async function getPayoutOrThrow({
   payoutId,
@@ -16,14 +16,14 @@ export async function getPayoutOrThrow({
   });
 
   if (!payout) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message: "Payout not found.",
     });
   }
 
   if (payout.programId !== programId) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message: "Payout does not belong to the program.",
     });

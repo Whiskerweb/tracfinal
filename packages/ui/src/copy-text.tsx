@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { ReactNode } from "react";
 import { toast } from "sonner";
 import { useCopyToClipboard } from "./hooks";

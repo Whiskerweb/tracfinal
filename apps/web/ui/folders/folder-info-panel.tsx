@@ -4,7 +4,7 @@ import useFolder from "@/lib/swr/use-folder";
 import { useFolderUsers } from "@/lib/swr/use-folder-users";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { FolderUser } from "@/lib/types";
-import { Avatar, BlurImage, LoadingSpinner } from "@dub/ui";
+import { Avatar, BlurImage, LoadingSpinner } from "@traaaction/ui";
 import { PropsWithChildren } from "react";
 import { FolderActions } from "./folder-actions";
 

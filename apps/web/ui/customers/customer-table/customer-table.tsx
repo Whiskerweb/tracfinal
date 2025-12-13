@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { getPlanCapabilities } from "@/lib/plan-capabilities";
 import useCustomersCount from "@/lib/swr/use-customers-count";
@@ -25,8 +25,8 @@ import {
   usePagination,
   useRouterStuff,
   useTable,
-} from "@dub/ui";
-import { Copy, Dots, User } from "@dub/ui/icons";
+} from "@traaaction/ui";
+import { Copy, Dots, User } from "@traaaction/ui/icons";
 import {
   cn,
   COUNTRIES,
@@ -35,7 +35,7 @@ import {
   formatDate,
   getApexDomain,
   getPrettyUrl,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { Cell, Row } from "@tanstack/react-table";
 import { Command } from "cmdk";
 import Image from "next/image";
@@ -345,7 +345,7 @@ export function CustomerTable() {
                     breakdown etc.? Upgrade to our Business Plan to get deeper,
                     real-time customer insights.{" "}
                     <a
-                      href="https://dub.co/help/article/customer-insights"
+                      href="https://traaaction.com/help/article/customer-insights"
                       target="_blank"
                       className="underline underline-offset-2 hover:text-neutral-800"
                     >

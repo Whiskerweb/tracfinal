@@ -8,13 +8,13 @@ import {
   Link4,
   LoadingSpinner,
   useRouterStuff,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import {
   currencyFormatter,
   fetcher,
   GOOGLE_FAVICON_URL,
   nFormatter,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import Link from "next/link";
 import { useContext } from "react";
 import useSWR from "swr";

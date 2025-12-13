@@ -1,4 +1,4 @@
-import { FraudRuleType } from "@dub/prisma/client";
+import { FraudRuleType } from "@traaaction/prisma/client";
 import { createHash } from "crypto";
 
 // Normalize email for comparison

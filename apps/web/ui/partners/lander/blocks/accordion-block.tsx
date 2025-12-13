@@ -4,7 +4,7 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import { z } from "zod";
 import { BlockMarkdown } from "./block-markdown";
 import { BlockTitle } from "./block-title";

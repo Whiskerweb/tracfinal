@@ -1,5 +1,5 @@
-import { getCampaignOrThrow } from "@/lib/api/campaigns/get-campaign-or-throw";
-import { DubApiError } from "@/lib/api/errors";
+﻿import { getCampaignOrThrow } from "@/lib/api/campaigns/get-campaign-or-throw";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { getProgramOrThrow } from "@/lib/api/programs/get-program-or-throw";
 import { parseRequestBody } from "@/lib/api/utils";
@@ -7,8 +7,8 @@ import { renderCampaignEmailHTML } from "@/lib/api/workflows/render-campaign-ema
 import { withWorkspace } from "@/lib/auth";
 import { TiptapNode } from "@/lib/types";
 import { CampaignSchema } from "@/lib/zod/schemas/campaigns";
-import { sendBatchEmail } from "@dub/email";
-import CampaignEmail from "@dub/email/templates/campaign-email";
+import { sendBatchEmail } from "@traaaction/email";
+import CampaignEmail from "@traaaction/email/templates/campaign-email";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -76,7 +76,7 @@ export const POST = withWorkspace(
     );
 
     if (error) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: error.message,
       });

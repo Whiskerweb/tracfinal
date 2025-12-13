@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { APP_DOMAIN } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { APP_DOMAIN } from "@traaaction/utils";
 import { redirect } from "next/navigation";
 
 export default async function OldStatsPage(props: {

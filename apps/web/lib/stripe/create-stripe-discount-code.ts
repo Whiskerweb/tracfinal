@@ -1,4 +1,4 @@
-import { nanoid } from "@dub/utils";
+import { nanoid } from "@traaaction/utils";
 import { stripeAppClient } from ".";
 import { DiscountProps } from "../types";
 

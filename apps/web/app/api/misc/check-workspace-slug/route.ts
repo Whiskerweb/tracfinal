@@ -1,6 +1,6 @@
 import { withSession } from "@/lib/auth";
-import { prisma } from "@dub/prisma";
-import { DEFAULT_REDIRECTS, RESERVED_SLUGS } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { DEFAULT_REDIRECTS, RESERVED_SLUGS } from "@traaaction/utils";
 import { NextResponse } from "next/server";
 
 // GET /api/misc/check-workspace-slug – check if a workspace slug is available

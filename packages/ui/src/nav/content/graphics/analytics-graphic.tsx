@@ -1,4 +1,4 @@
-import { capitalize, cn } from "@dub/utils";
+﻿import { capitalize, cn } from "@traaaction/utils";
 import { Link2 } from "lucide-react";
 import { CursorRays } from "../../../icons";
 
@@ -19,7 +19,7 @@ const data = {
 
 const CUSTOMER = {
   name: "Danielle Wilson",
-  email: "danielle@dub.co",
+  email: "danielle@traaaction.com",
   avatarIndex: 8,
   origin: "dub.sh",
   country: "US",

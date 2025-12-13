@@ -5,8 +5,8 @@ import {
   PartnerActivityEvent,
   partnerActivityStream,
 } from "@/lib/upstash/redis-streams";
-import { prisma } from "@dub/prisma";
-import { ProgramEnrollment } from "@dub/prisma/client";
+import { prisma } from "@traaaction/prisma";
+import { ProgramEnrollment } from "@traaaction/prisma/client";
 import { differenceInDays, format } from "date-fns";
 import { NextResponse } from "next/server";
 

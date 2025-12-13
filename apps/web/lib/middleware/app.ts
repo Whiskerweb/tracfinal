@@ -1,4 +1,4 @@
-import { parse } from "@/lib/middleware/utils";
+﻿import { parse } from "@/lib/middleware/utils";
 import { NextRequest, NextResponse } from "next/server";
 import {
   ONBOARDING_WINDOW_SECONDS,
@@ -116,5 +116,5 @@ export async function AppMiddleware(req: NextRequest) {
   }
 
   // otherwise, rewrite the path to /app
-  return NextResponse.rewrite(new URL(`/app.dub.co${fullPath}`, req.url));
+  return NextResponse.rewrite(new URL(`/app.traaaction.com${fullPath}`, req.url));
 }

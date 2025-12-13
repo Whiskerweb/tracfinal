@@ -1,5 +1,5 @@
-import "server-only";
-import { DubApiError } from "../errors";
+﻿import "server-only";
+import { TraaactionApiError } from "../errors";
 import { PermissionAction } from "../rbac/permissions";
 import { prefixWorkspaceId } from "../workspaces/workspace-id";
 
@@ -31,7 +31,7 @@ export const throwIfNoAccess = ({
     ? `The provided key does not have the required permissions for this endpoint on the workspace '${prefixWorkspaceId(workspaceId)}'. Having the '${missingPermissions.join(" ")}' permission would allow this request to continue.`
     : "You don't have the necessary permissions to complete this request.";
 
-  throw new DubApiError({
+  throw new TraaactionApiError({
     code: "forbidden",
     message,
   });

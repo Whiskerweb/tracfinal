@@ -1,6 +1,6 @@
-import { recordAuditLog } from "@/lib/api/audit-logs/record-audit-log";
+﻿import { recordAuditLog } from "@/lib/api/audit-logs/record-audit-log";
 import { createId } from "@/lib/api/create-id";
-import { DubApiError } from "@/lib/api/errors";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { getGroups } from "@/lib/api/groups/get-groups";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { parseRequestBody } from "@/lib/api/utils";
@@ -13,7 +13,7 @@ import {
   GroupSchema,
   GroupSchemaExtended,
 } from "@/lib/zod/schemas/groups";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 import { z } from "zod";
@@ -89,14 +89,14 @@ export const POST = withWorkspace(
       ]);
 
       if (existingGroup) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "conflict",
           message: `Group with slug ${slug} already exists in your program.`,
         });
       }
 
       if (groupsCount >= workspace.groupsLimit) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "exceeded_limit",
           message: exceededLimitError({
             plan: workspace.plan,

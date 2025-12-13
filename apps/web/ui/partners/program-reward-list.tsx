@@ -1,8 +1,8 @@
 import { constructRewardAmount } from "@/lib/api/sales/construct-reward-amount";
 import { getRewardAmount } from "@/lib/partners/get-reward-amount";
 import { DiscountProps, RewardProps } from "@/lib/types";
-import { Gift, Icon } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Gift, Icon } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { PropsWithChildren } from "react";
 import { REWARD_EVENTS } from "./constants";
 import { formatDiscountDescription } from "./format-discount-description";

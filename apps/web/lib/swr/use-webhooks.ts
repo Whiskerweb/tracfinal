@@ -1,5 +1,5 @@
 import { WebhookProps } from "@/lib/types";
-import { fetcher } from "@dub/utils";
+import { fetcher } from "@traaaction/utils";
 import useSWR from "swr";
 import useWorkspace from "./use-workspace";
 

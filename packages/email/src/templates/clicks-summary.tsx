@@ -1,4 +1,4 @@
-import { DUB_WORDMARK, nFormatter, smartTruncate } from "@dub/utils";
+import { DUB_WORDMARK, nFormatter, smartTruncate } from "@traaaction/utils";
 import {
   Body,
   Column,

@@ -1,8 +1,8 @@
 "use client";
 
-import { useLocalStorage, useMediaQuery } from "@dub/ui";
-import { Gift } from "@dub/ui/icons";
-import { cn } from "@dub/utils/src";
+import { useLocalStorage, useMediaQuery } from "@traaaction/ui";
+import { Gift } from "@traaaction/ui/icons";
+import { cn } from "@traaaction/utils/src";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";

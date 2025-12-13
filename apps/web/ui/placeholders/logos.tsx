@@ -1,5 +1,5 @@
-import { ExpandingArrow } from "@dub/ui";
-import { cn, createHref, UTMTags } from "@dub/utils";
+import { ExpandingArrow } from "@traaaction/ui";
+import { cn, createHref, UTMTags } from "@traaaction/utils";
 import Link from "next/link";
 
 const logos = [

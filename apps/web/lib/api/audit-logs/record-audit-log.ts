@@ -1,6 +1,6 @@
 import { getIP } from "@/lib/api/utils/get-ip";
 import { tb } from "@/lib/tinybird";
-import { log } from "@dub/utils";
+import { log } from "@traaaction/utils";
 import { ipAddress as getIPAddress } from "@vercel/functions";
 import { headers } from "next/headers";
 import { z } from "zod";
@@ -73,7 +73,7 @@ export const recordAuditLog = async (data: AuditLogInput | AuditLogInput[]) => {
 };
 
 const recordAuditLogTB = tb.buildIngestEndpoint({
-  datasource: "dub_audit_logs",
+  datasource: "traaaction_audit_logs",
   event: auditLogSchemaTB,
   wait: true,
 });

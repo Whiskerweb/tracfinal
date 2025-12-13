@@ -1,6 +1,6 @@
 import { qstash } from "@/lib/cron";
-import { prisma } from "@dub/prisma";
-import { APP_DOMAIN_WITH_NGROK } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { APP_DOMAIN_WITH_NGROK } from "@traaaction/utils";
 import { Bounty } from "@prisma/client";
 import { getBountiesByGroups } from "./get-bounties-by-groups";
 

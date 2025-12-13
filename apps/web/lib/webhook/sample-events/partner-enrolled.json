@@ -1,4 +1,4 @@
-{
+﻿{
   "id": "pn_1K9BZE1K285BSTX4W6MPKXJFZ",
   "name": "Matthew Hayden",
   "email": "matthew@example.com",
@@ -30,10 +30,10 @@
   "links": [
     {
       "id": "link_5myDHLqhIQvUmUPjchVygF9R",
-      "domain": "refer.dub.co",
+      "domain": "refer.traaaction.com",
       "key": "track-test",
-      "shortLink": "https://refer.dub.co/track-test",
-      "url": "https://refer.dub.co",
+      "shortLink": "https://refer.traaaction.com/track-test",
+      "url": "https://refer.traaaction.com",
       "clicks": 100,
       "leads": 70,
       "sales": 25,

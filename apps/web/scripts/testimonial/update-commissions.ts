@@ -1,7 +1,7 @@
 import { serializeReward } from "@/lib/api/partners/serialize-reward";
 import { calculateSaleEarnings } from "@/lib/api/sales/calculate-sale-earnings";
-import { prisma } from "@dub/prisma";
-import { Prisma } from "@dub/prisma/client";
+import { prisma } from "@traaaction/prisma";
+import { Prisma } from "@traaaction/prisma/client";
 import "dotenv-flow/config";
 
 // update commissions for a program

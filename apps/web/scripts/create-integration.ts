@@ -1,6 +1,6 @@
-import { createId } from "@/lib/api/create-id";
-import { prisma } from "@dub/prisma";
-import { DUB_WORKSPACE_ID } from "@dub/utils";
+﻿import { createId } from "@/lib/api/create-id";
+import { prisma } from "@traaaction/prisma";
+import { DUB_WORKSPACE_ID } from "@traaaction/utils";
 import "dotenv-flow/config";
 
 async function main() {
@@ -11,7 +11,7 @@ async function main() {
       slug: "hubspot",
       description: "Hubspot",
       developer: "Dub",
-      website: "https://dub.co",
+      website: "https://traaaction.com",
       verified: true,
       projectId: DUB_WORKSPACE_ID,
       category: "",

@@ -181,7 +181,7 @@ Monitoring: Axiom + Sentry
   copy dist\script.js ..\..\apps\web\public\analytics.js
   ```
 
-- [ ] **Fixer @dub/utils** pour lancer Next.js
+- [ ] **Fixer @traaaction/utils** pour lancer Next.js
   ```powershell
   cd packages\utils
   pnpm build
@@ -372,7 +372,7 @@ npx serve -p 3000
 
 ### Court terme (Quand prêt)
 
-1. **Fixer @dub/utils** pour lancer Next.js
+1. **Fixer @traaaction/utils** pour lancer Next.js
    ```powershell
    cd packages\utils
    pnpm build

@@ -1,10 +1,10 @@
-import useProgram from "@/lib/swr/use-program";
+﻿import useProgram from "@/lib/swr/use-program";
 import useWorkspace from "@/lib/swr/use-workspace";
 import {
   exportApplicationColumns,
   exportApplicationsColumnsDefault,
 } from "@/lib/zod/schemas/partners";
-import { Button, Checkbox, Modal, useRouterStuff } from "@dub/ui";
+import { Button, Checkbox, Modal, useRouterStuff } from "@traaaction/ui";
 import {
   Dispatch,
   SetStateAction,
@@ -75,7 +75,7 @@ function ExportApplicationsModal({
       const a = document.createElement("a");
 
       a.href = url;
-      a.download = `Dub Applications Export - ${new Date().toISOString()}.csv`;
+      a.download = `Traaaction Applications Export - ${new Date().toISOString()}.csv`;
       a.click();
 
       toast.success("Exported successfully");

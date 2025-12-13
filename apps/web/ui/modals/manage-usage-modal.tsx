@@ -1,12 +1,12 @@
-import useWorkspace from "@/lib/swr/use-workspace";
-import { CursorRays, Hyperlink, Modal, Slider, ToggleGroup } from "@dub/ui";
+﻿import useWorkspace from "@/lib/swr/use-workspace";
+import { CursorRays, Hyperlink, Modal, Slider, ToggleGroup } from "@traaaction/ui";
 import {
   ENTERPRISE_PLAN,
   SELF_SERVE_PAID_PLANS,
   cn,
   getSuggestedPlan,
   isDowngradePlan,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import NumberFlow from "@number-flow/react";
 import Link from "next/link";
 import {
@@ -156,7 +156,7 @@ function ManageUsageModalContent({ type }: ManageUsageModalProps) {
 
             {suggestedPlan.name === "Enterprise" ? (
               <Link
-                href="https://dub.co/contact/sales"
+                href="https://traaaction.com/contact/sales"
                 target="_blank"
                 className={cn(
                   "flex h-8 w-full items-center justify-center rounded-lg text-center text-sm transition-all duration-200 ease-in-out",

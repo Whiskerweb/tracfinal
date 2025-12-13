@@ -1,5 +1,5 @@
 import { LinkFormData } from "@/ui/links/link-builder/link-builder-provider";
-import { Button, Modal } from "@dub/ui";
+import { Button, Modal } from "@traaaction/ui";
 import {
   Dispatch,
   SetStateAction,

@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
 import { WorkspaceSelector } from "@/ui/workspaces/workspace-selector";
-import { Button } from "@dub/ui";
+import { Button } from "@traaaction/ui";
 import { useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -67,7 +67,7 @@ export default function UpdateDefaultWorkspace() {
 
       <div className="flex items-center justify-between space-x-4 rounded-b-lg border-t border-neutral-200 bg-neutral-50 p-3 sm:px-10">
         <a
-          href="https://dub.co/help/article/how-to-change-default-workspace"
+          href="https://traaaction.com/help/article/how-to-change-default-workspace"
           target="_blank"
           className="text-sm text-neutral-500 underline underline-offset-4 hover:text-neutral-700"
         >

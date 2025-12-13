@@ -1,6 +1,6 @@
-"use server";
+﻿"use server";
 
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import FirecrawlApp from "@mendable/firecrawl-js";
 import z from "../zod";
 import { authActionClient } from "./safe-action";
@@ -44,7 +44,7 @@ export const verifyWorkspaceSetup = authActionClient
     }
 
     // const siteUrl = domain.slug;
-    const siteUrl = "https://dub.co/home";
+    const siteUrl = "https://traaaction.com/home";
 
     const hostnames = (workspace.allowedHostnames as string[]) || [];
 

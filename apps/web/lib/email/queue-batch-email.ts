@@ -1,6 +1,6 @@
 import { qstash } from "@/lib/cron";
-import { ResendEmailOptions } from "@dub/email/resend/types";
-import { APP_DOMAIN_WITH_NGROK, chunk, log } from "@dub/utils";
+import { ResendEmailOptions } from "@traaaction/email/resend/types";
+import { APP_DOMAIN_WITH_NGROK, chunk, log } from "@traaaction/utils";
 import { EMAIL_TEMPLATES_MAP } from "./email-templates-map";
 
 type QueueBatchProps<TTemplate extends (props: any) => any> =

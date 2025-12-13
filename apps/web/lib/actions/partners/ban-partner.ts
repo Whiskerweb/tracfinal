@@ -1,14 +1,14 @@
-"use server";
+﻿"use server";
 
 import { recordAuditLog } from "@/lib/api/audit-logs/record-audit-log";
-import { DubApiError } from "@/lib/api/errors";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { getProgramEnrollmentOrThrow } from "@/lib/api/programs/get-program-enrollment-or-throw";
 import { qstash } from "@/lib/cron";
 import { UserProps, WorkspaceProps } from "@/lib/types";
 import { banPartnerSchema } from "@/lib/zod/schemas/partners";
-import { prisma } from "@dub/prisma";
-import { APP_DOMAIN_WITH_NGROK } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { APP_DOMAIN_WITH_NGROK } from "@traaaction/utils";
 import { PartnerBannedReason, ProgramEnrollmentStatus } from "@prisma/client";
 import { waitUntil } from "@vercel/functions";
 import { authActionClient } from "../safe-action";
@@ -54,7 +54,7 @@ export const banPartner = async ({
   });
 
   if (programEnrollment.status === "banned") {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message: "This partner is already banned from your program.",
     });

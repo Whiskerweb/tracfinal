@@ -9,8 +9,8 @@ import {
   Popover,
   useCurrentSubdomain,
   User,
-} from "@dub/ui";
-import { APP_DOMAIN, cn, PARTNERS_DOMAIN } from "@dub/utils";
+} from "@traaaction/ui";
+import { APP_DOMAIN, cn, PARTNERS_DOMAIN } from "@traaaction/utils";
 import { LogOut } from "lucide-react";
 import { signOut, useSession } from "next-auth/react";
 import Link from "next/link";

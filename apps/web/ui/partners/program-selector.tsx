@@ -1,7 +1,7 @@
 import useProgramEnrollments from "@/lib/swr/use-program-enrollments";
 import { partnerProfileProgramsQuerySchema } from "@/lib/zod/schemas/partner-profile";
-import { Combobox, ComboboxProps } from "@dub/ui";
-import { cn, OG_AVATAR_URL } from "@dub/utils";
+import { Combobox, ComboboxProps } from "@traaaction/ui";
+import { cn, OG_AVATAR_URL } from "@traaaction/utils";
 import { useMemo, useState } from "react";
 import { z } from "zod";
 

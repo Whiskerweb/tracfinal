@@ -1,5 +1,5 @@
-import { Button } from "@dub/ui";
-import { Download } from "@dub/ui/icons";
+﻿import { Button } from "@traaaction/ui";
+import { Download } from "@traaaction/ui/icons";
 import { Dispatch, SetStateAction, useContext, useState } from "react";
 import { toast } from "sonner";
 import { AnalyticsContext } from "./analytics-provider";
@@ -31,7 +31,7 @@ export function AnalyticsExportButton({
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `Dub Analytics Export - ${new Date().toISOString()}.zip`;
+      a.download = `Traaaction Analytics Export - ${new Date().toISOString()}.zip`;
       a.click();
     } catch (error) {
       throw new Error(error);

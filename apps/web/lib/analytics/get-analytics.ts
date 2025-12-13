@@ -1,7 +1,7 @@
 import { combineTagIds } from "@/lib/api/tags/combine-tag-ids";
 import { tb } from "@/lib/tinybird";
-import { prisma } from "@dub/prisma";
-import { linkConstructor, punyEncode } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { linkConstructor, punyEncode } from "@traaaction/utils";
 import { FolderAccessLevel } from "@prisma/client";
 import { decodeKeyIfCaseSensitive } from "../api/links/case-sensitivity";
 import { conn } from "../planetscale";

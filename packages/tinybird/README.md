@@ -1,11 +1,11 @@
-# Dub Tinybird Setup
+# Traaaction Tinybird Setup
 
 ```bash
 ├── datasources
-│   └── dub_click_events.datasource
-│   └── dub_click_events_mv.datasource
-│   └── dub_links_metadata.datasource
-│   └── dub_links_metadata_latest.datasource
+│   └── traaaction_click_events.datasource
+│   └── traaaction_click_events_mv.datasource
+│   └── traaaction_links_metadata.datasource
+│   └── traaaction_links_metadata_latest.datasource
 ├── endpoints
 │   ├── browser.pipe
 │   ├── city.pipe
@@ -18,6 +18,6 @@
 │   └── top_links.pipe
 │   └── top_urls.pipe
 ├── pipes
-│   ├── dub_click_events_pipe.pipe
-│   ├── dub_links_metadata_pipe.pipe
+│   ├── traaaction_click_events_pipe.pipe
+│   ├── traaaction_links_metadata_pipe.pipe
 ```

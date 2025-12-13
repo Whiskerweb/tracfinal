@@ -1,4 +1,4 @@
-import { LinkFormData } from "@/ui/links/link-builder/link-builder-provider";
+﻿import { LinkFormData } from "@/ui/links/link-builder/link-builder-provider";
 import { useLinkBuilderKeyboardShortcut } from "@/ui/links/link-builder/use-link-builder-keyboard-shortcut";
 import { ProBadgeTooltip } from "@/ui/shared/pro-badge-tooltip";
 import {
@@ -8,9 +8,9 @@ import {
   SmartDateTimePicker,
   Tooltip,
   useMediaQuery,
-} from "@dub/ui";
-import { CircleHalfDottedClock } from "@dub/ui/icons";
-import { cn, formatDateTime } from "@dub/utils";
+} from "@traaaction/ui";
+import { CircleHalfDottedClock } from "@traaaction/ui/icons";
+import { cn, formatDateTime } from "@traaaction/utils";
 import {
   Dispatch,
   SetStateAction,
@@ -91,7 +91,7 @@ function ExpirationModal({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <h3 className="text-lg font-medium">Link Expiration</h3>
-            <ProBadgeTooltip content="Set an expiration date for your links – after which it won't be accessible. [Learn more.](https://dub.co/help/article/link-expiration)" />
+            <ProBadgeTooltip content="Set an expiration date for your links – after which it won't be accessible. [Learn more.](https://traaaction.com/help/article/link-expiration)" />
           </div>
           <div className="max-md:hidden">
             <Tooltip
@@ -132,7 +132,7 @@ function ExpirationModal({
             >
               Expiration URL
             </label>
-            <InfoTooltip content="Redirect users to a specific URL when the link has expired. [Learn more.](https://dub.co/help/article/link-expiration#setting-a-custom-expiration-url)" />
+            <InfoTooltip content="Redirect users to a specific URL when the link has expired. [Learn more.](https://traaaction.com/help/article/link-expiration#setting-a-custom-expiration-url)" />
           </div>
           <div className="mt-2 rounded-md shadow-sm">
             <input
@@ -151,7 +151,7 @@ function ExpirationModal({
         </div>
 
         <a
-          href="https://dub.co/help/article/link-expiration#setting-a-default-expiration-url-for-all-links-under-a-domain"
+          href="https://traaaction.com/help/article/link-expiration#setting-a-default-expiration-url-for-all-links-under-a-domain"
           target="_blank"
           className="group mt-2 flex items-center text-xs text-neutral-500 hover:text-neutral-700"
         >

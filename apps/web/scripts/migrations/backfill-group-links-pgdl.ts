@@ -1,6 +1,6 @@
 import { ProcessedLinkProps } from "@/lib/types";
-import { prisma } from "@dub/prisma";
-import { normalizeUrl } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { normalizeUrl } from "@traaaction/utils";
 import "dotenv-flow/config";
 import { bulkCreateLinks } from "../../lib/api/links";
 import { derivePartnerLinkKey } from "../../lib/api/partners/generate-partner-link";

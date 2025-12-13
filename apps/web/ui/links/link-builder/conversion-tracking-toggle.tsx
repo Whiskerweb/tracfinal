@@ -1,4 +1,4 @@
-import useWorkspace from "@/lib/swr/use-workspace";
+﻿import useWorkspace from "@/lib/swr/use-workspace";
 import { LinkFormData } from "@/ui/links/link-builder/link-builder-provider";
 import {
   CrownSmall,
@@ -6,7 +6,7 @@ import {
   InfoTooltip,
   Switch,
   TooltipContent,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import { memo } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 import { useLinkBuilderKeyboardShortcut } from "./use-link-builder-keyboard-shortcut";
@@ -63,7 +63,7 @@ export const ConversionTrackingToggle = memo(() => {
             <TooltipContent
               title="Conversion tracking is only available on Business plans and above."
               cta="Upgrade to Business"
-              href={slug ? `/${slug}/upgrade` : "https://dub.co/pricing"}
+              href={slug ? `/${slug}/upgrade` : "https://traaaction.com/pricing"}
               target="_blank"
             />
           )

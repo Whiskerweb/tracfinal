@@ -3,7 +3,7 @@ import {
   isValidDomainFormat,
 } from "@/lib/api/domains/is-valid-domain";
 import z from "@/lib/zod";
-import { EmailDomainStatus } from "@dub/prisma/client";
+import { EmailDomainStatus } from "@traaaction/prisma/client";
 
 export const EmailDomainSchema = z.object({
   id: z.string(),

@@ -8,8 +8,8 @@ import {
   DiamondTurnRight,
   Tooltip,
   UTM_PARAMETERS,
-} from "@dub/ui";
-import { fetcher, getParamsFromURL } from "@dub/utils";
+} from "@traaaction/ui";
+import { fetcher, getParamsFromURL } from "@traaaction/utils";
 import { useRouter } from "next/navigation";
 import { Fragment } from "react";
 import { useFormContext } from "react-hook-form";

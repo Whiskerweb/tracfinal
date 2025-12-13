@@ -1,16 +1,16 @@
-"use client";
+﻿"use client";
 
 import useWorkspace from "@/lib/swr/use-workspace";
 import ManageSubscriptionButton from "@/ui/workspaces/manage-subscription-button";
-import { AnimatedSizeContainer, buttonVariants, Icon } from "@dub/ui";
-import { CursorRays, Hyperlink } from "@dub/ui/icons";
+import { AnimatedSizeContainer, buttonVariants, Icon } from "@traaaction/ui";
+import { CursorRays, Hyperlink } from "@traaaction/ui/icons";
 import {
   cn,
   getFirstAndLastDay,
   getNextPlan,
   INFINITY_NUMBER,
   nFormatter,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import NumberFlow from "@number-flow/react";
 import { ChevronRight } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -116,7 +116,7 @@ function UsageInner() {
                 )}
               >
                 {paymentFailedAt
-                  ? "Your last payment failed. Please update your payment method to continue using Dub."
+                  ? "Your last payment failed. Please update your payment method to continue using Traaaction."
                   : `Usage will reset ${billingEnd}`}
               </p>
             )}
@@ -148,7 +148,7 @@ function UsageInner() {
                 setHovered(false);
               }}
             >
-              {plan === "free" ? "Get Dub Pro" : "Upgrade plan"}
+              {plan === "free" ? "Get Traaaction Pro" : "Upgrade plan"}
             </Link>
           ) : null}
         </div>

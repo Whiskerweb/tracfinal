@@ -1,6 +1,6 @@
 import { generateRandomName } from "@/lib/names";
-import { ChartActivity2 } from "@dub/ui";
-import { cn, OG_AVATAR_URL } from "@dub/utils";
+import { ChartActivity2 } from "@traaaction/ui";
+import { cn, OG_AVATAR_URL } from "@traaaction/utils";
 import Link from "next/link";
 import React, { ComponentProps } from "react";
 

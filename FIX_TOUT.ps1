@@ -90,10 +90,10 @@ Write-Host "      ✅ SDK prêt pour déploiement" -ForegroundColor Green
 Write-Host ""
 
 # ============================================================================
-# ÉTAPE 3: Rebuild @dub/utils (1 min)
+# ÉTAPE 3: Rebuild @traaaction/utils (1 min)
 # ============================================================================
 
-Write-Host "[3/4] 🛠️  Rebuild @dub/utils..." -ForegroundColor Yellow
+Write-Host "[3/4] 🛠️  Rebuild @traaaction/utils..." -ForegroundColor Yellow
 Write-Host "      (fix erreur Module not found)" -ForegroundColor Gray
 Write-Host ""
 
@@ -116,14 +116,14 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Write-Host ""
-Write-Host "      ✅ @dub/utils rebuilt avec succès" -ForegroundColor Green
+Write-Host "      ✅ @traaaction/utils rebuilt avec succès" -ForegroundColor Green
 Write-Host ""
 
 # ============================================================================
-# ÉTAPE 4: Rebuild @dub/ui (1 min)
+# ÉTAPE 4: Rebuild @traaaction/ui (1 min)
 # ============================================================================
 
-Write-Host "[4/4] 🎨 Rebuild @dub/ui..." -ForegroundColor Yellow
+Write-Host "[4/4] 🎨 Rebuild @traaaction/ui..." -ForegroundColor Yellow
 Write-Host ""
 
 Set-Location "$ROOT\packages\ui"
@@ -145,7 +145,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Write-Host ""
-Write-Host "      ✅ @dub/ui rebuilt avec succès" -ForegroundColor Green
+Write-Host "      ✅ @traaaction/ui rebuilt avec succès" -ForegroundColor Green
 Write-Host ""
 
 # ============================================================================
@@ -160,8 +160,8 @@ Write-Host ""
 
 Write-Host "Packages rebuilt:" -ForegroundColor White
 Write-Host "  ✓ @traaaction/analytics (avec publishableKey)" -ForegroundColor Green
-Write-Host "  ✓ @dub/utils" -ForegroundColor Green
-Write-Host "  ✓ @dub/ui" -ForegroundColor Green
+Write-Host "  ✓ @traaaction/utils" -ForegroundColor Green
+Write-Host "  ✓ @traaaction/ui" -ForegroundColor Green
 Write-Host "  ✓ analytics.js copié vers public/" -ForegroundColor Green
 Write-Host ""
 

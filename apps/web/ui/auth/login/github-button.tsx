@@ -1,4 +1,4 @@
-import { Button, Github } from "@dub/ui";
+import { Button, Github } from "@traaaction/ui";
 import { signIn } from "next-auth/react";
 import { useSearchParams } from "next/navigation";
 import { useContext } from "react";

@@ -1,8 +1,8 @@
 import { mutatePrefix } from "@/lib/swr/mutate";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { LinkProps } from "@/lib/types";
-import { Button, Modal, useToastWithUndo } from "@dub/ui";
-import { capitalize, pluralize } from "@dub/utils";
+import { Button, Modal, useToastWithUndo } from "@traaaction/ui";
+import { capitalize, pluralize } from "@traaaction/utils";
 import {
   Dispatch,
   MouseEvent,

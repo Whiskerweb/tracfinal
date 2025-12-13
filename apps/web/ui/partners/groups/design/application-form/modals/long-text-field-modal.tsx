@@ -1,8 +1,8 @@
 "use client";
 
 import { programApplicationFormLongTextFieldSchema } from "@/lib/zod/schemas/program-application-form";
-import { Button, Modal, Switch, useMediaQuery } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Button, Modal, Switch, useMediaQuery } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { motion } from "motion/react";
 import { Dispatch, SetStateAction, useId } from "react";
 import { Controller, useForm } from "react-hook-form";

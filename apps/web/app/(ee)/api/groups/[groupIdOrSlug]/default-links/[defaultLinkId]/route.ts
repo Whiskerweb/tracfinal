@@ -1,6 +1,6 @@
-import { getDomainOrThrow } from "@/lib/api/domains/get-domain-or-throw";
+﻿import { getDomainOrThrow } from "@/lib/api/domains/get-domain-or-throw";
 import { queueDomainUpdate } from "@/lib/api/domains/queue-domain-update";
-import { DubApiError } from "@/lib/api/errors";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { parseRequestBody } from "@/lib/api/utils";
 import { extractUtmParams } from "@/lib/api/utm/extract-utm-params";
@@ -10,8 +10,8 @@ import {
   createOrUpdateDefaultLinkSchema,
   PartnerGroupDefaultLinkSchema,
 } from "@/lib/zod/schemas/groups";
-import { prisma } from "@dub/prisma";
-import { APP_DOMAIN_WITH_NGROK, constructURLFromUTMParams } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { APP_DOMAIN_WITH_NGROK, constructURLFromUTMParams } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
@@ -63,7 +63,7 @@ export const PATCH = withWorkspace(
     ]);
 
     if (group.partnerGroupDefaultLinks.length === 0) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: `Default link ${params.defaultLinkId} not found for this group.`,
       });
@@ -138,13 +138,13 @@ export const PATCH = withWorkspace(
       );
     } catch (error) {
       if (error.code === "P2002") {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "conflict",
           message: "A default link with this URL already exists.",
         });
       }
 
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "unprocessable_entity",
         message: error.message,
       });
@@ -194,7 +194,7 @@ export const DELETE = withWorkspace(
     });
 
     if (group.partnerGroupDefaultLinks.length === 0) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: `Default link ${params.defaultLinkId} not found for this group.`,
       });

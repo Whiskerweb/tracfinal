@@ -1,4 +1,4 @@
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { SVGProps, useEffect, useRef } from "react";
 
 const SCALES = [0.3, 1.5, 1.75, 0.75];

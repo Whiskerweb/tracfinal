@@ -40,9 +40,9 @@ Write-Host ""
 Write-Host "⚠️  CHECKLIST:" -ForegroundColor Yellow
 Write-Host "   [ ] Next.js compile sans erreur" -ForegroundColor White
 Write-Host "   [ ] http://localhost:8888 accessible" -ForegroundColor White
-Write-Host "   [ ] Pas d'erreur '@dub/utils' dans console" -ForegroundColor White
+Write-Host "   [ ] Pas d'erreur '@traaaction/utils' dans console" -ForegroundColor White
 Write-Host ""
-Write-Host "Si ERREUR '@dub/utils', relancer FIX_TOUT.ps1" -ForegroundColor Gray
+Write-Host "Si ERREUR '@traaaction/utils', relancer FIX_TOUT.ps1" -ForegroundColor Gray
 Write-Host ""
 
 # Démarrer Next.js

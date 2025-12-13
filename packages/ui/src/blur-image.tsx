@@ -1,4 +1,4 @@
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import Image, { ImageProps } from "next/image";
 import { memo, useEffect, useState } from "react";
 

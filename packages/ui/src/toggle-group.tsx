@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { LayoutGroup, motion } from "motion/react";
 import Link from "next/link";
 import { useId } from "react";

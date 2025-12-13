@@ -15,8 +15,8 @@ import {
   updateCampaignSchema,
 } from "@/lib/zod/schemas/campaigns";
 import { WORKFLOW_ATTRIBUTE_TRIGGER } from "@/lib/zod/schemas/workflows";
-import { prisma } from "@dub/prisma";
-import { arrayEqual } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { arrayEqual } from "@traaaction/utils";
 import { PartnerGroup } from "@prisma/client";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";

@@ -1,6 +1,6 @@
 import { PartnerProps, ProgramProps } from "@/lib/types";
-import { prisma } from "@dub/prisma";
-import { FraudEvent } from "@dub/prisma/client";
+import { prisma } from "@traaaction/prisma";
+import { FraudEvent } from "@traaaction/prisma/client";
 import { FRAUD_RULES_BY_SCOPE } from "./constants";
 import { createFraudEvents } from "./create-fraud-events";
 

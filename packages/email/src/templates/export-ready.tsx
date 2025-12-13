@@ -1,4 +1,4 @@
-import { DUB_WORDMARK, pluralize } from "@dub/utils";
+import { DUB_WORDMARK, pluralize } from "@traaaction/utils";
 import {
   Body,
   Container,

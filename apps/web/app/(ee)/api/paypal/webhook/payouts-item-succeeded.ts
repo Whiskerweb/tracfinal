@@ -1,4 +1,4 @@
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { payoutsItemSchema } from "./utils";
 
 export async function payoutsItemSucceeded(event: any) {

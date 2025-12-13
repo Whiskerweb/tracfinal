@@ -7,8 +7,8 @@ import {
   PROSE_STYLES,
   Tooltip,
   useMediaQuery,
-} from "@dub/ui";
-import { OG_AVATAR_URL, cn, formatDate } from "@dub/utils";
+} from "@traaaction/ui";
+import { OG_AVATAR_URL, cn, formatDate } from "@traaaction/utils";
 import { ChevronRight } from "lucide-react";
 import { Fragment, useMemo, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";

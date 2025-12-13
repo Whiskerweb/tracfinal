@@ -6,8 +6,8 @@ import {
   PreferredEarningStructure,
   ProgramEnrollmentStatus,
   SalesChannel,
-} from "@dub/prisma/client";
-import { COUNTRY_CODES, GOOGLE_FAVICON_URL } from "@dub/utils";
+} from "@traaaction/prisma/client";
+import { COUNTRY_CODES, GOOGLE_FAVICON_URL } from "@traaaction/utils";
 import { z } from "zod";
 import { analyticsQuerySchema } from "./analytics";
 import { analyticsResponse } from "./analytics-response";

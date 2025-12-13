@@ -1,6 +1,6 @@
 import { mutatePrefix } from "@/lib/swr/mutate";
 import { UpgradeRequiredToast } from "@/ui/shared/upgrade-required-toast";
-import { Button, useCopyToClipboard } from "@dub/ui";
+import { Button, useCopyToClipboard } from "@traaaction/ui";
 import { useRouter } from "next/navigation";
 import posthog from "posthog-js";
 import { useCallback } from "react";

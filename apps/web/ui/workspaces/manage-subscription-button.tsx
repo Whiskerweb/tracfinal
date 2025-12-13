@@ -1,8 +1,8 @@
 "use client";
 
 import useWorkspace from "@/lib/swr/use-workspace";
-import { Button, ButtonProps } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Button, ButtonProps } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";

@@ -1,5 +1,5 @@
-import { normalizeWorkspaceId } from "@/lib/api/workspaces/workspace-id";
-import { Link } from "@dub/prisma/client";
+﻿import { normalizeWorkspaceId } from "@/lib/api/workspaces/workspace-id";
+import { Link } from "@traaaction/prisma/client";
 import { afterAll, describe, expect, test } from "vitest";
 import { randomId } from "../utils/helpers";
 import { IntegrationHarness } from "../utils/integration";
@@ -36,7 +36,7 @@ describe.sequential("PUT /links/upsert", async () => {
       projectId,
       workspaceId,
       shortLink: `https://${domain}/${createdLink.key}`,
-      qrCode: `https://api.dub.co/qr?url=https://${domain}/${createdLink.key}?qr=1`,
+      qrCode: `https://api.traaaction.com/qr?url=https://${domain}/${createdLink.key}?qr=1`,
     });
   });
 
@@ -55,7 +55,7 @@ describe.sequential("PUT /links/upsert", async () => {
       workspaceId,
       comments: "Updated comment",
       shortLink: `https://${domain}/${createdLink.key}`,
-      qrCode: `https://api.dub.co/qr?url=https://${domain}/${createdLink.key}?qr=1`,
+      qrCode: `https://api.traaaction.com/qr?url=https://${domain}/${createdLink.key}?qr=1`,
     });
   });
 });

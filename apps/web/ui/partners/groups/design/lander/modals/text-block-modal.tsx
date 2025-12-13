@@ -7,8 +7,8 @@ import {
   Modal,
   useEnterSubmit,
   useMediaQuery,
-} from "@dub/ui";
-import { cn } from "@dub/utils";
+} from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { Dispatch, SetStateAction, useId } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";

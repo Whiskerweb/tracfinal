@@ -1,4 +1,4 @@
-import { capitalize, currencyFormatter } from "@dub/utils";
+import { capitalize, currencyFormatter } from "@traaaction/utils";
 import { PlanProps } from "./types";
 
 export const exceededLimitError = ({

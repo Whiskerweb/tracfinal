@@ -1,5 +1,5 @@
-import { Link } from "@dub/prisma/client";
-import { nanoid } from "@dub/utils";
+﻿import { Link } from "@traaaction/prisma/client";
+import { nanoid } from "@traaaction/utils";
 import { randomId } from "tests/utils/helpers";
 import { afterAll, describe, expect, test } from "vitest";
 import { IntegrationHarness } from "../utils/integration";
@@ -54,7 +54,7 @@ describe.sequential("PUT /partners/links/upsert", async () => {
       updatedAt: expect.any(String),
       key,
       shortLink: `https://${E2E_PROGRAM.domain}/${key}`,
-      qrCode: `https://api.dub.co/qr?url=https://${E2E_PROGRAM.domain}/${key}?qr=1`,
+      qrCode: `https://api.traaaction.com/qr?url=https://${E2E_PROGRAM.domain}/${key}?qr=1`,
     });
   });
 });

@@ -1,11 +1,11 @@
-import {
+﻿import {
   LOCALHOST_GEO_DATA,
   LOCALHOST_IP,
   capitalize,
   fetchWithRetry,
   getDomainWithoutWWW,
-} from "@dub/utils";
-import { EU_COUNTRY_CODES } from "@dub/utils/src/constants/countries";
+} from "@traaaction/utils";
+import { EU_COUNTRY_CODES } from "@traaaction/utils/src/constants/countries";
 import { geolocation, ipAddress, waitUntil } from "@vercel/functions";
 import { userAgent } from "next/server";
 import { recordClickCache } from "../api/links/record-click-cache";
@@ -175,7 +175,7 @@ export async function recordClick({
     (async () => {
       const response = await Promise.allSettled([
         fetchWithRetry(
-          `${process.env.TINYBIRD_API_URL}/v0/events?name=dub_click_events&wait=true`,
+          `${process.env.TINYBIRD_API_URL}/v0/events?name=traaaction_click_events&wait=true`,
           {
             method: "POST",
             headers: {

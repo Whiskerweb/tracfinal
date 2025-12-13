@@ -1,10 +1,10 @@
-import {
+﻿import {
   getHostnameFromRequest,
   verifyAnalyticsAllowedHostnames,
 } from "@/lib/analytics/verify-analytics-allowed-hostnames";
 import { trackLead } from "@/lib/api/conversions/track-lead";
 import { COMMON_CORS_HEADERS } from "@/lib/api/cors";
-import { DubApiError } from "@/lib/api/errors";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { parseRequestBody } from "@/lib/api/utils";
 import { withPublishableKey } from "@/lib/auth/publishable-key";
 import { trackLeadRequestSchema } from "@/lib/zod/schemas/leads";
@@ -21,7 +21,7 @@ export const POST = withPublishableKey(
     });
 
     if (!allowRequest) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
         message: `Request origin '${getHostnameFromRequest(req)}' is not included in the allowed hostnames for this workspace. Update your allowed hostnames in workspace settings.`,
       });

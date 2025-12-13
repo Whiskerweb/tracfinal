@@ -1,4 +1,4 @@
-import { currencyFormatter, nFormatter, pluralize } from "@dub/utils";
+import { currencyFormatter, nFormatter, pluralize } from "@traaaction/utils";
 import {
   Body,
   Container,

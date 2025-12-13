@@ -2,8 +2,8 @@
 
 import { isGenericEmail } from "@/lib/is-generic-email";
 import { AlertCircleFill } from "@/ui/shared/icons";
-import { Button, buttonVariants, FileUpload, useMediaQuery } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Button, buttonVariants, FileUpload, useMediaQuery } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import slugify from "@sindresorhus/slugify";
 import { useSession } from "next-auth/react";
 import { usePlausible } from "next-plausible";

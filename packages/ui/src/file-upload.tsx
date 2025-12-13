@@ -1,4 +1,4 @@
-import { cn, resizeImage } from "@dub/utils";
+import { cn, resizeImage } from "@traaaction/utils";
 import { VariantProps, cva } from "class-variance-authority";
 import { DragEvent, ReactNode, useState } from "react";
 import { toast } from "sonner";

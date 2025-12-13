@@ -1,13 +1,13 @@
-import { ErrorCodes } from "@/lib/api/errors";
+﻿import { ErrorCodes } from "@/lib/api/errors";
 import {
   CreatePartnerProps,
   ProcessedLinkProps,
   ProgramProps,
   WorkspaceProps,
 } from "@/lib/types";
-import { nanoid } from "@dub/utils";
+import { nanoid } from "@traaaction/utils";
 import slugify from "@sindresorhus/slugify";
-import { DubApiError } from "../errors";
+import { TraaactionApiError } from "../errors";
 import { processLink } from "../links/process-link";
 
 interface GeneratePartnerLinkInput {
@@ -84,7 +84,7 @@ export const generatePartnerLink = async ({
   if (error != null) {
     console.error("Error generating partner link", error);
 
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: code as ErrorCodes,
       message: error,
     });

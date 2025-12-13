@@ -1,10 +1,10 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { validateScopesForRole } from "@/lib/api/tokens/scopes";
 import { parseRequestBody } from "@/lib/api/utils";
 import { withWorkspace } from "@/lib/auth";
 import { tokenCache } from "@/lib/auth/token-cache";
 import { tokenSchema, updateTokenSchema } from "@/lib/zod/schemas/token";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
@@ -36,7 +36,7 @@ export const GET = withWorkspace(
     });
 
     if (!token) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: `Token with id ${params.id} not found.`,
       });
@@ -69,7 +69,7 @@ export const PATCH = withWorkspace(
     });
 
     if (!validateScopesForRole(scopes, role)) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "unprocessable_entity",
         message: "Some of the given scopes are not available for your role.",
       });

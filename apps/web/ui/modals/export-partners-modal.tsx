@@ -12,7 +12,7 @@ import {
   Modal,
   Switch,
   useRouterStuff,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import { useSession } from "next-auth/react";
 import {
   Dispatch,

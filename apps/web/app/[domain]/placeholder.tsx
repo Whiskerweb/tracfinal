@@ -1,11 +1,11 @@
-"use client";
+﻿"use client";
 
 import { ButtonLink } from "@/ui/placeholders/button-link";
 import { CTA } from "@/ui/placeholders/cta";
 import { FeaturesSection } from "@/ui/placeholders/features-section";
 import { Hero } from "@/ui/placeholders/hero";
-import { Logo } from "@dub/ui";
-import { cn, createHref } from "@dub/utils";
+import { Logo } from "@traaaction/ui";
+import { cn, createHref } from "@traaaction/utils";
 import { useParams } from "next/navigation";
 import { BubbleIcon } from "../../ui/placeholders/bubble-icon";
 import { BrowserGraphic } from "./browser-graphic";
@@ -34,7 +34,7 @@ export default function PlaceholderContent() {
               "animate-slide-up-fade motion-reduce:animate-fade-in [--offset:20px] [animation-duration:1s] [animation-fill-mode:both]",
             )}
           >
-            Welcome to Dub
+            Welcome to Traaaction
           </h1>
           <p
             className={cn(
@@ -42,7 +42,7 @@ export default function PlaceholderContent() {
               "animate-slide-up-fade motion-reduce:animate-fade-in [--offset:10px] [animation-delay:200ms] [animation-duration:1s] [animation-fill-mode:both]",
             )}
           >
-            This custom domain is powered by Dub &ndash; the link management
+            This custom domain is powered by Traaaction &ndash; the link management
             platform designed for modern marketing teams.
           </p>
         </div>
@@ -53,8 +53,8 @@ export default function PlaceholderContent() {
             "animate-slide-up-fade motion-reduce:animate-fade-in [--offset:5px] [animation-delay:300ms] [animation-duration:1s] [animation-fill-mode:both]",
           )}
         >
-          <ButtonLink variant="primary" href="https://app.dub.co/register">
-            Try Dub today
+          <ButtonLink variant="primary" href="https://app.traaaction.com/register">
+            Try Traaaction today
           </ButtonLink>
           <ButtonLink
             variant="secondary"

@@ -5,8 +5,8 @@ import type {
   DirectorySyncEvent,
   DirectorySyncRequest,
 } from "@boxyhq/saml-jackson";
-import { prisma } from "@dub/prisma";
-import { getSearchParams } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { getSearchParams } from "@traaaction/utils";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 

@@ -1,4 +1,4 @@
-import { DUB_WORDMARK, formatDate, OG_AVATAR_URL } from "@dub/utils";
+import { DUB_WORDMARK, formatDate, OG_AVATAR_URL } from "@traaaction/utils";
 import {
   Body,
   Column,

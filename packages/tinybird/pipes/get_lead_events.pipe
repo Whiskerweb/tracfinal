@@ -3,7 +3,7 @@ SQL >
 
     %
         SELECT *
-        FROM dub_lead_events_mv
+        FROM traaaction_lead_events_mv
         WHERE
             true
             {% if defined(customerIds) %} AND customer_id IN {{ Array(customerIds, 'String') }} {% end %}

@@ -4,7 +4,7 @@ import {
   getDomainQuerySchema,
   getUrlQuerySchema,
 } from "@/lib/zod/schemas/links";
-import { getSearchParams, isIframeable } from "@dub/utils";
+import { getSearchParams, isIframeable } from "@traaaction/utils";
 import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "edge";

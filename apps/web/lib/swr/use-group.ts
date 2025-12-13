@@ -1,4 +1,4 @@
-import { fetcher } from "@dub/utils";
+import { fetcher } from "@traaaction/utils";
 import { useParams } from "next/navigation";
 import useSWR, { SWRConfiguration } from "swr";
 import { GroupProps } from "../types";

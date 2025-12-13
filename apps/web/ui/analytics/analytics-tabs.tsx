@@ -3,8 +3,8 @@ import {
   AnalyticsSaleUnit,
   EventType,
 } from "@/lib/analytics/types";
-import { ToggleGroup } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { ToggleGroup } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import NumberFlow, { NumberFlowGroup } from "@number-flow/react";
 import { ChevronRight, Lock } from "lucide-react";
 import Link from "next/link";

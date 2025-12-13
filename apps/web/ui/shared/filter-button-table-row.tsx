@@ -1,6 +1,6 @@
-import { useRouterStuff } from "@dub/ui";
-import { FilterBars } from "@dub/ui/icons";
-import { cn } from "@dub/utils";
+import { useRouterStuff } from "@traaaction/ui";
+import { FilterBars } from "@traaaction/ui/icons";
+import { cn } from "@traaaction/utils";
 import Link from "next/link";
 
 export function FilterButtonTableRow({

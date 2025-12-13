@@ -8,8 +8,8 @@ import {
   RichTextToolbar,
   RichTextToolbarButton,
   useRichTextContext,
-} from "@dub/ui";
-import { cn } from "@dub/utils";
+} from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { useRef, useState } from "react";
 import { EmojiPicker } from "../shared/emoji-picker";
 

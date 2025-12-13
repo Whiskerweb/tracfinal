@@ -1,5 +1,5 @@
-import { Folder } from "@dub/prisma/client";
-import { Modal } from "@dub/ui";
+import { Folder } from "@traaaction/prisma/client";
+import { Modal } from "@traaaction/ui";
 import { useCallback, useMemo, useState } from "react";
 import { RenameFolderForm } from "../folders/rename-folder-form";
 

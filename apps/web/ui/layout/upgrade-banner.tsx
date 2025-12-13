@@ -1,8 +1,8 @@
-"use client";
+﻿"use client";
 
 import useWorkspace from "@/lib/swr/use-workspace";
-import { Crown } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Crown } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { useMemo } from "react";
@@ -57,7 +57,7 @@ export function UpgradeBanner() {
         ) : (
           <>
             Your last payment failed. Please update your payment method to
-            continue using Dub.
+            continue using Traaaction.
           </>
         )}
       </p>

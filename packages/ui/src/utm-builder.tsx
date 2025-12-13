@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { ReactNode, useEffect, useId, useRef, useState } from "react";
 import { useMediaQuery } from "./hooks/use-media-query";
 import {

@@ -1,7 +1,7 @@
 import { SINGULAR_ANALYTICS_ENDPOINTS } from "@/lib/analytics/constants";
 import { DeviceTabs } from "@/lib/analytics/types";
-import { useRouterStuff } from "@dub/ui";
-import { Cube, CursorRays, MobilePhone, Window } from "@dub/ui/icons";
+import { useRouterStuff } from "@traaaction/ui";
+import { Cube, CursorRays, MobilePhone, Window } from "@traaaction/ui/icons";
 import { useContext, useState } from "react";
 import { AnalyticsCard } from "./analytics-card";
 import { AnalyticsLoadingSpinner } from "./analytics-loading-spinner";

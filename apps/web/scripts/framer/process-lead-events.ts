@@ -1,7 +1,7 @@
 // @ts-nocheck
 
-import { prisma } from "@dub/prisma";
-import { chunk } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { chunk } from "@traaaction/utils";
 import "dotenv-flow/config";
 import * as fs from "fs";
 import * as Papa from "papaparse";

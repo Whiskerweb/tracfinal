@@ -52,7 +52,7 @@ L'application était très lente en développement local avec :
 ```javascript
 experimental: {
   optimizePackageImports: [
-    "@dub/email", "@dub/ui", "@dub/utils",
+    "@traaaction/email", "@traaaction/ui", "@traaaction/utils",
     "@team-plain/typescript-sdk",
     "lucide-react",              // ← NOUVEAU
     "@radix-ui/react-hover-card", // ← NOUVEAU

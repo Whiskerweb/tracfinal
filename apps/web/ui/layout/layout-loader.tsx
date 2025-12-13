@@ -1,4 +1,4 @@
-import { LoadingSpinner } from "@dub/ui";
+import { LoadingSpinner } from "@traaaction/ui";
 
 export default function LayoutLoader() {
   return (

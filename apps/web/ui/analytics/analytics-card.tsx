@@ -7,9 +7,9 @@ import {
   TabSelect,
   ToggleGroup,
   useMediaQuery,
-} from "@dub/ui";
-import { CursorRays, InvoiceDollar, UserCheck } from "@dub/ui/icons";
-import { cn } from "@dub/utils";
+} from "@traaaction/ui";
+import { CursorRays, InvoiceDollar, UserCheck } from "@traaaction/ui/icons";
+import { cn } from "@traaaction/utils";
 import { ChevronsUpDown } from "lucide-react";
 import {
   Dispatch,

@@ -1,5 +1,5 @@
-import { jackson } from "@/lib/jackson";
-import { prisma } from "@dub/prisma";
+﻿import { jackson } from "@/lib/jackson";
+import { prisma } from "@traaaction/prisma";
 import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {
@@ -28,7 +28,7 @@ export async function POST(req: Request) {
 
   const connections = await apiController.getConnections({
     tenant: workspace.id,
-    product: "Dub",
+    product: "Traaaction",
   });
 
   if (!connections || connections.length === 0) {

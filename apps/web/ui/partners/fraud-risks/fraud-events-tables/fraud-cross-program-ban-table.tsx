@@ -3,8 +3,8 @@
 import { useRawFraudEvents } from "@/lib/swr/use-raw-fraud-events";
 import { rawFraudEventSchemas } from "@/lib/zod/schemas/fraud";
 import { BAN_PARTNER_REASONS } from "@/lib/zod/schemas/partners";
-import { Table, TimestampTooltip, useTable } from "@dub/ui";
-import { formatDateTimeSmart } from "@dub/utils";
+import { Table, TimestampTooltip, useTable } from "@traaaction/ui";
+import { formatDateTimeSmart } from "@traaaction/utils";
 import { z } from "zod";
 
 type EventDataProps = z.infer<

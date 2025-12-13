@@ -1,6 +1,6 @@
 import { fraudEventCountQuerySchema } from "@/lib/zod/schemas/fraud";
-import { prisma } from "@dub/prisma";
-import { FraudRuleType, Prisma } from "@dub/prisma/client";
+import { prisma } from "@traaaction/prisma";
+import { FraudRuleType, Prisma } from "@traaaction/prisma/client";
 import { z } from "zod";
 
 type FraudEventCountFilters = z.infer<typeof fraudEventCountQuerySchema> & {

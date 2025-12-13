@@ -1,4 +1,4 @@
-import { useKeyboardShortcut } from "@dub/ui";
+import { useKeyboardShortcut } from "@traaaction/ui";
 import { useLinkBuilderContext } from "./link-builder-provider";
 
 export const useLinkBuilderKeyboardShortcut: typeof useKeyboardShortcut = (

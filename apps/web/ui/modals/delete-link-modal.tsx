@@ -1,8 +1,8 @@
 import { mutatePrefix } from "@/lib/swr/mutate";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { LinkProps } from "@/lib/types";
-import { Button, Modal, useMediaQuery } from "@dub/ui";
-import { getPrettyUrl, pluralize } from "@dub/utils";
+import { Button, Modal, useMediaQuery } from "@traaaction/ui";
+import { getPrettyUrl, pluralize } from "@traaaction/utils";
 import {
   Dispatch,
   SetStateAction,

@@ -1,7 +1,7 @@
 import { mutatePrefix } from "@/lib/swr/mutate";
 import { useApiMutation } from "@/lib/swr/use-api-mutation";
 import { EmailDomainProps } from "@/lib/types";
-import { Button, Modal, useMediaQuery } from "@dub/ui";
+import { Button, Modal, useMediaQuery } from "@traaaction/ui";
 import { FormEvent, useCallback, useMemo, useState } from "react";
 import { toast } from "sonner";
 

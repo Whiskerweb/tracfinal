@@ -1,4 +1,4 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { getPartnerForProgram } from "@/lib/api/partners/get-partner-for-program";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { withWorkspace } from "@/lib/auth";
@@ -17,7 +17,7 @@ export const GET = withWorkspace(
     });
 
     if (!partner)
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: "Partner not found.",
       });

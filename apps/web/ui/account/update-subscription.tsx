@@ -1,5 +1,5 @@
-import { Switch, useOptimisticUpdate } from "@dub/ui";
-import { APP_NAME } from "@dub/utils";
+import { Switch, useOptimisticUpdate } from "@traaaction/ui";
+import { APP_NAME } from "@traaaction/utils";
 
 export default function UpdateSubscription() {
   const { data, isLoading, update } = useOptimisticUpdate<{

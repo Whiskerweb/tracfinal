@@ -2,16 +2,16 @@ import { getAnalytics } from "@/lib/analytics/get-analytics";
 import { qstash } from "@/lib/cron";
 import { sendLimitEmail } from "@/lib/cron/send-limit-email";
 import { WorkspaceProps } from "@/lib/types";
-import { sendBatchEmail } from "@dub/email";
-import ClicksSummary from "@dub/email/templates/clicks-summary";
-import { prisma } from "@dub/prisma";
+import { sendBatchEmail } from "@traaaction/email";
+import ClicksSummary from "@traaaction/email/templates/clicks-summary";
+import { prisma } from "@traaaction/prisma";
 import {
   APP_DOMAIN_WITH_NGROK,
   capitalize,
   getAdjustedBillingCycleStart,
   getPrettyUrl,
   log,
-} from "@dub/utils";
+} from "@traaaction/utils";
 
 const limit = 100;
 

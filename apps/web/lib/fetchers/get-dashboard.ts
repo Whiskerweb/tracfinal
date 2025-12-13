@@ -1,4 +1,4 @@
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { cache } from "react";
 
 export const getDashboard = cache(async ({ id }: { id: string }) => {

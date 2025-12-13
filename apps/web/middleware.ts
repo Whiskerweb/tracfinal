@@ -14,8 +14,8 @@ import {
   APP_HOSTNAMES,
   DEFAULT_REDIRECTS,
   isValidUrl,
-} from "@dub/utils";
-import { PARTNERS_HOSTNAMES } from "@dub/utils/src/constants";
+} from "@traaaction/utils";
+import { PARTNERS_HOSTNAMES } from "@traaaction/utils/src/constants";
 import { NextFetchEvent, NextRequest, NextResponse } from "next/server";
 import { PartnersMiddleware } from "./lib/middleware/partners";
 import { supportedWellKnownFiles } from "./lib/well-known";

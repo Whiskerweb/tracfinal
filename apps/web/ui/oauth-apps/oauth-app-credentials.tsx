@@ -1,6 +1,6 @@
 "use client";
 
-import { CopyButton } from "@dub/ui";
+import { CopyButton } from "@traaaction/ui";
 
 export default function OAuthAppCredentials({
   clientId,

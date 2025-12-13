@@ -1,4 +1,4 @@
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { cva, VariantProps } from "class-variance-authority";
 import { LayoutGroup, motion } from "motion/react";
 import Link from "next/link";

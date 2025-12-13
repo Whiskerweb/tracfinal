@@ -1,5 +1,5 @@
-import useWorkspace from "@/lib/swr/use-workspace";
-import { Button, Download, TooltipContent } from "@dub/ui";
+﻿import useWorkspace from "@/lib/swr/use-workspace";
+import { Button, Download, TooltipContent } from "@traaaction/ui";
 import { Dispatch, SetStateAction, useContext } from "react";
 import { toast } from "sonner";
 import { EventsContext } from "./events-provider";
@@ -30,7 +30,7 @@ export function EventsExportButton({
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `Dub Events Export - ${new Date().toISOString()}.csv`;
+    a.download = `Traaaction Events Export - ${new Date().toISOString()}.csv`;
     a.click();
   }
 

@@ -10,8 +10,8 @@ import {
   RichTextProvider,
   RichTextToolbar,
   useScrollProgress,
-} from "@dub/ui";
-import { cn, nFormatter } from "@dub/utils";
+} from "@traaaction/ui";
+import { cn, nFormatter } from "@traaaction/utils";
 import { Command } from "cmdk";
 import {
   createContext,

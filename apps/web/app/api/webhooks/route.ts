@@ -1,4 +1,4 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { linkCache } from "@/lib/api/links/cache";
 import { parseRequestBody } from "@/lib/api/utils";
 import { withWorkspace } from "@/lib/auth";
@@ -13,11 +13,11 @@ import {
 } from "@/lib/webhook/utils";
 import { validateWebhook } from "@/lib/webhook/validate-webhook";
 import { createWebhookSchema } from "@/lib/zod/schemas/webhooks";
-import { sendEmail } from "@dub/email";
-import WebhookAdded from "@dub/email/templates/webhook-added";
-import { prisma } from "@dub/prisma";
-import { WebhookReceiver } from "@dub/prisma/client";
-import { ZAPIER_INTEGRATION_ID } from "@dub/utils/src/constants";
+import { sendEmail } from "@traaaction/email";
+import WebhookAdded from "@traaaction/email/templates/webhook-added";
+import { prisma } from "@traaaction/prisma";
+import { WebhookReceiver } from "@traaaction/prisma/client";
+import { ZAPIER_INTEGRATION_ID } from "@traaaction/utils/src/constants";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
@@ -84,7 +84,7 @@ export const POST = withWorkspace(
     });
 
     if (!webhook) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: "Failed to create webhook.",
       });

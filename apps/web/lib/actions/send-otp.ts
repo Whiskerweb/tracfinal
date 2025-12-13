@@ -1,10 +1,10 @@
-"use server";
+﻿"use server";
 
 import { getIP } from "@/lib/api/utils/get-ip";
 import { ratelimit, redis } from "@/lib/upstash";
-import { sendEmail } from "@dub/email";
-import VerifyEmail from "@dub/email/templates/verify-email";
-import { prisma } from "@dub/prisma";
+import { sendEmail } from "@traaaction/email";
+import VerifyEmail from "@traaaction/email/templates/verify-email";
+import { prisma } from "@traaaction/prisma";
 import { get } from "@vercel/edge-config";
 import { flattenValidationErrors } from "next-safe-action";
 import { generateOTP } from "../auth";
@@ -85,7 +85,7 @@ export const sendOtpAction = actionClient
         ]);
         if (!isPartnerAccount && !hasExistingApplications) {
           throw new Error(
-            "Invalid email address – please use your work email instead. If you think this is a mistake, please contact us at support@dub.co",
+            "Invalid email address – please use your work email instead. If you think this is a mistake, please contact us at support@traaaction.com",
           );
         }
       }

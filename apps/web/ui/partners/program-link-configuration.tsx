@@ -1,12 +1,12 @@
-import { getLinkStructureOptions } from "@/lib/partners/get-link-structure-options";
+﻿import { getLinkStructureOptions } from "@/lib/partners/get-link-structure-options";
 import useDomains from "@/lib/swr/use-domains";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { DomainVerificationStatusProps } from "@/lib/types";
 import DomainConfiguration from "@/ui/domains/domain-configuration";
 import { DomainSelector } from "@/ui/domains/domain-selector";
-import { AnimatedSizeContainer, InfoTooltip, Input, LinkLogo } from "@dub/ui";
-import { ArrowTurnRight2, ChevronRight, LoadingSpinner } from "@dub/ui/icons";
-import { cn, fetcher, getApexDomain, getPrettyUrl } from "@dub/utils";
+import { AnimatedSizeContainer, InfoTooltip, Input, LinkLogo } from "@traaaction/ui";
+import { ArrowTurnRight2, ChevronRight, LoadingSpinner } from "@traaaction/ui/icons";
+import { cn, fetcher, getApexDomain, getPrettyUrl } from "@traaaction/utils";
 import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useState } from "react";
 import useSWRImmutable from "swr/immutable";
@@ -48,7 +48,7 @@ export function ProgramLinkConfiguration({
           value={url || ""}
           onChange={(e) => onUrlChange(e.target.value)}
           type="url"
-          placeholder="https://dub.co"
+          placeholder="https://traaaction.com"
           className="max-w-full"
         />
         <p className="text-xs font-normal text-neutral-500">
@@ -184,7 +184,7 @@ function DomainOnboarding({ domain, onDomainChange }: DomainProps) {
             <label className="block text-sm font-medium text-neutral-800">
               Program domain
             </label>
-            <InfoTooltip content="A connected domain or sub-domain is required to create a program. [Learn more](https://dub.co/help/article/choosing-a-custom-domain)" />
+            <InfoTooltip content="A connected domain or sub-domain is required to create a program. [Learn more](https://traaaction.com/help/article/choosing-a-custom-domain)" />
           </div>
           {state === "select" && (
             <button

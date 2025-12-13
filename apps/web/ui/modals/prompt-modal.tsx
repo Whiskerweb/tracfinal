@@ -1,4 +1,4 @@
-import { Button, ButtonProps, LinkLogo, Modal, useMediaQuery } from "@dub/ui";
+import { Button, ButtonProps, LinkLogo, Modal, useMediaQuery } from "@traaaction/ui";
 import {
   Dispatch,
   HTMLProps,

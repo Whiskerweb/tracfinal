@@ -1,5 +1,5 @@
-import { useRouterStuff } from "@dub/ui";
-import { fetcher } from "@dub/utils";
+import { useRouterStuff } from "@traaaction/ui";
+import { fetcher } from "@traaaction/utils";
 import { useSession } from "next-auth/react";
 import { useParams } from "next/navigation";
 import useSWR from "swr";

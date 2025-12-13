@@ -1,4 +1,4 @@
-import { hashStringSHA256 } from "@dub/utils";
+import { hashStringSHA256 } from "@traaaction/utils";
 
 async function main() {
   const text =

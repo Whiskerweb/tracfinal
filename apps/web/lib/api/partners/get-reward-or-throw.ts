@@ -1,6 +1,6 @@
-import { RewardSchema } from "@/lib/zod/schemas/rewards";
-import { prisma } from "@dub/prisma";
-import { DubApiError } from "../errors";
+﻿import { RewardSchema } from "@/lib/zod/schemas/rewards";
+import { prisma } from "@traaaction/prisma";
+import { TraaactionApiError } from "../errors";
 
 export async function getRewardOrThrow({
   rewardId,
@@ -16,14 +16,14 @@ export async function getRewardOrThrow({
   });
 
   if (!reward) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message: "Reward not found.",
     });
   }
 
   if (reward.programId !== programId) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message: "Reward does not belong to the program.",
     });

@@ -1,4 +1,4 @@
-import { Button, ReferredVia, useMediaQuery } from "@dub/ui";
+import { Button, ReferredVia, useMediaQuery } from "@traaaction/ui";
 import { memo, useContext } from "react";
 import { useShareDashboardModal } from "../modals/share-dashboard-modal";
 import { AnalyticsContext } from "./analytics-provider";

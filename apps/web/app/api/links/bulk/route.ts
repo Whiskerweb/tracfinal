@@ -1,4 +1,4 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import {
   bulkCreateLinks,
   checkIfLinksHaveTags,
@@ -25,8 +25,8 @@ import {
   bulkCreateLinksBodySchema,
   bulkUpdateLinksBodySchema,
 } from "@/lib/zod/schemas/links";
-import { prisma } from "@dub/prisma";
-import { R2_URL } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { R2_URL } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
@@ -34,7 +34,7 @@ import { NextResponse } from "next/server";
 export const POST = withWorkspace(
   async ({ req, headers, session, workspace }) => {
     if (!workspace) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message:
           "Missing workspace. Bulk link creation is only available for custom domain workspaces.",
@@ -48,7 +48,7 @@ export const POST = withWorkspace(
       workspace.linksUsage + links.length > workspace.linksLimit &&
       workspace.plan !== "enterprise" //  don't throw an error for enterprise plans
     ) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "exceeded_limit",
         message: exceededLimitError({
           plan: workspace.plan,
@@ -68,7 +68,7 @@ export const POST = withWorkspace(
     );
 
     if (duplicates.length > 0) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: `Duplicate links found: ${duplicates
           .map((link) => `${link.domain}/${link.key}`)
@@ -215,7 +215,7 @@ export const POST = withWorkspace(
 
     if (checkIfLinksHaveWebhooks(validLinks)) {
       if (workspace.plan === "free" || workspace.plan === "pro") {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "forbidden",
           message:
             "You can only use webhooks on a Business plan and above. Upgrade to Business to use this feature.",
@@ -312,7 +312,7 @@ export const PATCH = withWorkspace(
       });
 
       if (tags.length !== tagIds.length) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "unprocessable_entity",
           message: `Invalid tagIds detected: ${tagIds.filter((tagId) => tags.find(({ id }) => tagId === id) === undefined).join(", ")}`,
         });
@@ -329,7 +329,7 @@ export const PATCH = withWorkspace(
       });
 
       if (tags.length !== tagNames.length) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "unprocessable_entity",
           message: `Invalid tagNames detected: ${tagNames.filter((tagName) => tags.find(({ name }) => tagName === name) === undefined).join(", ")}`,
         });
@@ -471,7 +471,7 @@ export const DELETE = withWorkspace(
       : [];
 
     if (searchParamsLinkIds.length === 0) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message:
           "Please provide linkIds to delete. You may use `linkId` or `externalId` prefixed with `ext_` as comma separated values.",
@@ -492,7 +492,7 @@ export const DELETE = withWorkspace(
     });
 
     if (linkIds.size === 0 && externalIds.size === 0) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message:
           "Please provide linkIds to delete. You may use `linkId` or `externalId` prefixed with `ext_` as comma separated values.",

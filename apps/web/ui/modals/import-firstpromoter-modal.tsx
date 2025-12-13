@@ -1,6 +1,6 @@
 import { startFirstPromoterImportAction } from "@/lib/actions/partners/start-firstpromoter-import";
 import useWorkspace from "@/lib/swr/use-workspace";
-import { Button, Logo, Modal, useMediaQuery, useRouterStuff } from "@dub/ui";
+import { Button, Logo, Modal, useMediaQuery, useRouterStuff } from "@traaaction/ui";
 import { ArrowRight } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import { useRouter, useSearchParams } from "next/navigation";

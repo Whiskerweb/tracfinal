@@ -1,6 +1,6 @@
 import useWorkspace from "@/lib/swr/use-workspace";
-import { Button, CopyButton, Modal } from "@dub/ui";
-import { APP_DOMAIN } from "@dub/utils";
+import { Button, CopyButton, Modal } from "@traaaction/ui";
+import { APP_DOMAIN } from "@traaaction/utils";
 import {
   Dispatch,
   SetStateAction,

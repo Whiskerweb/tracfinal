@@ -1,4 +1,4 @@
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 
 const METRIC_KEYS = [
   "totalClicks",

@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { getApexDomain } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { getApexDomain } from "@traaaction/utils";
 import "dotenv-flow/config";
 import * as fs from "fs";
 

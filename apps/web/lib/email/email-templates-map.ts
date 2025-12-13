@@ -1,10 +1,10 @@
-import BountyApproved from "@dub/email/templates/bounty-approved";
-import PartnerBanned from "@dub/email/templates/partner-banned";
-import PartnerDeactivated from "@dub/email/templates/partner-deactivated";
-import PartnerPayoutConfirmed from "@dub/email/templates/partner-payout-confirmed";
-import PartnerPayoutProcessed from "@dub/email/templates/partner-payout-processed";
-import ProgramPayoutThankYou from "@dub/email/templates/program-payout-thank-you";
-import UnresolvedFraudEventsSummary from "@dub/email/templates/unresolved-fraud-events-summary";
+import BountyApproved from "@traaaction/email/templates/bounty-approved";
+import PartnerBanned from "@traaaction/email/templates/partner-banned";
+import PartnerDeactivated from "@traaaction/email/templates/partner-deactivated";
+import PartnerPayoutConfirmed from "@traaaction/email/templates/partner-payout-confirmed";
+import PartnerPayoutProcessed from "@traaaction/email/templates/partner-payout-processed";
+import ProgramPayoutThankYou from "@traaaction/email/templates/program-payout-thank-you";
+import UnresolvedFraudEventsSummary from "@traaaction/email/templates/unresolved-fraud-events-summary";
 
 export const EMAIL_TEMPLATES_MAP = {
   BountyApproved,

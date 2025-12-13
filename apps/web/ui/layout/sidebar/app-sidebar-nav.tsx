@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { getPlanCapabilities } from "@/lib/plan-capabilities";
 import {
@@ -10,7 +10,7 @@ import { usePartnerMessagesCount } from "@/lib/swr/use-partner-messages-count";
 import usePayoutsCount from "@/lib/swr/use-payouts-count";
 import useProgram from "@/lib/swr/use-program";
 import useWorkspace from "@/lib/swr/use-workspace";
-import { useRouterStuff } from "@dub/ui";
+import { useRouterStuff } from "@traaaction/ui";
 import {
   Bell,
   Brush,
@@ -39,13 +39,13 @@ import {
   Users,
   Users6,
   Webhook,
-} from "@dub/ui/icons";
+} from "@traaaction/ui/icons";
 import { Trophy } from "lucide-react";
 import { Session } from "next-auth";
 import { useSession } from "next-auth/react";
 import { useParams, usePathname } from "next/navigation";
 import { ReactNode, useMemo } from "react";
-import { DubPartnersPopup } from "./dub-partners-popup";
+import { TraaactionPartnersPopup } from "./dub-partners-popup";
 import { Compass } from "./icons/compass";
 import { ConnectedDots4 } from "./icons/connected-dots4";
 import { CursorRays } from "./icons/cursor-rays";
@@ -84,7 +84,7 @@ const NAV_GROUPS: SidebarNavGroups<SidebarNavData> = ({
     name: "Short Links",
     description:
       "Create, organize, and measure the performance of your short links.",
-    learnMoreHref: "https://dub.co/links",
+    learnMoreHref: "https://traaaction.com/links",
     icon: Compass,
     href: slug ? `/${slug}/links` : "/links",
     active:
@@ -106,7 +106,7 @@ const NAV_GROUPS: SidebarNavGroups<SidebarNavData> = ({
     icon: ConnectedDots4,
     href: slug ? `/${slug}/program` : "/program",
     active: pathname.startsWith(`/${slug}/program`),
-    popup: DubPartnersPopup,
+    popup: TraaactionPartnersPopup,
 
     onClick: defaultProgramId
       ? () => {

@@ -1,7 +1,7 @@
 "use client";
 
 import useProgram from "@/lib/swr/use-program";
-import { Button, Modal, useEnterSubmit, useMediaQuery } from "@dub/ui";
+import { Button, Modal, useEnterSubmit, useMediaQuery } from "@traaaction/ui";
 import {
   Dispatch,
   SetStateAction,

@@ -1,4 +1,4 @@
-import { isValidInternalRedirect, parse } from "@/lib/middleware/utils";
+﻿import { isValidInternalRedirect, parse } from "@/lib/middleware/utils";
 import { NextRequest, NextResponse } from "next/server";
 import { getDefaultPartnerId } from "./utils/get-default-partner";
 import { getUserViaToken } from "./utils/get-user-via-token";
@@ -78,5 +78,5 @@ export async function PartnersMiddleware(req: NextRequest) {
     }
   }
 
-  return NextResponse.rewrite(new URL(`/partners.dub.co${fullPath}`, req.url));
+  return NextResponse.rewrite(new URL(`/partners.traaaction.com${fullPath}`, req.url));
 }

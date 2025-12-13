@@ -1,4 +1,4 @@
-import { isValidDomain } from "@/lib/api/domains/is-valid-domain";
+﻿import { isValidDomain } from "@/lib/api/domains/is-valid-domain";
 import { mutatePrefix } from "@/lib/swr/mutate";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { DomainProps } from "@/lib/types";
@@ -19,8 +19,8 @@ import {
   Switch,
   useEnterSubmit,
   useMediaQuery,
-} from "@dub/ui";
-import { cn } from "@dub/utils";
+} from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import {
   Binoculars,
   ChevronDown,
@@ -86,7 +86,7 @@ const STATUS_CONFIG: Record<
   },
   "has site": {
     suffix:
-      "is currently pointing to an existing website. Only proceed if you're sure you want to use this domain for short links on Dub.",
+      "is currently pointing to an existing website. Only proceed if you're sure you want to use this domain for short links on Traaaction.",
     icon: AlertCircleFill,
     className: "bg-blue-100 text-blue-800",
   },
@@ -299,7 +299,7 @@ export function AddEditDomainForm({
               </h2>
               <InfoTooltip
                 content={
-                  "Not sure which domain to use? [Check out our guide](https://dub.co/help/article/choosing-a-custom-domain)"
+                  "Not sure which domain to use? [Check out our guide](https://traaaction.com/help/article/choosing-a-custom-domain)"
                 }
               />
             </label>
@@ -459,7 +459,7 @@ export function AddEditDomainForm({
                                     }}
                                     customPreview={
                                       <QRCode
-                                        url="https://dub.co"
+                                        url="https://traaaction.com"
                                         fgColor="#000"
                                         logo={field.value || ""}
                                         scale={0.6}

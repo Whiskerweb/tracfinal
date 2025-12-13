@@ -1,4 +1,4 @@
-import { INTERVAL_DISPLAYS } from "@/lib/analytics/constants";
+﻿import { INTERVAL_DISPLAYS } from "@/lib/analytics/constants";
 import { getIntervalData } from "@/lib/analytics/utils";
 import useWorkspace from "@/lib/swr/use-workspace";
 import {
@@ -13,7 +13,7 @@ import {
   Modal,
   Switch,
   useRouterStuff,
-} from "@dub/ui";
+} from "@traaaction/ui";
 import { useSession } from "next-auth/react";
 import {
   Dispatch,
@@ -112,7 +112,7 @@ function ExportLinksModal({
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `Dub Links Export - ${new Date().toISOString()}.csv`;
+      a.download = `Traaaction Links Export - ${new Date().toISOString()}.csv`;
       a.click();
 
       toast.success("Exported successfully");

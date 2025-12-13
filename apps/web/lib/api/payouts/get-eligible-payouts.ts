@@ -3,8 +3,8 @@ import {
   eligiblePayoutsQuerySchema,
   PayoutResponseSchema,
 } from "@/lib/zod/schemas/payouts";
-import { prisma } from "@dub/prisma";
-import { Program } from "@dub/prisma/client";
+import { prisma } from "@traaaction/prisma";
+import { Program } from "@traaaction/prisma/client";
 import { z } from "zod";
 import { getEffectivePayoutMode } from "./get-effective-payout-mode";
 import { getPayoutEligibilityFilter } from "./payout-eligibility-filter";

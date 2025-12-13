@@ -1,6 +1,6 @@
 import { ProcessedLinkProps } from "@/lib/types";
-import { prisma } from "@dub/prisma";
-import { getParamsFromURL, linkConstructorSimple, truncate } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { getParamsFromURL, linkConstructorSimple, truncate } from "@traaaction/utils";
 import { Prisma } from "@prisma/client";
 import { waitUntil } from "@vercel/functions";
 import { createId } from "../create-id";

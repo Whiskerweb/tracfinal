@@ -3,8 +3,8 @@
 import useGroup from "@/lib/swr/use-group";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { programLanderEarningsCalculatorBlockSchema } from "@/lib/zod/schemas/program-lander";
-import { Button, Modal, useMediaQuery, useScrollProgress } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { Button, Modal, useMediaQuery, useScrollProgress } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import Link from "next/link";
 import { Dispatch, SetStateAction, useId, useRef } from "react";
 import { Control, useForm, useWatch } from "react-hook-form";

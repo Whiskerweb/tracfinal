@@ -1,13 +1,13 @@
 import { storage } from "@/lib/storage";
 import { WorkspaceProps } from "@/lib/types";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import {
   APP_DOMAIN_WITH_NGROK,
   DUB_DOMAINS_ARRAY,
   LEGAL_USER_ID,
   LEGAL_WORKSPACE_ID,
   R2_URL,
-} from "@dub/utils";
+} from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { qstash } from "../../cron";
 import { cancelSubscription } from "../../stripe/cancel-subscription";

@@ -1,7 +1,7 @@
 "use client";
 
-import { buttonVariants, EmptyState as EmptyStateBlock } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { buttonVariants, EmptyState as EmptyStateBlock } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import Link from "next/link";
 import { ComponentProps } from "react";
 

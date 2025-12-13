@@ -1,4 +1,4 @@
-const path = require("path");
+﻿const path = require("path");
 const { PrismaPlugin } = require("@prisma/nextjs-monorepo-workaround-plugin");
 
 // Suppress specific external package warnings
@@ -23,8 +23,8 @@ module.exports = {
   reactStrictMode: false,
   transpilePackages: [
     "shiki",
-    "@dub/prisma",
-    "@dub/email",
+    "@traaaction/prisma",
+    "@traaaction/email",
     "@boxyhq/saml-jackson",
   ],
   outputFileTracingIncludes: {
@@ -35,9 +35,9 @@ module.exports = {
   },
   experimental: {
     optimizePackageImports: [
-      "@dub/email",
-      "@dub/ui",
-      "@dub/utils",
+      "@traaaction/email",
+      "@traaaction/ui",
+      "@traaaction/utils",
       "@team-plain/typescript-sdk",
       "lucide-react",
       "@radix-ui/react-hover-card",
@@ -170,7 +170,7 @@ module.exports = {
             value: "app.dub.sh",
           },
         ],
-        destination: "https://app.dub.co",
+        destination: "https://app.traaaction.com",
         permanent: true,
         statusCode: 301,
       },
@@ -182,7 +182,7 @@ module.exports = {
             value: "app.dub.sh",
           },
         ],
-        destination: "https://app.dub.co/:path*",
+        destination: "https://app.traaaction.com/:path*",
         permanent: true,
         statusCode: 301,
       },
@@ -194,7 +194,7 @@ module.exports = {
             value: "staging.dub.sh",
           },
         ],
-        destination: "https://dub.co",
+        destination: "https://traaaction.com",
         permanent: true,
         statusCode: 301,
       },
@@ -206,7 +206,7 @@ module.exports = {
             value: "preview.dub.sh",
           },
         ],
-        destination: "https://preview.dub.co",
+        destination: "https://preview.traaaction.com",
         permanent: true,
         statusCode: 301,
       },
@@ -218,7 +218,7 @@ module.exports = {
             value: "admin.dub.sh",
           },
         ],
-        destination: "https://admin.dub.co",
+        destination: "https://admin.traaaction.com",
         permanent: true,
         statusCode: 301,
       },
@@ -229,7 +229,7 @@ module.exports = {
       // for dub proxy
       {
         source: "/_proxy/dub/track/click",
-        destination: "https://api.dub.co/track/click",
+        destination: "https://api.traaaction.com/track/click",
       },
     ];
   },

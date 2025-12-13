@@ -1,7 +1,7 @@
 import { sendLimitEmail } from "@/lib/cron/send-limit-email";
 import { WorkspaceProps } from "@/lib/types";
-import { prisma } from "@dub/prisma";
-import { log } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { log } from "@traaaction/utils";
 
 export async function updateLinksUsage({
   workspaceId,

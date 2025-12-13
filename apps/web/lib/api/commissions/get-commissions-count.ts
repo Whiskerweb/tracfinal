@@ -1,7 +1,7 @@
 import { getStartEndDates } from "@/lib/analytics/utils/get-start-end-dates";
 import { getCommissionsCountQuerySchema } from "@/lib/zod/schemas/commissions";
-import { prisma } from "@dub/prisma";
-import { CommissionStatus } from "@dub/prisma/client";
+import { prisma } from "@traaaction/prisma";
+import { CommissionStatus } from "@traaaction/prisma/client";
 import { z } from "zod";
 
 type CommissionsCountFilters = z.infer<

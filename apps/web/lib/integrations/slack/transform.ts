@@ -1,5 +1,5 @@
 import { getBountyRewardDescription } from "@/lib/partners/get-bounty-reward-description";
-import { APP_DOMAIN, currencyFormatter, truncate } from "@dub/utils";
+import { APP_DOMAIN, currencyFormatter, truncate } from "@traaaction/utils";
 import { LinkWebhookEvent } from "dub/models/components";
 import { z } from "zod";
 import { WebhookTrigger } from "../../types";

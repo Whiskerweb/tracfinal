@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   ClientOnly,
@@ -7,8 +7,8 @@ import {
   ShimmerDots,
   Switch,
   useMediaQuery,
-} from "@dub/ui";
-import { DUB_QR_LOGO, cn } from "@dub/utils";
+} from "@traaaction/ui";
+import { Traaaction_QR_LOGO, cn } from "@traaaction/utils";
 import { HelpCircle } from "lucide-react";
 import { useState } from "react";
 

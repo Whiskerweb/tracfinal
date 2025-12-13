@@ -1,6 +1,6 @@
-import { prisma } from "@dub/prisma";
-import { Prisma } from "@dub/prisma/client";
-import { DubApiError } from "../errors";
+﻿import { prisma } from "@traaaction/prisma";
+import { Prisma } from "@traaaction/prisma/client";
+import { TraaactionApiError } from "../errors";
 
 // Type-safe version that accepts an include object directly
 export async function getProgramEnrollmentOrThrow<
@@ -55,7 +55,7 @@ export async function getProgramEnrollmentOrThrow<
       });
 
   if (!programEnrollment) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message: `Partner ${partnerId} is not enrolled in program ${programId}.`,
     });

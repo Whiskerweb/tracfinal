@@ -10,8 +10,8 @@ import {
   Popover,
   useCopyToClipboard,
   useKeyboardShortcut,
-} from "@dub/ui";
-import { cn } from "@dub/utils";
+} from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import { Bookmark } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";

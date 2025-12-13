@@ -3,7 +3,7 @@ SQL >
 
     %
         SELECT *
-        FROM dub_click_events_id
+        FROM traaaction_click_events_id
         WHERE
             click_id
             = {{

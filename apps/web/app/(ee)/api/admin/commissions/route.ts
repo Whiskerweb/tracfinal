@@ -1,7 +1,7 @@
-import { getStartEndDates } from "@/lib/analytics/utils/get-start-end-dates";
+﻿import { getStartEndDates } from "@/lib/analytics/utils/get-start-end-dates";
 import { withAdmin } from "@/lib/auth";
 import { analyticsQuerySchema } from "@/lib/zod/schemas/analytics";
-import { DUB_FOUNDING_DATE } from "@dub/utils";
+import { Traaaction_FOUNDING_DATE } from "@traaaction/utils";
 import { endOfDay, startOfDay } from "date-fns";
 import { NextResponse } from "next/server";
 import { z } from "zod";
@@ -28,7 +28,7 @@ export const GET = withAdmin(async ({ searchParams }) => {
     interval,
     start: start ? startOfDay(new Date(start)) : undefined,
     end: end ? endOfDay(new Date(end)) : undefined,
-    dataAvailableFrom: DUB_FOUNDING_DATE,
+    dataAvailableFrom: Traaaction_FOUNDING_DATE,
     timezone,
   });
 

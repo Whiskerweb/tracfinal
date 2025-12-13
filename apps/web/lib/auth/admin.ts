@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { DUB_WORKSPACE_ID, getSearchParams } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { DUB_WORKSPACE_ID, getSearchParams } from "@traaaction/utils";
 import { getSession } from "./utils";
 
 // Internal use only (for admin portal)

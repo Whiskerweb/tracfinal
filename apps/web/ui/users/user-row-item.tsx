@@ -1,6 +1,6 @@
 import { UserSchema } from "@/lib/zod/schemas/users";
-import { Tooltip } from "@dub/ui";
-import { formatDate, formatDateTime, OG_AVATAR_URL } from "@dub/utils";
+import { Tooltip } from "@traaaction/ui";
+import { formatDate, formatDateTime, OG_AVATAR_URL } from "@traaaction/utils";
 import { z } from "zod";
 
 type UserProps = z.infer<typeof UserSchema>;

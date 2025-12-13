@@ -1,5 +1,5 @@
-import { DubApiError } from "@/lib/api/errors";
-import { PartnerRole } from "@dub/prisma/client";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
+import { PartnerRole } from "@traaaction/prisma/client";
 import { hasPermission, Permission } from "./partner-user-permissions";
 
 export function throwIfNoPermission({
@@ -15,7 +15,7 @@ export function throwIfNoPermission({
     return;
   }
 
-  throw new DubApiError({
+  throw new TraaactionApiError({
     code: "forbidden",
     message,
   });

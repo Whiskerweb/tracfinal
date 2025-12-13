@@ -1,5 +1,5 @@
-import { normalizeWorkspaceId } from "@/lib/api/workspaces/workspace-id";
-import { Link, Tag } from "@dub/prisma/client";
+﻿import { normalizeWorkspaceId } from "@/lib/api/workspaces/workspace-id";
+import { Link, Tag } from "@traaaction/prisma/client";
 import { expect, onTestFinished, test } from "vitest";
 import { randomId, randomTagName } from "../utils/helpers";
 import { IntegrationHarness } from "../utils/integration";
@@ -86,7 +86,7 @@ test("PATCH /links/bulk", async (ctx) => {
       },
     ],
     shortLink: `https://${domain}/${createdLinks[0].key}`,
-    qrCode: `https://api.dub.co/qr?url=https://${domain}/${createdLinks[0].key}?qr=1`,
+    qrCode: `https://api.traaaction.com/qr?url=https://${domain}/${createdLinks[0].key}?qr=1`,
   });
 
   // second link should throw an error because it does not exist

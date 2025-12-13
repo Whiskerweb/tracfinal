@@ -1,4 +1,4 @@
-import type { ExtensionContextValue } from "@stripe/ui-extension-sdk/context";
+﻿import type { ExtensionContextValue } from "@stripe/ui-extension-sdk/context";
 import { createOAuthState } from "@stripe/ui-extension-sdk/oauth";
 import {
   Banner,
@@ -168,7 +168,7 @@ const AppSettings = ({ userContext, oauthContext }: ExtensionContextValue) => {
           footerContent={
             <>
               Don&apos;t have an Dub account?{" "}
-              <Link href="https://app.dub.co/register" target="_blank" external>
+              <Link href="https://app.traaaction.com/register" target="_blank" external>
                 Sign up
               </Link>
             </>

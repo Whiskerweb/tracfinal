@@ -1,4 +1,4 @@
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { bulkDeleteLinks } from "../links/bulk-delete-links";
 
 // bulk delete multiple partners and all associated links, customers, payouts, and commissions

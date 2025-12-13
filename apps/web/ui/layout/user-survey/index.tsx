@@ -1,8 +1,8 @@
-"use client";
+﻿"use client";
 
 import { CheckCircleFill } from "@/ui/shared/icons";
-import { AnimatedSizeContainer, ClientOnly, Popover } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { AnimatedSizeContainer, ClientOnly, Popover } from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import Cookies from "js-cookie";
 import { X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -53,7 +53,7 @@ export default function UserSurveyButton() {
                     "outline-none focus-visible:ring-2 focus-visible:ring-black/50",
                   )}
                 >
-                  Where did you hear about Dub?
+                  Where did you hear about Traaaction?
                 </button>
               </Popover>
             </motion.div>

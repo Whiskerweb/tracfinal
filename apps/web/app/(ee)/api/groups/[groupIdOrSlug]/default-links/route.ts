@@ -1,5 +1,5 @@
-import { createId } from "@/lib/api/create-id";
-import { DubApiError } from "@/lib/api/errors";
+﻿import { createId } from "@/lib/api/create-id";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { getGroupOrThrow } from "@/lib/api/groups/get-group-or-throw";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { parseRequestBody } from "@/lib/api/utils";
@@ -11,8 +11,8 @@ import {
   MAX_DEFAULT_LINKS_PER_GROUP,
   PartnerGroupDefaultLinkSchema,
 } from "@/lib/zod/schemas/groups";
-import { prisma } from "@dub/prisma";
-import { APP_DOMAIN_WITH_NGROK, constructURLFromUTMParams } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { APP_DOMAIN_WITH_NGROK, constructURLFromUTMParams } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 import { z } from "zod";
@@ -75,7 +75,7 @@ export const POST = withWorkspace(
 
     // shouldn't happen but just in case
     if (!group.program.domain) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message:
           "This program needs a domain set before creating a default link.",
@@ -91,7 +91,7 @@ export const POST = withWorkspace(
         });
 
         if (count >= MAX_DEFAULT_LINKS_PER_GROUP) {
-          throw new DubApiError({
+          throw new TraaactionApiError({
             code: "bad_request",
             message: `You can't create more than ${MAX_DEFAULT_LINKS_PER_GROUP} default links for a group.`,
           });
@@ -131,13 +131,13 @@ export const POST = withWorkspace(
       );
     } catch (error) {
       if (error.code === "P2002") {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "conflict",
           message: "A default link with this URL already exists.",
         });
       }
 
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "unprocessable_entity",
         message: error.message,
       });

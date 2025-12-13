@@ -1,4 +1,4 @@
-import { fetcher } from "@dub/utils";
+import { fetcher } from "@traaaction/utils";
 import { useParams, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import useSWR, { SWRConfiguration } from "swr";

@@ -1,4 +1,4 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { generateRandomString } from "@/lib/api/utils/generate-random-string";
 import { createWorkspaceId } from "@/lib/api/workspaces/create-workspace-id";
 import { prefixWorkspaceId } from "@/lib/api/workspaces/workspace-id";
@@ -9,10 +9,10 @@ import {
   createWorkspaceSchema,
   WorkspaceSchema,
 } from "@/lib/zod/schemas/workspaces";
-import { subscribe } from "@dub/email/resend/subscribe";
-import { prisma } from "@dub/prisma";
-import { Prisma } from "@dub/prisma/client";
-import { FREE_WORKSPACES_LIMIT, nanoid, R2_URL } from "@dub/utils";
+import { subscribe } from "@traaaction/email/resend/subscribe";
+import { prisma } from "@traaaction/prisma";
+import { Prisma } from "@traaaction/prisma/client";
+import { FREE_WORKSPACES_LIMIT, nanoid, R2_URL } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
@@ -67,7 +67,7 @@ export const POST = withSession(async ({ req, session }) => {
   const userExists = await checkIfUserExists(session.user.id);
 
   if (!userExists) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "not_found",
       message: "Session expired. Please log in again.",
     });
@@ -91,7 +91,7 @@ export const POST = withSession(async ({ req, session }) => {
         });
 
         if (freeWorkspaces >= FREE_WORKSPACES_LIMIT) {
-          throw new DubApiError({
+          throw new TraaactionApiError({
             code: "exceeded_limit",
             message: `You can only create up to ${FREE_WORKSPACES_LIMIT} free workspaces. Additional workspaces require a paid plan.`,
           });
@@ -188,17 +188,17 @@ export const POST = withSession(async ({ req, session }) => {
       error instanceof Prisma.PrismaClientKnownRequestError &&
       error.code === "P2002"
     ) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "conflict",
         message: `The slug "${slug}" is already in use.`,
       });
     }
 
-    if (error instanceof DubApiError) {
+    if (error instanceof TraaactionApiError) {
       throw error;
     }
 
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "internal_server_error",
       message: "Error creating workspace. Please try again later.",
     });

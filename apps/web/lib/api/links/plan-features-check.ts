@@ -1,5 +1,5 @@
 import { NewLinkProps } from "@/lib/types";
-import { combineWords } from "@dub/utils";
+import { combineWords } from "@traaaction/utils";
 
 export const proFeaturesCheck = (payload: NewLinkProps) => {
   const {

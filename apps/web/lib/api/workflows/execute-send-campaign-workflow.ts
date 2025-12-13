@@ -6,11 +6,11 @@ import {
   WorkflowContext,
 } from "@/lib/types";
 import { WORKFLOW_ACTION_TYPES } from "@/lib/zod/schemas/workflows";
-import { sendBatchEmail } from "@dub/email";
-import CampaignEmail from "@dub/email/templates/campaign-email";
-import { prisma } from "@dub/prisma";
-import { NotificationEmailType, Prisma, Workflow } from "@dub/prisma/client";
-import { chunk } from "@dub/utils";
+import { sendBatchEmail } from "@traaaction/email";
+import CampaignEmail from "@traaaction/email/templates/campaign-email";
+import { prisma } from "@traaaction/prisma";
+import { NotificationEmailType, Prisma, Workflow } from "@traaaction/prisma/client";
+import { chunk } from "@traaaction/utils";
 import { addHours, differenceInDays, subDays } from "date-fns";
 import { validateCampaignFromAddress } from "../campaigns/validate-campaign";
 import { createId } from "../create-id";

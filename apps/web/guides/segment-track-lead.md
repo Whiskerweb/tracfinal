@@ -1,4 +1,4 @@
-Configuring Segment to track lead events when a new user signs up.
+﻿Configuring Segment to track lead events when a new user signs up.
 
 ## Step 1: Add Dub (Actions) destination
 
@@ -11,7 +11,7 @@ Head to [Segment Dub (Actions)](https://app.segment.com/goto-my-workspace/destin
 In the Dub (Actions) destination settings, fill out the following fields:
 
 - **Name:** Enter a name to help you identify this destination in Segment.
-- **API Key:** Enter your Dub API key. You can find this in the [Dub Dashboard](https://app.dub.co/settings/tokens).
+- **API Key:** Enter your Dub API key. You can find this in the [Dub Dashboard](https://app.traaaction.com/settings/tokens).
 - **Enable Destination:** Toggle this on to allow Segment to send data to Dub.
 
 Once completed, click **Save Changes**.

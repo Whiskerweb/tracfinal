@@ -1,5 +1,5 @@
-import { Button, Tooltip, useCopyToClipboard } from "@dub/ui";
-import { cn, pluralize, truncate } from "@dub/utils";
+import { Button, Tooltip, useCopyToClipboard } from "@traaaction/ui";
+import { cn, pluralize, truncate } from "@traaaction/utils";
 import { Check, Copy } from "lucide-react";
 import { Fragment } from "react";
 

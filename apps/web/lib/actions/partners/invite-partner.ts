@@ -5,9 +5,9 @@ import { createAndEnrollPartner } from "@/lib/api/partners/create-and-enroll-par
 import { getPartnerInviteRewardsAndBounties } from "@/lib/api/partners/get-partner-invite-rewards-and-bounties";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { invitePartnerSchema } from "@/lib/zod/schemas/partners";
-import { sendEmail } from "@dub/email";
-import ProgramInvite from "@dub/email/templates/program-invite";
-import { prisma } from "@dub/prisma";
+import { sendEmail } from "@traaaction/email";
+import ProgramInvite from "@traaaction/email/templates/program-invite";
+import { prisma } from "@traaaction/prisma";
 import { waitUntil } from "@vercel/functions";
 import { getProgramOrThrow } from "../../api/programs/get-program-or-throw";
 import { authActionClient } from "../safe-action";

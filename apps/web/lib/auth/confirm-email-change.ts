@@ -1,10 +1,10 @@
-import { sendEmail } from "@dub/email";
-import ConfirmEmailChange from "@dub/email/templates/confirm-email-change";
-import { prisma } from "@dub/prisma";
+﻿import { sendEmail } from "@traaaction/email";
+import ConfirmEmailChange from "@traaaction/email/templates/confirm-email-change";
+import { prisma } from "@traaaction/prisma";
 import { waitUntil } from "@vercel/functions";
 import { randomBytes } from "crypto";
 import { hashToken } from ".";
-import { DubApiError } from "../api/errors";
+import { TraaactionApiError } from "../api/errors";
 import { ratelimit, redis } from "../upstash";
 
 // Send the OTP to confirm the email address change for existing users/partners
@@ -26,7 +26,7 @@ export const confirmEmailChange = async ({
   );
 
   if (!success) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "rate_limit_exceeded",
       message:
         "You've requested too many email change requests. Please try again later.",

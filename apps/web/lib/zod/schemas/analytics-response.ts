@@ -1,6 +1,6 @@
 import { TRIGGER_TYPES } from "@/lib/analytics/constants";
 import z from "@/lib/zod";
-import { CONTINENT_CODES } from "@dub/utils";
+import { CONTINENT_CODES } from "@traaaction/utils";
 import { LinkTagSchema } from "./tags";
 
 const analyticsTriggersResponse = z

@@ -5,8 +5,8 @@ import {
   CircleCheck,
   LoadingCircle,
   LoadingSpinner,
-} from "@dub/ui";
-import { cn } from "@dub/utils";
+} from "@traaaction/ui";
+import { cn } from "@traaaction/utils";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 

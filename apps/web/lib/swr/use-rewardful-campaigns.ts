@@ -1,5 +1,5 @@
 import { RewardfulCampaign } from "@/lib/rewardful/types";
-import { fetcher } from "@dub/utils/src";
+import { fetcher } from "@traaaction/utils/src";
 import useSWR from "swr";
 import useWorkspace from "./use-workspace";
 

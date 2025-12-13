@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { getBillingStartDate } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { getBillingStartDate } from "@traaaction/utils";
 import { Project } from "@prisma/client";
 
 export async function getNetworkInvitesUsage(

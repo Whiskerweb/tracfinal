@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, LayoutSidebar } from "@dub/ui";
+import { Button, LayoutSidebar } from "@traaaction/ui";
 import { useContext } from "react";
 import { SideNavContext } from "../main-nav";
 

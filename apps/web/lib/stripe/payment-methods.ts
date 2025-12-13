@@ -1,5 +1,5 @@
 import { DIRECT_DEBIT_PAYMENT_METHOD_TYPES } from "@/lib/constants/payouts";
-import { CreditCard, GreekTemple } from "@dub/ui";
+import { CreditCard, GreekTemple } from "@traaaction/ui";
 import Stripe from "stripe";
 
 export const calculatePayoutFeeForMethod = ({

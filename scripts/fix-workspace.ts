@@ -3,7 +3,7 @@
  * Usage: npx tsx scripts/fix-workspace.ts <email>
  */
 
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { redis } from "../apps/web/lib/upstash/redis";
 
 const CACHE_KEY_PREFIX = "onboardingStep";

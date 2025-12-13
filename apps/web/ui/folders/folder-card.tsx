@@ -7,8 +7,8 @@ import {
 } from "@/lib/swr/use-folder-permissions";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { Folder } from "@/lib/types";
-import { Globe } from "@dub/ui/icons";
-import { nFormatter, pluralize } from "@dub/utils";
+import { Globe } from "@traaaction/ui/icons";
+import { nFormatter, pluralize } from "@traaaction/utils";
 import Link from "next/link";
 import { FolderActions } from "./folder-actions";
 import { FolderIcon } from "./folder-icon";

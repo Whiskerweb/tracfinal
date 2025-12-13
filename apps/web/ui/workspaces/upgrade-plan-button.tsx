@@ -2,8 +2,8 @@
 
 import { getStripe } from "@/lib/stripe/client";
 import useWorkspace from "@/lib/swr/use-workspace";
-import { Button, ButtonProps } from "@dub/ui";
-import { APP_DOMAIN, capitalize, SELF_SERVE_PAID_PLANS } from "@dub/utils";
+import { Button, ButtonProps } from "@traaaction/ui";
+import { APP_DOMAIN, capitalize, SELF_SERVE_PAID_PLANS } from "@traaaction/utils";
 import { usePlausible } from "next-plausible";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import posthog from "posthog-js";

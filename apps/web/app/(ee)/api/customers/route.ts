@@ -1,6 +1,6 @@
-import { createId } from "@/lib/api/create-id";
+﻿import { createId } from "@/lib/api/create-id";
 import { transformCustomer } from "@/lib/api/customers/transform-customer";
-import { DubApiError } from "@/lib/api/errors";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { parseRequestBody } from "@/lib/api/utils";
 import { withWorkspace } from "@/lib/auth";
 import { generateRandomName } from "@/lib/names";
@@ -12,8 +12,8 @@ import {
   getCustomersQuerySchemaExtended,
 } from "@/lib/zod/schemas/customers";
 import { DiscountSchemaWithDeprecatedFields } from "@/lib/zod/schemas/discount";
-import { prisma, sanitizeFullTextSearch } from "@dub/prisma";
-import { nanoid, R2_URL } from "@dub/utils";
+import { prisma, sanitizeFullTextSearch } from "@traaaction/prisma";
+import { nanoid, R2_URL } from "@traaaction/utils";
 import {
   Customer,
   Discount,
@@ -197,13 +197,13 @@ export const POST = withWorkspace(
       );
     } catch (error) {
       if (error.code === "P2002") {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "conflict",
           message: "A customer with this external ID already exists.",
         });
       }
 
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "unprocessable_entity",
         message: error.message,
       });

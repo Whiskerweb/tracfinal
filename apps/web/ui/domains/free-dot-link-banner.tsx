@@ -1,6 +1,6 @@
-import useWorkspace from "@/lib/swr/use-workspace";
-import { Grid, useLocalStorage } from "@dub/ui";
-import { LinkBroken } from "@dub/ui/icons";
+﻿import useWorkspace from "@/lib/swr/use-workspace";
+import { Grid, useLocalStorage } from "@traaaction/ui";
+import { LinkBroken } from "@traaaction/ui/icons";
 import { useRegisterDomainModal } from "../modals/register-domain-modal";
 import { X } from "../shared/icons";
 
@@ -33,7 +33,7 @@ export function FreeDotLinkBanner() {
               Claim a free <span className="font-semibold">.link</span> domain,
               free for 1 year.{" "}
               <a
-                href="https://dub.co/help/article/free-dot-link-domain"
+                href="https://traaaction.com/help/article/free-dot-link-domain"
                 target="_blank"
                 className="text-neutral-700 underline transition-colors hover:text-black"
               >

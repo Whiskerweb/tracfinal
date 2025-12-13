@@ -1,5 +1,5 @@
 import { programApplicationFormMultipleChoiceFieldSchema } from "@/lib/zod/schemas/program-application-form";
-import { Checkbox, RadioGroup, RadioGroupItem } from "@dub/ui";
+import { Checkbox, RadioGroup, RadioGroupItem } from "@traaaction/ui";
 import { Controller, useFormContext } from "react-hook-form";
 import { z } from "zod";
 import { FormControl } from "./form-control";

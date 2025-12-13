@@ -1,11 +1,11 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { parseRequestBody } from "@/lib/api/utils";
 import { withWorkspace } from "@/lib/auth";
 import { deleteScreenshots } from "@/lib/integrations/utils";
 import { storage } from "@/lib/storage";
 import { oAuthAppSchema, updateOAuthAppSchema } from "@/lib/zod/schemas/oauth";
-import { prisma } from "@dub/prisma";
-import { nanoid, R2_URL } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { nanoid, R2_URL } from "@traaaction/utils";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
@@ -29,7 +29,7 @@ export const GET = withWorkspace(
     });
 
     if (!oAuthApp) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: `OAuth app with id ${params.appId} not found.`,
       });
@@ -152,12 +152,12 @@ export const PATCH = withWorkspace(
       );
     } catch (error) {
       if (error.code === "P2002") {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "conflict",
           message: `The slug "${slug}" is already in use.`,
         });
       } else {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "internal_server_error",
           message: error.message,
         });
@@ -180,7 +180,7 @@ export const DELETE = withWorkspace(
     });
 
     if (!integration) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: `OAuth app with id ${params.appId} not found.`,
       });

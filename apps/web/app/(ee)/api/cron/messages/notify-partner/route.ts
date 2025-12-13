@@ -1,11 +1,11 @@
 import { createId } from "@/lib/api/create-id";
 import { handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { verifyQstashSignature } from "@/lib/cron/verify-qstash";
-import { sendBatchEmail } from "@dub/email";
-import NewMessageFromProgram from "@dub/email/templates/new-message-from-program";
-import { prisma } from "@dub/prisma";
-import { NotificationEmailType } from "@dub/prisma/client";
-import { log } from "@dub/utils";
+import { sendBatchEmail } from "@traaaction/email";
+import NewMessageFromProgram from "@traaaction/email/templates/new-message-from-program";
+import { prisma } from "@traaaction/prisma";
+import { NotificationEmailType } from "@traaaction/prisma/client";
+import { log } from "@traaaction/utils";
 import { subDays } from "date-fns";
 import { z } from "zod";
 import { logAndRespond } from "../../utils";

@@ -1,17 +1,17 @@
-import { BubbleIcon } from "@/ui/placeholders/bubble-icon";
+﻿import { BubbleIcon } from "@/ui/placeholders/bubble-icon";
 import { ButtonLink } from "@/ui/placeholders/button-link";
 import { CTA } from "@/ui/placeholders/cta";
 import { FeaturesSection } from "@/ui/placeholders/features-section";
 import { Hero } from "@/ui/placeholders/hero";
-import { GlobeSearch } from "@dub/ui";
-import { cn, constructMetadata, createHref } from "@dub/utils";
+import { GlobeSearch } from "@traaaction/ui";
+import { cn, constructMetadata, createHref } from "@traaaction/utils";
 
 export const revalidate = false; // cache indefinitely
 
 export const metadata = constructMetadata({
   title: "Link Not Found",
   description:
-    "This link does not exist on Dub. Please check the URL and try again.",
+    "This link does not exist on Traaaction. Please check the URL and try again.",
   image: "/branding/logo_secondaire.png/misc/notfoundlink.jpg",
   noIndex: true,
 });
@@ -46,7 +46,7 @@ export default async function NotFoundLinkPage(props: {
               "animate-slide-up-fade motion-reduce:animate-fade-in [--offset:10px] [animation-delay:200ms] [animation-duration:1s] [animation-fill-mode:both]",
             )}
           >
-            This link does not exist on Dub. Please check the URL and try again.
+            This link does not exist on Traaaction. Please check the URL and try again.
           </p>
         </div>
 
@@ -56,8 +56,8 @@ export default async function NotFoundLinkPage(props: {
             "animate-slide-up-fade motion-reduce:animate-fade-in [--offset:5px] [animation-delay:300ms] [animation-duration:1s] [animation-fill-mode:both]",
           )}
         >
-          <ButtonLink variant="primary" href="https://app.dub.co/register">
-            Try Dub today
+          <ButtonLink variant="primary" href="https://app.traaaction.com/register">
+            Try Traaaction today
           </ButtonLink>
           <ButtonLink
             variant="secondary"

@@ -1,4 +1,4 @@
-import { DubApiError } from "../api/errors";
+﻿import { TraaactionApiError } from "../api/errors";
 
 export const verifyVercelSignature = async (req: Request) => {
   // skip verification in local development
@@ -12,7 +12,7 @@ export const verifyVercelSignature = async (req: Request) => {
     !process.env.CRON_SECRET ||
     authHeader !== `Bearer ${process.env.CRON_SECRET}`
   ) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "unauthorized",
       message: "Invalid Vercel cron request signature",
     });

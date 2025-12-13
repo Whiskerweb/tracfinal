@@ -1,12 +1,12 @@
-import { prisma } from "@dub/prisma";
+﻿import { prisma } from "@traaaction/prisma";
 
 export async function updateCustomerWithStripeCustomerId({
   stripeAccountId,
-  dubCustomerExternalId,
+  TraaactionCustomerExternalId,
   stripeCustomerId,
 }: {
   stripeAccountId?: string | null;
-  dubCustomerExternalId: string;
+  TraaactionCustomerExternalId: string;
   stripeCustomerId?: string | null;
 }) {
   // if stripeCustomerId or stripeAccountId is not provided, return null
@@ -21,7 +21,7 @@ export async function updateCustomerWithStripeCustomerId({
       where: {
         projectConnectId_externalId: {
           projectConnectId: stripeAccountId,
-          externalId: dubCustomerExternalId,
+          externalId: TraaactionCustomerExternalId,
         },
       },
       data: {
@@ -29,7 +29,7 @@ export async function updateCustomerWithStripeCustomerId({
       },
     });
   } catch (error) {
-    // Skip if customer not found (not an error, just a case where the customer doesn't exist on Dub yet)
+    // Skip if customer not found (not an error, just a case where the customer doesn't exist on Traaaction yet)
     console.log("Failed to update customer with StripeCustomerId:", error);
     return null;
   }

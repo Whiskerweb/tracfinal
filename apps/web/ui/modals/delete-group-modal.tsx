@@ -1,8 +1,8 @@
 import { mutatePrefix } from "@/lib/swr/mutate";
 import { useApiMutation } from "@/lib/swr/use-api-mutation";
 import { GroupExtendedProps } from "@/lib/types";
-import { Button, Modal, useMediaQuery } from "@dub/ui";
-import { pluralize } from "@dub/utils";
+import { Button, Modal, useMediaQuery } from "@traaaction/ui";
+import { pluralize } from "@traaaction/utils";
 import { Users } from "lucide-react";
 import { FormEvent, useCallback, useMemo, useState } from "react";
 import { toast } from "sonner";

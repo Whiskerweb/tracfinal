@@ -1,6 +1,6 @@
-import { getAnalytics } from "@/lib/analytics/get-analytics";
+﻿import { getAnalytics } from "@/lib/analytics/get-analytics";
 import { getStartEndDates } from "@/lib/analytics/utils/get-start-end-dates";
-import { DubApiError } from "@/lib/api/errors";
+import { TraaactionApiError } from "@/lib/api/errors";
 import { getDefaultProgramIdOrThrow } from "@/lib/api/programs/get-default-program-id-or-throw";
 import { withWorkspace } from "@/lib/auth";
 import { throwIfNoPartnerIdOrTenantId } from "@/lib/partners/throw-if-no-partnerid-tenantid";
@@ -9,7 +9,7 @@ import {
   partnerAnalyticsQuerySchema,
   partnersTopLinksSchema,
 } from "@/lib/zod/schemas/partners";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { format } from "date-fns";
 import { NextResponse } from "next/server";
 
@@ -56,7 +56,7 @@ export const GET = withWorkspace(
     });
 
     if (programEnrollment.program.workspaceId !== workspace.id) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "not_found",
         message: "Program not found.",
       });

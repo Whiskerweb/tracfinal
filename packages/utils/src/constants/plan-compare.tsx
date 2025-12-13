@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+﻿import { ReactNode } from "react";
 import { nFormatter } from "../functions/nformatter";
 import { INFINITY_NUMBER } from "./misc";
 import { PLANS } from "./pricing";
@@ -25,7 +25,7 @@ export const PLAN_COMPARE_FEATURES: {
 }[] = [
   {
     category: "Links",
-    href: "https://dub.co/links",
+    href: "https://traaaction.com/links",
     features: [
       {
         text: () => (
@@ -58,7 +58,7 @@ export const PLAN_COMPARE_FEATURES: {
             tags
           </>
         ),
-        href: "https://dub.co/help/article/how-to-use-tags",
+        href: "https://traaaction.com/help/article/how-to-use-tags",
       },
       {
         check: {
@@ -78,11 +78,11 @@ export const PLAN_COMPARE_FEATURES: {
       },
       {
         text: "Custom QR codes",
-        href: "https://dub.co/help/article/custom-qr-codes",
+        href: "https://traaaction.com/help/article/custom-qr-codes",
       },
       {
         text: "UTM builder + templates",
-        href: "https://dub.co/help/article/how-to-create-utm-templates",
+        href: "https://traaaction.com/help/article/how-to-create-utm-templates",
       },
       {
         check: {
@@ -90,7 +90,7 @@ export const PLAN_COMPARE_FEATURES: {
           default: true,
         },
         text: "Custom link previews",
-        href: "https://dub.co/help/article/custom-link-previews",
+        href: "https://traaaction.com/help/article/custom-link-previews",
       },
       {
         check: {
@@ -106,7 +106,7 @@ export const PLAN_COMPARE_FEATURES: {
           default: true,
         },
         text: "Link cloaking",
-        href: "https://dub.co/help/article/link-cloaking",
+        href: "https://traaaction.com/help/article/link-cloaking",
       },
 
       {
@@ -115,7 +115,7 @@ export const PLAN_COMPARE_FEATURES: {
           default: true,
         },
         text: "Link expiration",
-        href: "https://dub.co/help/article/link-expiration",
+        href: "https://traaaction.com/help/article/link-expiration",
       },
       {
         check: {
@@ -123,7 +123,7 @@ export const PLAN_COMPARE_FEATURES: {
           default: true,
         },
         text: "Password protection",
-        href: "https://dub.co/help/article/password-protected-links",
+        href: "https://traaaction.com/help/article/password-protected-links",
       },
       {
         check: {
@@ -131,7 +131,7 @@ export const PLAN_COMPARE_FEATURES: {
           default: true,
         },
         text: "Device targeting",
-        href: "https://dub.co/help/article/device-targeting",
+        href: "https://traaaction.com/help/article/device-targeting",
       },
       {
         check: {
@@ -139,7 +139,7 @@ export const PLAN_COMPARE_FEATURES: {
           default: true,
         },
         text: "Geo targeting",
-        href: "https://dub.co/help/article/geo-targeting",
+        href: "https://traaaction.com/help/article/geo-targeting",
       },
       {
         check: {
@@ -153,7 +153,7 @@ export const PLAN_COMPARE_FEATURES: {
   },
   {
     category: "Partners",
-    href: "https://dub.co/partners",
+    href: "https://traaaction.com/partners",
     features: [
       {
         check: {
@@ -172,7 +172,7 @@ export const PLAN_COMPARE_FEATURES: {
           enterprise: true,
         },
         text: "Automated global payouts",
-        href: "https://dub.co/help/article/partner-payouts",
+        href: "https://traaaction.com/help/article/partner-payouts",
       },
       {
         check: {
@@ -220,7 +220,7 @@ export const PLAN_COMPARE_FEATURES: {
               payout fees
             </>
           ),
-        href: "https://dub.co/help/article/partner-payouts#payout-fees-and-timing",
+        href: "https://traaaction.com/help/article/partner-payouts#payout-fees-and-timing",
       },
       {
         check: {
@@ -230,7 +230,7 @@ export const PLAN_COMPARE_FEATURES: {
           enterprise: true,
         },
         text: "Tax compliance",
-        href: "https://dub.co/help/article/partner-payouts#tax-compliance",
+        href: "https://traaaction.com/help/article/partner-payouts#tax-compliance",
       },
       {
         check: {
@@ -248,7 +248,7 @@ export const PLAN_COMPARE_FEATURES: {
               partner rewards
             </>
           ),
-        href: "https://dub.co/help/article/partner-rewards",
+        href: "https://traaaction.com/help/article/partner-rewards",
       },
       {
         check: {
@@ -258,7 +258,7 @@ export const PLAN_COMPARE_FEATURES: {
           enterprise: true,
         },
         text: "Dual-sided incentives",
-        href: "https://dub.co/help/article/dual-sided-incentives",
+        href: "https://traaaction.com/help/article/dual-sided-incentives",
       },
       {
         check: {
@@ -268,7 +268,7 @@ export const PLAN_COMPARE_FEATURES: {
           enterprise: true,
         },
         text: "AI landing page generator",
-        href: "https://dub.co/help/article/program-landing-page",
+        href: "https://traaaction.com/help/article/program-landing-page",
       },
       {
         check: {
@@ -289,7 +289,7 @@ export const PLAN_COMPARE_FEATURES: {
             partner groups
           </>
         ),
-        href: "https://dub.co/help/article/partner-groups",
+        href: "https://traaaction.com/help/article/partner-groups",
       },
       {
         check: {
@@ -344,11 +344,11 @@ export const PLAN_COMPARE_FEATURES: {
   },
   {
     category: "Analytics",
-    href: "https://dub.co/analytics",
+    href: "https://traaaction.com/analytics",
     features: [
       {
         text: "Advanced analytics",
-        href: "https://dub.co/help/article/dub-analytics",
+        href: "https://traaaction.com/help/article/dub-analytics",
       },
       {
         text: ({ plan }) => (
@@ -362,7 +362,7 @@ export const PLAN_COMPARE_FEATURES: {
             {plan.name === "Enterprise" ? "" : "/mo"}
           </>
         ),
-        href: "https://dub.co/help/article/dub-analytics-limits",
+        href: "https://traaaction.com/help/article/dub-analytics-limits",
       },
       {
         text: ({ plan }) => (
@@ -379,7 +379,7 @@ export const PLAN_COMPARE_FEATURES: {
           enterprise: true,
         },
         text: "Conversion tracking",
-        href: "https://dub.co/help/article/dub-conversions",
+        href: "https://traaaction.com/help/article/dub-conversions",
       },
       {
         check: {
@@ -389,7 +389,7 @@ export const PLAN_COMPARE_FEATURES: {
           enterprise: true,
         },
         text: "Customer insights",
-        href: "https://dub.co/help/article/customer-insights",
+        href: "https://traaaction.com/help/article/customer-insights",
       },
       {
         check: {
@@ -399,13 +399,13 @@ export const PLAN_COMPARE_FEATURES: {
           enterprise: true,
         },
         text: "Real-time events stream",
-        href: "https://dub.co/help/article/real-time-events-stream",
+        href: "https://traaaction.com/help/article/real-time-events-stream",
       },
     ],
   },
   {
     category: "Domains",
-    href: "https://dub.co/help/category/custom-domains",
+    href: "https://traaaction.com/help/category/custom-domains",
     features: [
       {
         text: ({ plan }) => (
@@ -432,7 +432,7 @@ export const PLAN_COMPARE_FEATURES: {
             Premium <strong>dub.link</strong> domain
           </>
         ),
-        href: "https://dub.co/help/article/default-dub-domains#premium-dublink-domain",
+        href: "https://traaaction.com/help/article/default-dub-domains#premium-dublink-domain",
       },
       {
         check: {
@@ -444,7 +444,7 @@ export const PLAN_COMPARE_FEATURES: {
             Free <strong>.link</strong> domain
           </>
         ),
-        href: "https://dub.co/help/article/free-dot-link-domain",
+        href: "https://traaaction.com/help/article/free-dot-link-domain",
       },
     ],
   },
@@ -486,7 +486,7 @@ export const PLAN_COMPARE_FEATURES: {
   },
   {
     category: "Workspace",
-    href: "https://dub.co/help/category/workspaces",
+    href: "https://traaaction.com/help/category/workspaces",
     features: [
       {
         text: ({ plan }) => (
@@ -515,7 +515,7 @@ export const PLAN_COMPARE_FEATURES: {
           enterprise: true,
         },
         text: "SAML/SSO",
-        href: "https://dub.co/help/category/saml-sso",
+        href: "https://traaaction.com/help/category/saml-sso",
       },
       {
         check: {
@@ -528,7 +528,7 @@ export const PLAN_COMPARE_FEATURES: {
   },
   {
     category: "Support",
-    href: "https://dub.co/contact/support",
+    href: "https://traaaction.com/contact/support",
     features: [
       {
         text: ({ id }) => (

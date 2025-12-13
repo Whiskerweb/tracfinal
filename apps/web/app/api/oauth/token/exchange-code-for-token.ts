@@ -1,11 +1,11 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { OAUTH_CONFIG } from "@/lib/api/oauth/constants";
 import { createToken, generateCodeChallengeHash } from "@/lib/api/oauth/utils";
 import { hashToken } from "@/lib/auth";
 import { installIntegration } from "@/lib/integrations/install";
 import { generateRandomName } from "@/lib/names";
 import { authCodeExchangeSchema } from "@/lib/zod/schemas/oauth";
-import { prisma } from "@dub/prisma";
+import { prisma } from "@traaaction/prisma";
 import { waitUntil } from "@vercel/functions";
 import { NextRequest } from "next/server";
 import { z } from "zod";
@@ -40,7 +40,7 @@ export const exchangeAuthCodeForToken = async (
   }
 
   if (!clientId) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "unauthorized",
       message: "Missing client_id",
     });
@@ -75,7 +75,7 @@ export const exchangeAuthCodeForToken = async (
   ]);
 
   if (!app || !app.integrationId) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "unauthorized",
       message: "OAuth app not found for the provided client_id",
     });
@@ -84,7 +84,7 @@ export const exchangeAuthCodeForToken = async (
   // When PKCE is enabled, the code_verifier is required
   if (app.pkce) {
     if (!codeVerifier) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "bad_request",
         message: "Missing code_verifier parameter",
       });
@@ -94,14 +94,14 @@ export const exchangeAuthCodeForToken = async (
   // When PKCE is not enabled, the client_secret is required
   else if (!app.pkce) {
     if (!clientSecret) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "unauthorized",
         message: "Missing client_secret",
       });
     }
 
     if (app.hashedClientSecret !== (await hashToken(clientSecret))) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "unauthorized",
         message: "Invalid client_secret",
       });
@@ -109,7 +109,7 @@ export const exchangeAuthCodeForToken = async (
   }
 
   if (!accessCode || accessCode.clientId !== clientId) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "unauthorized",
       message: "Invalid code",
     });
@@ -122,7 +122,7 @@ export const exchangeAuthCodeForToken = async (
         : codeVerifier;
 
     if (accessCode.codeChallenge != codeChallenge) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "unauthorized",
         message: "invalid_grant",
       });
@@ -137,14 +137,14 @@ export const exchangeAuthCodeForToken = async (
       },
     });
 
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message: "Authorization code has expired",
     });
   }
 
   if (redirectUri !== accessCode.redirectUri) {
-    throw new DubApiError({
+    throw new TraaactionApiError({
       code: "bad_request",
       message: "redirect_uri does not match",
     });

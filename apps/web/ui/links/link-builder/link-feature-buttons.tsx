@@ -5,7 +5,7 @@ import { useExpirationModal } from "@/ui/modals/link-builder/expiration-modal";
 import { usePasswordModal } from "@/ui/modals/link-builder/password-modal";
 import { useTargetingModal } from "@/ui/modals/link-builder/targeting-modal";
 import { useUTMModal } from "@/ui/modals/link-builder/utm-modal";
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 
 export function LinkFeatureButtons({
   variant = "page",

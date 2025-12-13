@@ -1,7 +1,7 @@
 import { createId } from "@/lib/api/create-id";
 import { generateRandomName } from "@/lib/names";
-import { prisma } from "@dub/prisma";
-import { DUB_WORKSPACE_ID, nanoid } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { DUB_WORKSPACE_ID, nanoid } from "@traaaction/utils";
 import "dotenv-flow/config";
 import { getClickEvent, recordLeadWithTimestamp } from "../../lib/tinybird";
 

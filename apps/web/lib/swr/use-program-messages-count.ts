@@ -1,4 +1,4 @@
-import { fetcher } from "@dub/utils";
+import { fetcher } from "@traaaction/utils";
 import useSWR, { SWRConfiguration } from "swr";
 import { z } from "zod";
 import { countMessagesQuerySchema } from "../zod/schemas/messages";

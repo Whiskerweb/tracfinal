@@ -1,5 +1,5 @@
 import { ProgramLanderData } from "@/lib/types";
-import { cn } from "@dub/utils";
+import { cn } from "@traaaction/utils";
 import { Program } from "@prisma/client";
 
 export function LanderHero({

@@ -7,7 +7,7 @@ SQL >
 
     %
             SELECT *
-            FROM dub_webhook_events
+            FROM traaaction_webhook_events
             WHERE
                 webhook_id
                 = {{

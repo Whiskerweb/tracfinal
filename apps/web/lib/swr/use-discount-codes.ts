@@ -1,4 +1,4 @@
-import { fetcher } from "@dub/utils";
+import { fetcher } from "@traaaction/utils";
 import useSWR from "swr";
 import { DiscountCodeProps } from "../types";
 import useWorkspace from "./use-workspace";

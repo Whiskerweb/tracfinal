@@ -1,4 +1,4 @@
-import { DubApiError } from "@/lib/api/errors";
+﻿import { TraaactionApiError } from "@/lib/api/errors";
 import { parseRequestBody } from "@/lib/api/utils";
 import { withPartnerProfile } from "@/lib/auth/partner";
 import { throwIfNoPermission } from "@/lib/auth/partner-users/throw-if-no-permission";
@@ -6,8 +6,8 @@ import {
   getPartnerUsersQuerySchema,
   partnerUserSchema,
 } from "@/lib/zod/schemas/partner-profile";
-import { prisma } from "@dub/prisma";
-import { PartnerRole } from "@dub/prisma/client";
+import { prisma } from "@traaaction/prisma";
+import { PartnerRole } from "@traaaction/prisma/client";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -67,7 +67,7 @@ export const PATCH = withPartnerProfile(
     );
 
     if (userId === session.user.id) {
-      throw new DubApiError({
+      throw new TraaactionApiError({
         code: "forbidden",
         message: "You cannot change your own role.",
       });
@@ -94,7 +94,7 @@ export const PATCH = withPartnerProfile(
       ]);
 
       if (!partnerUserFound) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "not_found",
           message: "The user you're trying to update was not found.",
         });
@@ -105,7 +105,7 @@ export const PATCH = withPartnerProfile(
         partnerUserFound.role === "owner" &&
         role !== "owner"
       ) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "bad_request",
           message:
             "Cannot change the role of the last owner. Please assign another owner first.",
@@ -162,7 +162,7 @@ export const DELETE = withPartnerProfile(
       ]);
 
       if (!userToRemove) {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "not_found",
           message:
             "The user you're trying to remove was not found in this partner profile.",
@@ -179,7 +179,7 @@ export const DELETE = withPartnerProfile(
       }
 
       if (totalOwners === 1 && userToRemove.role === "owner") {
-        throw new DubApiError({
+        throw new TraaactionApiError({
           code: "bad_request",
           message:
             "You can't remove the only owner from this partner profile. Please assign another owner before removing this one.",

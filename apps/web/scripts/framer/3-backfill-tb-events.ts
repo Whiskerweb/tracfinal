@@ -1,8 +1,8 @@
-import { createId } from "@/lib/api/create-id";
+﻿import { createId } from "@/lib/api/create-id";
 import { generateRandomName } from "@/lib/names";
 import { clickEventSchemaTB } from "@/lib/zod/schemas/clicks";
-import { prisma } from "@dub/prisma";
-import { linkConstructorSimple, nanoid } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { linkConstructorSimple, nanoid } from "@traaaction/utils";
 import "dotenv-flow/config";
 import * as fs from "fs";
 import * as Papa from "papaparse";
@@ -231,7 +231,7 @@ async function main() {
         const res = await Promise.all([
           // Record clicks
           fetch(
-            `${process.env.TINYBIRD_API_URL}/v0/events?name=dub_click_events&wait=true`,
+            `${process.env.TINYBIRD_API_URL}/v0/events?name=traaaction_click_events&wait=true`,
             {
               method: "POST",
               headers: {

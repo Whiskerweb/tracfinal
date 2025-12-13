@@ -1,9 +1,9 @@
 import usePartners from "@/lib/swr/use-partners";
 import usePartnersCount from "@/lib/swr/use-partners-count";
 import { EnrolledPartnerProps } from "@/lib/types";
-import { Button, ChevronRight, Table, useTable } from "@dub/ui";
-import { Users } from "@dub/ui/icons";
-import { cn, nFormatter, OG_AVATAR_URL, pluralize } from "@dub/utils";
+import { Button, ChevronRight, Table, useTable } from "@traaaction/ui";
+import { Users } from "@traaaction/ui/icons";
+import { cn, nFormatter, OG_AVATAR_URL, pluralize } from "@traaaction/utils";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { useParams } from "next/navigation";

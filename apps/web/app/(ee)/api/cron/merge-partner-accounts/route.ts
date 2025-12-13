@@ -1,4 +1,4 @@
-import { handleAndReturnErrorResponse } from "@/lib/api/errors";
+﻿import { handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { linkCache } from "@/lib/api/links/cache";
 import { includeProgramEnrollment } from "@/lib/api/links/include-program-enrollment";
 import { includeTags } from "@/lib/api/links/include-tags";
@@ -7,10 +7,10 @@ import { verifyQstashSignature } from "@/lib/cron/verify-qstash";
 import { storage } from "@/lib/storage";
 import { recordLink } from "@/lib/tinybird";
 import { redis } from "@/lib/upstash";
-import { sendBatchEmail } from "@dub/email";
-import PartnerAccountMerged from "@dub/email/templates/partner-account-merged";
-import { prisma } from "@dub/prisma";
-import { log, R2_URL } from "@dub/utils";
+import { sendBatchEmail } from "@traaaction/email";
+import PartnerAccountMerged from "@traaaction/email/templates/partner-account-merged";
+import { prisma } from "@traaaction/prisma";
+import { log, R2_URL } from "@traaaction/utils";
 import { z } from "zod";
 
 export const dynamic = "force-dynamic";
@@ -277,7 +277,7 @@ export async function POST(req: Request) {
         {
           variant: "notifications",
           to: sourceEmail,
-          subject: "Your Dub partner accounts are now merged",
+          subject: "Your Traaaction partner accounts are now merged",
           react: PartnerAccountMerged({
             email: sourceEmail,
             sourceEmail,
@@ -287,7 +287,7 @@ export async function POST(req: Request) {
         {
           variant: "notifications",
           to: targetEmail,
-          subject: "Your Dub partner accounts are now merged",
+          subject: "Your Traaaction partner accounts are now merged",
           react: PartnerAccountMerged({
             email: targetEmail,
             sourceEmail,

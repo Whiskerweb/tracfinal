@@ -1,4 +1,4 @@
-import { getDaysDifference } from "@dub/utils";
+import { getDaysDifference } from "@traaaction/utils";
 import { getIntervalData } from "./get-interval-data";
 
 export const getStartEndDates = ({

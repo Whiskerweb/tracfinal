@@ -11,7 +11,7 @@ import {
 import { useFolderUsers } from "@/lib/swr/use-folder-users";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { Folder, FolderUser } from "@/lib/types";
-import { FolderUserRole, WorkspaceRole } from "@dub/prisma/client";
+import { FolderUserRole, WorkspaceRole } from "@traaaction/prisma/client";
 import {
   Avatar,
   BlurImage,
@@ -20,9 +20,9 @@ import {
   Sheet,
   Tooltip,
   TooltipContent,
-} from "@dub/ui";
-import { UserCheck } from "@dub/ui/icons";
-import { cn, OG_AVATAR_URL } from "@dub/utils";
+} from "@traaaction/ui";
+import { UserCheck } from "@traaaction/ui/icons";
+import { cn, OG_AVATAR_URL } from "@traaaction/utils";
 import { useSession } from "next-auth/react";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";

@@ -1,9 +1,9 @@
-import { LinkFormData } from "@/ui/links/link-builder/link-builder-provider";
+﻿import { LinkFormData } from "@/ui/links/link-builder/link-builder-provider";
 import { useLinkBuilderKeyboardShortcut } from "@/ui/links/link-builder/use-link-builder-keyboard-shortcut";
 import { ProBadgeTooltip } from "@/ui/shared/pro-badge-tooltip";
-import { Button, ButtonTooltip, Modal, Tooltip, useMediaQuery } from "@dub/ui";
-import { Eye, EyeSlash, InputPassword, Shuffle } from "@dub/ui/icons";
-import { cn, nanoid } from "@dub/utils";
+import { Button, ButtonTooltip, Modal, Tooltip, useMediaQuery } from "@traaaction/ui";
+import { Eye, EyeSlash, InputPassword, Shuffle } from "@traaaction/ui/icons";
+import { cn, nanoid } from "@traaaction/utils";
 import {
   Dispatch,
   SetStateAction,
@@ -88,7 +88,7 @@ function PasswordModalInner({
           <h3 className="text-lg font-medium">Link Password</h3>
           <ProBadgeTooltip
             content={
-              "Restrict access to your short links by encrypting it with a password. [Learn more.](https://dub.co/help/article/password-protected-links)"
+              "Restrict access to your short links by encrypting it with a password. [Learn more.](https://traaaction.com/help/article/password-protected-links)"
             }
           />
         </div>

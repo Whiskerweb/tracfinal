@@ -1,5 +1,5 @@
-import { prisma } from "@dub/prisma";
-import { getApexDomain } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { getApexDomain } from "@traaaction/utils";
 
 export const removeDomainFromVercel = async (domain: string) => {
   const apexDomain = getApexDomain(`https://${domain}`);

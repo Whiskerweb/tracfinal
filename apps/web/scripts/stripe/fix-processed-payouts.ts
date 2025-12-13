@@ -1,6 +1,6 @@
 import { MIN_WITHDRAWAL_AMOUNT_CENTS } from "@/lib/constants/payouts";
-import { prisma } from "@dub/prisma";
-import { currencyFormatter } from "@dub/utils";
+import { prisma } from "@traaaction/prisma";
+import { currencyFormatter } from "@traaaction/utils";
 import "dotenv-flow/config";
 import { createStripeTransfer } from "../../lib/partners/create-stripe-transfer";
 
