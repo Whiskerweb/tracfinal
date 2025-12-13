@@ -8,7 +8,11 @@ cmds = [
 
 [phases.build]
 cmds = [
-  'cd apps/web && pnpm prisma:generate',
+  # Build workspace packages first (dependencies of web app)
+  'pnpm --filter=@traaaction/ui build',
+  'pnpm --filter=@traaaction/utils build',
+  'pnpm --filter=@traaaction/prisma generate',
+  # Then build the web app
   'pnpm --filter=web build'
 ]
 
