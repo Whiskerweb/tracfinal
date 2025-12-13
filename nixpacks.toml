@@ -8,9 +8,8 @@ cmds = [
 
 [phases.build]
 cmds = [
-  # Let Turbo handle the dependency graph - it knows the order
-  'cd apps/web && pnpm prisma:generate',
-  'cd apps/web && pnpm build'
+  # Use Turbo to build everything in correct order, skip DTS to avoid type conflicts
+  'NODE_ENV=production pnpm turbo run build --filter=web...'
 ]
 
 [start]

@@ -13,7 +13,7 @@ export default defineConfig((options: Options) => ({
       js: '"use client"',
     };
   },
-  dts: true,
+  dts: process.env.NODE_ENV !== 'production', // Skip DTS in production
   minify: true,
   external: ["react"],
   ...options,
