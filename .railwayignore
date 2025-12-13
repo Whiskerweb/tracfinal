@@ -1,0 +1,6 @@
+# Ignore temporary build directories
+.react-email/
+.turbo/
+.next/
+dist/
+node_modules/
