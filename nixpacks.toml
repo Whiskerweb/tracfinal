@@ -1,0 +1,16 @@
+[phases.setup]
+nixPkgs = ['nodejs-18_x', 'pnpm-8_x']
+
+[phases.install]
+cmds = [
+  'pnpm install --frozen-lockfile'
+]
+
+[phases.build]
+cmds = [
+  'cd apps/web && pnpm prisma:generate',
+  'pnpm --filter=web build'
+]
+
+[start]
+cmd = 'cd apps/web && pnpm start'
